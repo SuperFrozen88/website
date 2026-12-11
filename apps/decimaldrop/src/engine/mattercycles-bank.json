@@ -491,7 +491,7 @@
       "Water",
       "Sunlight"
     ],
-    "solution": "Plants combine carbon dioxide and water, using energy from sunlight, to make sugar. Soil supplies water, nutrients, and support, but it is not an ingredient of sugar.",
+    "solution": "Plants combine carbon dioxide and water, using energy from sunlight, to make sugar. Soil holds water and gives nutrients and support, but soil itself is not used to make sugar.",
     "hint": "The recipe: carbon dioxide + water + light.",
     "format": "classify",
     "difficulty": 2,
@@ -812,7 +812,7 @@
   },
   {
     "skill": "cyc-decomposers",
-    "text": "Earthworms are detritivores and bacteria are decomposers. How do they work together?",
+    "text": "Earthworms break dead leaves into small pieces, and bacteria are decomposers. How do they work together?",
     "answers": [
       "Worms break material into small pieces, giving bacteria more surface to break down faster",
       "Bacteria break material into pieces for worms to make food from sunlight",

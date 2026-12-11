@@ -1,5 +1,6 @@
 import { it,expect } from 'vitest';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import prior from './fixtures/pre-foodwebs-questions.json';
 import items from './mattercycles-bank.json';
 import { matterCycleSkills,matterCyclesUnit } from './mattercycles';
@@ -47,12 +48,24 @@ it('lets every matter cycle skill reach Mastered with sustained independent work
  expect(assess(p,Date.now(),'mattercycles').every(e=>e.status==='Mastered')).toBe(true);
 });
 it('keeps the 4 reference photos out of the public repo and matches the private copy when present',()=>{expect(checkArchive('matter-cycles-2026-12-10','photos',4).manifest.count).toBe(4);});
-it('has no second defensible answer or misleading text in reviewed items',()=>{
+it('keeps the reviewed content fixes',()=>{
  const all=bank.map(q=>[q.text,q.hint,q.solution,...q.choices!].join(' '));
- expect(bank.find(q=>q.text.includes('things plants use to make sugar'))!.choices).not.toContain('Energy from sunlight');
- expect(bank.find(q=>q.text.includes('matter moving from one place to another'))!.choices).not.toContain('A ball being thrown');
+ const pinned=(stem:string,answer:string,choices:string[])=>{const q=bank.find(q=>q.text.includes(stem));expect(q,stem).toBeDefined();expect(q!.answer).toBe(answer);expect([...q!.choices!].sort()).toEqual([...choices].sort());};
+ pinned('NOT one of the things plants use to make sugar','Soil',['Soil','Carbon dioxide','Water','Sunlight']);
+ pinned('matter moving from one place to another','Leaves decomposing into soil',['Leaves decomposing into soil','A shadow growing longer','A light turning on','A song getting louder']);
+ pinned('fallen leaves thrown in the trash','Waste that could be composted',['Waste that could be composted','Microbes','Producers','Clay']);
+ expect(all.filter(t=>/materials plants use to make sugar/.test(t))).toHaveLength(0);
+ expect(all.filter(t=>/detritivore/i.test(t))).toHaveLength(0);
  expect(all.filter(t=>t.includes('Decomposition Race'))).toHaveLength(0);
  expect(all.filter(t=>/cold, dry places like deserts/.test(t))).toHaveLength(0);
- expect(all.filter(t=>/decomposers such as [^.]*(, and|, |and )insects/i.test(t))).toHaveLength(0);
+ expect(all.filter(t=>/decomposers such as [^.]*(, |and )insects/i.test(t))).toHaveLength(0);
  expect(matterCyclesUnit.intel.find(c=>c.title==='Waste')!.text).toContain('most plastics');
+});
+it('lists each page’s question skills in the coverage notes to match the bank',()=>{
+ const readme=readFileSync(new URL('../../docs/reference/matter-cycles-2026-12-10/README.md',import.meta.url),'utf8');
+ for(const page of [1,2,3,4]){
+  const row=readme.split('\n').find(l=>l.startsWith(`| ${page} |`))!;const listed=row.split('|').at(-2)!.split(',').map(s=>s.trim()).sort();
+  const counts=new Map<string,number>();for(const i of items)if(i.photoNumbers.includes(page))counts.set(i.skill.slice(4),(counts.get(i.skill.slice(4))||0)+1);
+  expect(listed,`page ${page}`).toEqual([...counts].filter(([,n])=>n>=2).map(([s])=>s).sort());
+ }
 });
