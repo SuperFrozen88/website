@@ -1,0 +1,1734 @@
+[
+  {
+    "skill": "cyc-vocab",
+    "text": "According to the vocabulary cards, what is a microbe?",
+    "answers": [
+      "A very small life-form, especially a bacterium",
+      "A large animal that eats dead plants",
+      "A tiny piece of rock in soil",
+      "A kind of seed"
+    ],
+    "solution": "A microbe is a very small life-form, especially a bacterium. Many microbes are decomposers too small to see without a microscope.",
+    "hint": "Micro- means very small.",
+    "format": "vocabulary",
+    "difficulty": 1,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "What is soil made of, according to the vocabulary card?",
+    "answers": [
+      "Sand, silt, clay, rock, and humus (plant and animal remains)",
+      "Only sand and water",
+      "Only crushed rock",
+      "Only dead leaves"
+    ],
+    "solution": "Soil is a mixture of sand, silt, clay, and rock, plus humus: the broken-down remains of plants and animals.",
+    "hint": "Soil has both rock pieces and once-living material.",
+    "format": "vocabulary",
+    "difficulty": 1,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "What is humus?",
+    "answers": [
+      "The broken-down remains of plants and animals in soil",
+      "A kind of rock",
+      "The water in soil",
+      "A type of microbe"
+    ],
+    "solution": "Humus is the dark material in soil made from decomposed plant and animal remains. It holds nutrients that plants use.",
+    "hint": "Look at the parentheses on the soil card.",
+    "format": "vocabulary",
+    "difficulty": 1,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "Which definition matches the word “waste”?",
+    "answers": [
+      "Unused and rejected materials seen as worthless or unwanted",
+      "Materials that plants make from sunlight",
+      "The space and conditions around an organism",
+      "A very small life-form"
+    ],
+    "solution": "The waste card says waste is any unused and rejected materials that are seen as worthless or unwanted, such as old plastic bottles or food scraps.",
+    "hint": "Think of what ends up in the trash.",
+    "format": "vocabulary",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "Which organism fits this definition: “breaks down the remains of dead plants or animals without need for internal digestion”?",
+    "answers": [
+      "A mushroom",
+      "A rabbit",
+      "A hawk",
+      "An oak tree"
+    ],
+    "solution": "Mushrooms are decomposers. They break down dead remains outside their bodies instead of swallowing and digesting food.",
+    "hint": "Which one grows on dead logs?",
+    "format": "vocabulary",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "A bacterium in a compost pile is breaking down banana peels. Which two vocabulary words describe it?",
+    "answers": [
+      "Microbe and decomposer",
+      "Producer and environment",
+      "Waste and soil",
+      "Interaction and humus"
+    ],
+    "solution": "A bacterium is a microbe (a very small life-form), and because it breaks down dead material, it is also a decomposer.",
+    "hint": "One word is about its size; one is about its job.",
+    "format": "vocabulary",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "In a forest, the space, temperature, sunlight, soil, and other organisms around a beetle are its what?",
+    "answers": [
+      "Environment",
+      "Humus",
+      "Microbe",
+      "Waste"
+    ],
+    "solution": "Everything around an organism, living and nonliving, is its environment.",
+    "hint": "This word describes surroundings.",
+    "format": "vocabulary",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "Which item is NOT part of soil?",
+    "answers": [
+      "A living rabbit hopping across the field",
+      "Silt",
+      "Humus",
+      "Small pieces of rock"
+    ],
+    "solution": "Soil includes sand, silt, clay, rock, and humus. A living rabbit moves across the soil but is not part of the soil mixture.",
+    "hint": "Check the soil card’s list.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "Why is humus important for plants?",
+    "answers": [
+      "It contains nutrients from decomposed remains that plants can take up",
+      "It blocks sunlight from reaching roots",
+      "It is the main source of a plant’s energy",
+      "It keeps microbes out of the soil"
+    ],
+    "solution": "Humus forms when decomposers break down remains. It releases nutrients and holds water, which helps plants grow. Plants still get energy from sunlight.",
+    "hint": "Where do the nutrients in humus come from?",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-vocab",
+    "text": "Food scraps, grass clippings, and fallen leaves thrown in the trash are examples of what?",
+    "answers": [
+      "Waste that could be composted",
+      "Microbes",
+      "Producers",
+      "Humus already"
+    ],
+    "solution": "They are unwanted materials, so they count as waste. Because they were once living, decomposers can turn them into compost.",
+    "hint": "Is it unwanted material?",
+    "format": "vocabulary",
+    "difficulty": 2,
+    "photoNumbers": [
+      1,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "On the Cycle of Matter organizer, what comes after decomposers?",
+    "answers": [
+      "Soil",
+      "Animals",
+      "Plants",
+      "The Sun"
+    ],
+    "solution": "The arrows go animals → decomposers → soil → plants. Decomposers break remains down into nutrients that go into the soil.",
+    "hint": "Follow the arrow leaving the decomposers circle.",
+    "format": "sequence",
+    "difficulty": 1,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "On the Cycle of Matter organizer, which stage takes matter from the soil?",
+    "answers": [
+      "Plants",
+      "Decomposers",
+      "Animals",
+      "Microbes in the air"
+    ],
+    "solution": "The arrow from soil points to plants. Plant roots take up water and nutrients from the soil.",
+    "hint": "Which circle does the soil arrow point to?",
+    "format": "sequence",
+    "difficulty": 1,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "Which order shows matter moving around the cycle?",
+    "answers": [
+      "Plants → animals → decomposers → soil → plants",
+      "Soil → animals → plants → decomposers → soil",
+      "Animals → plants → soil → decomposers → animals",
+      "Decomposers → plants → animals → soil → decomposers"
+    ],
+    "solution": "Animals eat plants, decomposers break down animal remains and waste, and the nutrients go into soil, where plants take them up again.",
+    "hint": "Start with plants being eaten.",
+    "format": "sequence",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "Why is it called a cycle of matter?",
+    "answers": [
+      "The same matter keeps moving around and returns to where it started",
+      "Matter is used up at the end",
+      "It only happens once",
+      "It moves in a straight line from the Sun"
+    ],
+    "solution": "A cycle loops back. Matter in soil becomes part of plants, then animals, then is returned to the soil by decomposers, and is used again.",
+    "hint": "What shape does a cycle make?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "The organizer has a double-headed arrow between plants and animals. What could the arrow pointing back to plants mean?",
+    "answers": [
+      "Animals give matter back toward plants, such as carbon dioxide they breathe out and waste",
+      "Animals make sunlight for plants",
+      "Plants eat animals",
+      "Matter cannot move from animals to plants"
+    ],
+    "solution": "Animals eat plants, so matter goes from plants to animals. Animals also breathe out carbon dioxide that plants use and leave droppings that enrich soil, so matter moves back too.",
+    "hint": "What do animals release that plants can use?",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "A rabbit eats clover, later dies, and is broken down by bacteria. Where does the matter from the rabbit go next?",
+    "answers": [
+      "Into the soil as nutrients",
+      "Back into the clover directly, skipping the soil",
+      "Out of the ecosystem forever",
+      "Into the Sun"
+    ],
+    "solution": "Decomposers break down the rabbit’s body and return nutrients to the soil. Plants can then take those nutrients up.",
+    "hint": "Follow the arrow from decomposers.",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "A fallen oak leaf is broken down by fungi. Two years later, part of that matter is in a new oak seedling. How did it get there?",
+    "answers": [
+      "Fungi broke the leaf into nutrients in the soil, and the seedling’s roots took them up",
+      "The seedling ate the leaf",
+      "The leaf turned back into a seed",
+      "The matter was destroyed and new matter was created"
+    ],
+    "solution": "Decomposers turned the leaf into nutrients in the soil. The seedling absorbed those nutrients through its roots, reusing the same matter.",
+    "hint": "Matter goes through the soil on its way back to plants.",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "Which stage of the cycle do mushrooms belong to?",
+    "answers": [
+      "Decomposers",
+      "Plants",
+      "Animals",
+      "Soil"
+    ],
+    "solution": "Mushrooms are fungi that break down dead material, so they belong in the decomposers stage.",
+    "hint": "What do mushrooms do in an ecosystem?",
+    "format": "sequence",
+    "difficulty": 2,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "Grass grows, a cow eats it, and the cow’s manure is spread on a field. Which part of the cycle does spreading manure model?",
+    "answers": [
+      "Animal waste returning matter to the soil for plants",
+      "Plants making their own food",
+      "Matter leaving the cycle",
+      "Decomposers eating sunlight"
+    ],
+    "solution": "Manure is animal waste. Decomposers break it down in the soil, and plants use the nutrients. That closes the loop.",
+    "hint": "Where does manure end up?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-cycle",
+    "text": "Which statement about the Cycle of Matter is accurate?",
+    "answers": [
+      "Every stage depends on the stage before it to pass matter along",
+      "Animals can skip plants and take matter straight from soil",
+      "Decomposers make new matter from nothing",
+      "Soil is the only stage that matters"
+    ],
+    "solution": "Each stage receives matter from the one before: plants from soil, animals from plants, decomposers from remains and waste, and soil from decomposers.",
+    "hint": "Think about the arrows connecting the stages.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "Which materials do plants take in to build their bodies?",
+    "answers": [
+      "Carbon dioxide from the air, water, and small amounts of nutrients from soil",
+      "Only soil",
+      "Only sunlight",
+      "Food they catch"
+    ],
+    "solution": "Plants use carbon dioxide and water, with energy from sunlight, to make sugar. Small amounts of soil nutrients help them grow.",
+    "hint": "Plants make their own food from simple materials.",
+    "format": "recall",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "A tree grows from a small seed into a huge trunk. Where did most of the matter in the trunk come from?",
+    "answers": [
+      "Carbon dioxide from the air and water",
+      "The soil, which is now mostly gone",
+      "Sunlight turned into wood",
+      "Insects the tree ate"
+    ],
+    "solution": "Most of a plant’s mass comes from carbon dioxide in the air and water. The soil around a tree barely changes in mass. Sunlight provides energy, not matter.",
+    "hint": "The soil under a tree does not disappear as it grows.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "Is sunlight matter that becomes part of a plant?",
+    "answers": [
+      "No, sunlight provides energy; the plant’s matter comes from air and water",
+      "Yes, sunlight becomes the wood of the tree",
+      "Yes, sunlight becomes the soil",
+      "No, plants do not use sunlight at all"
+    ],
+    "solution": "Sunlight is energy, not matter. Plants use that energy to combine carbon dioxide and water into sugar.",
+    "hint": "Can you weigh a beam of light?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "A plant in a pot with plenty of light and air grows poorly in old, worn-out soil. What is it most likely missing?",
+    "answers": [
+      "Nutrients that decomposers would return to the soil",
+      "Sunlight",
+      "Carbon dioxide",
+      "Oxygen from animals"
+    ],
+    "solution": "Plants need small amounts of nutrients from soil. Adding compost returns nutrients made by decomposers.",
+    "hint": "Light and air are fine. What does soil provide?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "Where do plant roots get water and nutrients?",
+    "answers": [
+      "From the soil",
+      "From the air only",
+      "From animals they eat",
+      "From sunlight"
+    ],
+    "solution": "Roots take in water and dissolved nutrients from the soil. Leaves take in carbon dioxide from the air.",
+    "hint": "Roots grow down into what?",
+    "format": "recall",
+    "difficulty": 2,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "In a sealed jar, a plant grows for weeks. Which explanation is best?",
+    "answers": [
+      "It uses carbon dioxide and water already in the jar, and matter keeps cycling inside",
+      "It makes matter from nothing",
+      "It eats the glass",
+      "It cannot grow at all because nothing enters"
+    ],
+    "solution": "In a sealed jar, matter cycles: the plant uses carbon dioxide and water, and microbes and the plant itself release carbon dioxide back. No new matter is created.",
+    "hint": "Matter moves around but is not created.",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "Which plant part takes in carbon dioxide from the air?",
+    "answers": [
+      "Leaves",
+      "Roots",
+      "Flowers only",
+      "Seeds only"
+    ],
+    "solution": "Leaves have tiny openings that take in carbon dioxide and release oxygen.",
+    "hint": "Which part is out in the air?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "Why do plants need decomposers even though plants make their own food?",
+    "answers": [
+      "Decomposers return nutrients to the soil that plants need to grow",
+      "Decomposers give plants sunlight",
+      "Decomposers make carbon dioxide out of soil only",
+      "Plants do not need decomposers"
+    ],
+    "solution": "Plants make sugar from air and water, but they also need nutrients from soil. Decomposers recycle those nutrients from dead material.",
+    "hint": "Food from sunlight is not the only thing plants need.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "Which is NOT one of the materials plants use to make sugar?",
+    "answers": [
+      "Soil",
+      "Carbon dioxide",
+      "Water",
+      "Energy from sunlight"
+    ],
+    "solution": "Plants combine carbon dioxide and water using sunlight’s energy. Soil supplies nutrients and support, not the ingredients of sugar.",
+    "hint": "The recipe: carbon dioxide + water + light.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-plants",
+    "text": "A gardener says, “Plants eat soil.” How should the statement be corrected?",
+    "answers": [
+      "Plants make food from air and water using sunlight; soil gives them water and some nutrients",
+      "Plants eat insects, not soil",
+      "Plants eat sunlight as matter",
+      "The statement is correct"
+    ],
+    "solution": "Plants are producers: they make their own food. Soil supports roots and supplies water and nutrients, but it is not food.",
+    "hint": "Producers make their own food.",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "How do animals get the matter they need to grow?",
+    "answers": [
+      "By eating plants or other animals",
+      "By making food from sunlight",
+      "By absorbing soil through their skin",
+      "From microbes in the air only"
+    ],
+    "solution": "Animals are consumers. They get matter (and energy) by eating plants or animals that ate plants.",
+    "hint": "Animals cannot make their own food.",
+    "format": "recall",
+    "difficulty": 1,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "Which arrow on the organizer shows an animal getting matter?",
+    "answers": [
+      "The arrow from plants to animals",
+      "The arrow from soil to plants",
+      "The arrow from decomposers to soil",
+      "There is no arrow for animals"
+    ],
+    "solution": "Matter moves from plants to animals when animals eat plants.",
+    "hint": "Which stage do animals eat?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "Which of these do animals release that returns matter to the environment?",
+    "answers": [
+      "Carbon dioxide they breathe out and their waste",
+      "Sunlight",
+      "Soil they make",
+      "Oxygen they create from water"
+    ],
+    "solution": "Animals breathe out carbon dioxide and produce waste such as droppings. Both return matter that plants and decomposers use.",
+    "hint": "Think about breathing and digestion.",
+    "format": "recall",
+    "difficulty": 2,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "When a deer dies in the forest, what happens to the matter in its body?",
+    "answers": [
+      "Decomposers break it down and return it to the soil",
+      "It disappears",
+      "It stays exactly the same forever",
+      "It turns into sunlight"
+    ],
+    "solution": "Decomposers such as bacteria, fungi, and insects break down the body. Its matter returns to the soil and air.",
+    "hint": "Follow the arrow from animals to decomposers.",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "A hawk eats a snake that ate a mouse that ate seeds. Where did the matter in the hawk originally come from?",
+    "answers": [
+      "Mostly from air and water that the seed plant used, passed along the food chain",
+      "From the hawk’s own sunlight",
+      "From soil the hawk ate",
+      "It was created when the hawk grew"
+    ],
+    "solution": "Plants built the seeds from carbon dioxide and water. That matter passed to the mouse, the snake, and the hawk as each was eaten.",
+    "hint": "Trace it back to a producer.",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "Why does animal waste matter to the cycle?",
+    "answers": [
+      "Decomposers break it down into nutrients for the soil",
+      "It removes matter from the ecosystem",
+      "It turns into new animals",
+      "Plants eat it as food directly"
+    ],
+    "solution": "Droppings contain matter. Decomposers break them down and release nutrients that plants use.",
+    "hint": "What do decomposers do with waste?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "Which organism is in the animals stage of the cycle?",
+    "answers": [
+      "Rabbit",
+      "Grass",
+      "Mushroom",
+      "Humus"
+    ],
+    "solution": "A rabbit is an animal consumer. Grass is a plant, a mushroom is a decomposer, and humus is part of soil.",
+    "hint": "Look for the consumer.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "A student says matter flows only from plants to animals. Which example shows matter moving from animals back toward plants?",
+    "answers": [
+      "Animals breathe out carbon dioxide, which plants take in through their leaves",
+      "Animals eat plants",
+      "Plants grow toward light",
+      "Animals run away from predators"
+    ],
+    "solution": "The carbon dioxide animals exhale is a raw material plants use to make sugar, so matter moves from animals back to plants.",
+    "hint": "What gas do plants need that animals breathe out?",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "Earthworms eat dead leaves and leave castings (droppings) in the soil. What do the castings add to soil?",
+    "answers": [
+      "Nutrients that plants can use",
+      "Sunlight",
+      "Plastic",
+      "Nothing at all"
+    ],
+    "solution": "Worm castings are rich in nutrients from the leaves. They improve soil for plants.",
+    "hint": "Worm droppings go into the soil.",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-animals",
+    "text": "Why is the arrow from animals to decomposers important even though animals are alive for years?",
+    "answers": [
+      "Animals eventually die and produce waste, so their matter must be broken down and reused",
+      "Decomposers eat living animals every day",
+      "Animals turn into decomposers",
+      "It is not important"
+    ],
+    "solution": "Animal waste and, eventually, their bodies hold matter. Decomposers break that matter down so it can return to the soil.",
+    "hint": "What happens to animal matter in the long run?",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "What job do decomposers do in the Cycle of Matter?",
+    "answers": [
+      "Break down dead plants, animals, and waste into nutrients for the soil",
+      "Make food from sunlight",
+      "Hunt live animals",
+      "Carry water to plants"
+    ],
+    "solution": "Decomposers break down remains and waste, returning nutrients to the soil.",
+    "hint": "They are nature’s recyclers.",
+    "format": "recall",
+    "difficulty": 1,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "Which of these is a decomposer?",
+    "answers": [
+      "Bacteria",
+      "Rabbit",
+      "Grass",
+      "Rock"
+    ],
+    "solution": "Many bacteria are decomposers. They are microbes that break down dead material.",
+    "hint": "Which one is a tiny life-form that breaks things down?",
+    "format": "classify",
+    "difficulty": 1,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "Which group includes both mushrooms and molds?",
+    "answers": [
+      "Fungi, which are decomposers",
+      "Plants, which are producers",
+      "Animals, which are consumers",
+      "Minerals in soil"
+    ],
+    "solution": "Mushrooms and molds are fungi. Fungi decompose dead material.",
+    "hint": "Neither one uses sunlight to make food.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "Why are microbes important even though we cannot see most of them?",
+    "answers": [
+      "Huge numbers of them break down dead matter and return nutrients to soil",
+      "They make sunlight",
+      "They are the largest animals",
+      "They stop decay from happening"
+    ],
+    "solution": "Microbes such as bacteria are tiny, but there are enormous numbers of them, and they do much of the work of decomposition.",
+    "hint": "Each microbe is tiny, but think about how many there are.",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "What would happen to a forest if all of its decomposers disappeared?",
+    "answers": [
+      "Dead leaves and bodies would pile up, and soil would run low on nutrients for plants",
+      "Plants would grow better",
+      "Nothing would change",
+      "Animals would turn into decomposers"
+    ],
+    "solution": "Without decomposers, remains would not break down, and matter would stay locked up instead of returning to the soil. Plants would eventually suffer.",
+    "hint": "Who would recycle the dead material?",
+    "format": "prediction",
+    "difficulty": 3,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "How do decomposers “eat” without internal digestion?",
+    "answers": [
+      "They release substances that break food down outside their bodies, then absorb it",
+      "They chew with teeth",
+      "They swallow food whole",
+      "They make food from sunlight"
+    ],
+    "solution": "Fungi and bacteria release chemicals onto dead material, break it down outside their bodies, and absorb the nutrients.",
+    "hint": "The card says “without need for internal digestion.”",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "An apple left on the ground turns brown, soft, and fuzzy. What is happening?",
+    "answers": [
+      "Microbes and fungi are decomposing it",
+      "It is turning into a seed",
+      "It is making its own food",
+      "Nothing; it is just old"
+    ],
+    "solution": "The browning, softening, and fuzzy mold show decomposers breaking the apple down.",
+    "hint": "What grows on old food?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "Earthworms are detritivores and bacteria are decomposers. How do they work together?",
+    "answers": [
+      "Worms break material into small pieces, giving bacteria more surface to break down faster",
+      "Bacteria break material into pieces for worms to make food from sunlight",
+      "They compete so decomposition stops",
+      "Worms are producers"
+    ],
+    "solution": "Breaking dead material into smaller pieces exposes more surface, so microbes can decompose it more quickly.",
+    "hint": "Smaller pieces break down faster.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "Which conditions help decomposers work fastest?",
+    "answers": [
+      "Warmth, moisture, and air",
+      "Freezing cold and dry",
+      "Sealed plastic with no air",
+      "Bright sunlight on bare concrete"
+    ],
+    "solution": "Most decomposers are living things that need water, air (oxygen), and warmth to stay active.",
+    "hint": "Decomposers are alive. What do living things need?",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "skill": "cyc-decomposers",
+    "text": "Which item can decomposers break down quickly?",
+    "answers": [
+      "A banana peel",
+      "A glass bottle",
+      "An aluminum can",
+      "A plastic bag"
+    ],
+    "solution": "A banana peel was once living, so decomposers can break it down in weeks. Glass, metal, and most plastics are not food for decomposers.",
+    "hint": "Ask yourself: was this item ever part of a living thing?",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      2,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "Which ingredients are in soil according to the vocabulary card?",
+    "answers": [
+      "Sand, silt, clay, rock, and humus",
+      "Water, air, and sunlight only",
+      "Plastic, glass, and metal",
+      "Seeds and roots only"
+    ],
+    "solution": "The card defines soil as a mixture of sand, silt, clay, rock, and humus.",
+    "hint": "Rock pieces plus remains.",
+    "format": "recall",
+    "difficulty": 1,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "Which part of soil comes from living things?",
+    "answers": [
+      "Humus",
+      "Sand",
+      "Clay",
+      "Rock"
+    ],
+    "solution": "Humus is made from decomposed plant and animal remains. Sand, silt, clay, and rock come from broken-down rock.",
+    "hint": "Look in the parentheses on the card.",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "Why is dark soil with lots of humus usually good for gardens?",
+    "answers": [
+      "It is rich in nutrients and holds water well",
+      "It has no microbes",
+      "It blocks roots",
+      "It contains no matter"
+    ],
+    "solution": "Humus adds nutrients and helps soil hold moisture, both of which help plants grow.",
+    "hint": "Think about what humus adds to soil for roots.",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "How does new humus get added to soil in a forest?",
+    "answers": [
+      "Decomposers break down fallen leaves, dead plants, and animal remains",
+      "Rain makes humus from clouds",
+      "Rocks melt into humus",
+      "Plants make humus in their leaves"
+    ],
+    "solution": "Forest floors are covered in dead leaves and remains. Decomposers turn them into humus that mixes into the soil.",
+    "hint": "What falls on the forest floor?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      2,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "Which list is ordered from largest to smallest rock particles in soil?",
+    "answers": [
+      "Sand, silt, clay",
+      "Clay, silt, sand",
+      "Silt, clay, sand",
+      "Clay, sand, silt"
+    ],
+    "solution": "Sand grains are the largest, silt particles are smaller, and clay particles are the smallest.",
+    "hint": "Sand feels gritty; clay feels smooth and sticky.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "In the Cycle of Matter, what role does soil play?",
+    "answers": [
+      "It holds nutrients from decomposers until plants take them up",
+      "It makes energy for animals",
+      "It eats dead animals",
+      "It is where matter is destroyed"
+    ],
+    "solution": "Soil is the link between decomposers and plants. It stores the nutrients released by decomposition until roots absorb them.",
+    "hint": "Soil sits between decomposers and plants.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "A garden’s soil gets worse every year after the gardener removes all fallen leaves and plant remains. Why?",
+    "answers": [
+      "Remains are not decomposing there, so nutrients are not being returned to the soil",
+      "The soil is getting too much sunlight",
+      "Microbes are making too much humus",
+      "Plants never need nutrients"
+    ],
+    "solution": "Removing all remains breaks the cycle in that garden. Nutrients leave with the plants but do not come back through decomposition.",
+    "hint": "What would normally return nutrients?",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "Is soil living or nonliving?",
+    "answers": [
+      "Mostly nonliving, but it contains humus from once-living things and is full of living microbes",
+      "Completely living",
+      "Completely nonliving with nothing alive in it",
+      "It is a plant"
+    ],
+    "solution": "Soil’s minerals are nonliving, but humus came from living things, and healthy soil teems with microbes, worms, and fungi.",
+    "hint": "Think about what you might find if you dug up soil.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      2,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "A student mixes compost into a garden bed. What does the compost add to the soil?",
+    "answers": [
+      "Humus and nutrients",
+      "More sand only",
+      "Plastic",
+      "Sunlight"
+    ],
+    "solution": "Compost is decomposed plant material, so it adds humus and nutrients.",
+    "hint": "Compost is decomposed remains.",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      1,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-soil",
+    "text": "Why do some soils feel sticky and smooth when wet?",
+    "answers": [
+      "They have a lot of clay, which has the smallest particles",
+      "They have a lot of sand",
+      "They have no water",
+      "They are made of humus only"
+    ],
+    "solution": "Clay particles are so small they pack tightly and feel smooth and sticky when wet.",
+    "hint": "Which particle is smallest?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "When a log rots away over many years, what happens to its matter?",
+    "answers": [
+      "It changes form and moves into the soil and air; it is not destroyed",
+      "It is destroyed and gone forever",
+      "It turns into energy only",
+      "It stays a log forever"
+    ],
+    "solution": "Matter is conserved. Decomposers break the log into nutrients, water, and carbon dioxide that go into the soil and air.",
+    "hint": "Matter cannot just vanish.",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "Which statement about matter in an ecosystem is true?",
+    "answers": [
+      "Matter is recycled again and again; it is not used up",
+      "Matter is used up and new matter is made each day",
+      "Matter only comes from the Sun",
+      "Matter leaves the Earth when things die"
+    ],
+    "solution": "The same atoms keep cycling among plants, animals, decomposers, soil, air, and water.",
+    "hint": "Think about what the word “cycle” means.",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "A pumpkin rots in a sealed jar until it is a puddle and mold. If you weigh the sealed jar before and after, what will you find?",
+    "answers": [
+      "The mass stays about the same because matter is not lost in a sealed container",
+      "The jar gets much lighter",
+      "The jar gets much heavier",
+      "The jar weighs nothing"
+    ],
+    "solution": "In a sealed container, matter cannot escape, so the total mass stays the same even though the pumpkin changes form.",
+    "hint": "Nothing can get in or out of a sealed jar.",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "A compost pile left open shrinks over months. Where did the missing matter go?",
+    "answers": [
+      "Much of it went into the air as gases like carbon dioxide and water vapor, and some became soil",
+      "It was destroyed",
+      "It turned into sunlight",
+      "It went back in time"
+    ],
+    "solution": "Decomposers release carbon dioxide and water vapor into the air. The rest becomes compost and soil. The matter moved; it was not destroyed.",
+    "hint": "The pile is open to the air.",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      1
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "Can matter be created out of nothing in an ecosystem?",
+    "answers": [
+      "No, matter is reused and changes form",
+      "Yes, plants create matter from nothing",
+      "Yes, decomposers create new matter",
+      "Yes, every animal creates new matter"
+    ],
+    "solution": "Matter is neither created nor destroyed in ordinary changes. Organisms rearrange matter that already exists.",
+    "hint": "Matter cycles; it is not invented.",
+    "format": "recall",
+    "difficulty": 1,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "A seedling in a pot gains 50 grams, but the soil loses almost no mass. How is matter still conserved?",
+    "answers": [
+      "The plant took in matter from the air (carbon dioxide) and water",
+      "The plant created 50 grams of new matter",
+      "The soil lost 50 grams secretly",
+      "Sunlight turned into 50 grams of plant"
+    ],
+    "solution": "The extra mass came from carbon dioxide and water entering the plant. Matter came from somewhere; it was not created.",
+    "hint": "Check every input to the plant.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "Which change shows matter moving from one place to another rather than disappearing?",
+    "answers": [
+      "Leaves decomposing into soil",
+      "A ball being thrown",
+      "A light turning on",
+      "A song getting louder"
+    ],
+    "solution": "Decomposing leaves move matter into the soil. The others are not about matter moving through a cycle.",
+    "hint": "Which choice involves stuff changing form?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "Which word best describes matter in the Cycle of Matter?",
+    "answers": [
+      "Recycled",
+      "Destroyed",
+      "Created",
+      "Lost"
+    ],
+    "solution": "Matter keeps getting reused, or recycled, as it moves through the cycle.",
+    "hint": "Look at the shape of the organizer.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "Water a plant drinks can later leave its leaves as water vapor. What does this show?",
+    "answers": [
+      "Matter moves between living things and the environment",
+      "Water is destroyed by plants",
+      "Plants make new water from sunlight",
+      "Leaves trap water forever"
+    ],
+    "solution": "Water moves from soil into the plant and back into the air, showing matter cycling between organisms and the environment.",
+    "hint": "Where did the water go?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-conservation",
+    "text": "Why is “the dead animal disappeared” not a scientific description?",
+    "answers": [
+      "Its matter did not vanish; decomposers broke it down into substances that went into soil and air",
+      "Dead animals really do vanish",
+      "Animals turn into energy",
+      "Only plants decompose"
+    ],
+    "solution": "Scientists say the animal decomposed. Its matter changed form and moved into soil and air. Matter is conserved.",
+    "hint": "Matter can change form but not vanish.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "How is the movement of energy different from the movement of matter in an ecosystem?",
+    "answers": [
+      "Matter cycles and is reused; energy flows through and is not recycled",
+      "Energy cycles; matter flows one way",
+      "Both cycle in the same way",
+      "Neither moves at all"
+    ],
+    "solution": "Matter cycles among organisms and the environment. Energy enters as sunlight, passes through food chains, and leaves as heat.",
+    "hint": "One loops; one flows through.",
+    "format": "compare",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "Where does the energy in an ecosystem come from first?",
+    "answers": [
+      "The Sun",
+      "The soil",
+      "Decomposers",
+      "Water"
+    ],
+    "solution": "Producers capture energy from sunlight. That energy passes to consumers and decomposers.",
+    "hint": "What do plants use to make food?",
+    "format": "recall",
+    "difficulty": 1,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "Why must the Sun keep shining for an ecosystem to survive, even though matter is recycled?",
+    "answers": [
+      "Energy is not recycled; it is used and lost as heat, so new energy is always needed",
+      "The Sun provides new matter every day",
+      "Matter runs out without the Sun",
+      "It does not need to keep shining"
+    ],
+    "solution": "Organisms use energy and give off heat. Energy cannot loop back to the Sun, so ecosystems need a constant new supply.",
+    "hint": "Matter loops. Does energy loop too?",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "Which of these is energy, not matter?",
+    "answers": [
+      "Sunlight",
+      "Water",
+      "Carbon dioxide",
+      "Humus"
+    ],
+    "solution": "Sunlight is energy. Water, carbon dioxide, and humus are matter: they have mass and take up space.",
+    "hint": "Matter has mass. Which one has none?",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "A compost pile feels warm in the middle. What does that warmth show?",
+    "answers": [
+      "Decomposers release energy as heat while they break down matter",
+      "Matter is being destroyed",
+      "The Sun is inside the pile",
+      "The pile is making new matter"
+    ],
+    "solution": "Busy microbes use energy stored in the scraps and release some as heat. The matter is still there, changing form.",
+    "hint": "What do living things give off when they use energy?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      1
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "A student draws arrows from decomposers back to the Sun for energy. What is wrong?",
+    "answers": [
+      "Energy does not return to the Sun; it leaves the ecosystem as heat",
+      "Nothing; energy cycles like matter",
+      "Decomposers do not use energy",
+      "The arrows should go to animals"
+    ],
+    "solution": "Energy flows one way. Decomposers release energy as heat, which does not return to the Sun or get reused by plants.",
+    "hint": "Energy flows; matter cycles.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "What do plants get from sunlight, and what do they get from air and water?",
+    "answers": [
+      "Energy from sunlight; matter from air and water",
+      "Matter from sunlight; energy from air and water",
+      "Both from soil",
+      "Neither"
+    ],
+    "solution": "Sunlight provides energy. Carbon dioxide and water provide the matter plants build into sugar.",
+    "hint": "Remember: light is energy, not matter.",
+    "format": "compare",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "In a food chain, grass → rabbit → fox, which statement is accurate?",
+    "answers": [
+      "Matter and energy both pass along, but only matter can return to the grass through decomposers and soil",
+      "Energy returns to the grass, but matter does not",
+      "Neither matter nor energy passes along",
+      "Matter is destroyed at the fox"
+    ],
+    "solution": "Both pass from grass to rabbit to fox. When the fox dies, decomposers return its matter to soil for grass; its energy is lost as heat along the way.",
+    "hint": "Which one can be reused by the grass?",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "Which arrow on the Cycle of Matter organizer is about matter, not sunlight energy?",
+    "answers": [
+      "The arrow from soil to plants",
+      "An arrow from the Sun to plants",
+      "An arrow of heat leaving animals",
+      "None of the arrows"
+    ],
+    "solution": "The organizer tracks matter: soil nutrients move to plants. The Sun’s energy is not drawn as part of this cycle.",
+    "hint": "The organizer is about matter.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-energy",
+    "text": "What happens to most of the energy an animal gets from food?",
+    "answers": [
+      "It is used to live and move and is given off as heat",
+      "It is stored as soil",
+      "It is recycled to plants",
+      "It turns into matter"
+    ],
+    "solution": "Animals use energy to move, grow, and keep warm. Much of it leaves as heat and cannot be reused by other organisms.",
+    "hint": "Why do you feel warm after running?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "The packet cover shows a compost bin. What is compost?",
+    "answers": [
+      "Decomposed plant and food waste that becomes rich, soil-like material",
+      "Plastic that has melted",
+      "Fresh soil from a store only",
+      "A kind of rock"
+    ],
+    "solution": "Compost is what decomposers make from scraps and yard waste. It is rich in humus and nutrients.",
+    "hint": "It starts as scraps and ends as dark crumbly material.",
+    "format": "recall",
+    "difficulty": 1,
+    "photoNumbers": [
+      1
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "Which item belongs in a compost bin?",
+    "answers": [
+      "Vegetable peels",
+      "Plastic forks",
+      "Glass jars",
+      "Aluminum foil"
+    ],
+    "solution": "Vegetable peels were once living, so decomposers can break them down. Plastic, glass, and foil do not decompose in compost.",
+    "hint": "Was it once part of a living thing?",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      1,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "How does composting connect to the Cycle of Matter?",
+    "answers": [
+      "It lets decomposers turn waste into nutrients that go back into soil for plants",
+      "It removes matter from the cycle",
+      "It turns waste into sunlight",
+      "It makes new matter"
+    ],
+    "solution": "Composting speeds up the decomposers → soil part of the cycle, returning matter from scraps to plants.",
+    "hint": "Compost ends up in soil.",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      1,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "A compost pile is dry and is not breaking down. What should be added?",
+    "answers": [
+      "Water, to keep the decomposers active",
+      "More plastic",
+      "A lid that seals out all air",
+      "Salt"
+    ],
+    "solution": "Decomposers are living things that need moisture. A dry pile slows decomposition.",
+    "hint": "Decomposers need what all living things need.",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      1
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "Why do gardeners turn (mix) a compost pile?",
+    "answers": [
+      "It adds air so the decomposers can keep working",
+      "It removes all the microbes",
+      "It cools the pile to freezing",
+      "It turns the scraps into plastic"
+    ],
+    "solution": "Most compost microbes need oxygen. Turning the pile adds air and mixes moist and dry layers.",
+    "hint": "What gas do most decomposers need?",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      1
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "How does composting reduce waste?",
+    "answers": [
+      "Food and yard scraps become useful soil instead of trash in a landfill",
+      "It makes trash disappear",
+      "It turns trash into new plastic",
+      "It does not reduce waste"
+    ],
+    "solution": "Composting turns unwanted materials into a useful product, so less waste goes to landfills.",
+    "hint": "Waste = unwanted. Compost = useful.",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      1,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "Which living things do most of the work in a compost bin?",
+    "answers": [
+      "Microbes, fungi, and worms",
+      "Birds and squirrels",
+      "Grass and trees",
+      "Nothing living is involved"
+    ],
+    "solution": "Bacteria, fungi, and worms break down the scraps.",
+    "hint": "Think about decomposers and detritivores.",
+    "format": "classify",
+    "difficulty": 2,
+    "photoNumbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "Two compost bins get the same scraps. One is chopped into small pieces; one has whole cabbages. Which decomposes faster?",
+    "answers": [
+      "The chopped scraps, because more surface is exposed to decomposers",
+      "The whole cabbages",
+      "Both exactly the same",
+      "Neither decomposes"
+    ],
+    "solution": "Smaller pieces give microbes more surface to work on, so they break down faster.",
+    "hint": "Think about the earthworms in the Decomposition Race.",
+    "format": "scenario",
+    "difficulty": 3,
+    "photoNumbers": [
+      1,
+      2
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "A finished compost is spread on a vegetable garden. What happens next in the cycle?",
+    "answers": [
+      "Plants take up nutrients from the compost-enriched soil",
+      "The compost turns back into food scraps",
+      "The compost leaves the cycle",
+      "Animals eat the compost"
+    ],
+    "solution": "Compost improves the soil, and plants absorb the nutrients, continuing the cycle.",
+    "hint": "Which stage takes from soil?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      1,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-compost",
+    "text": "Why should meat and plastic be kept out of a backyard compost bin?",
+    "answers": [
+      "Plastic does not decompose, and meat can smell and attract pests",
+      "Both decompose too quickly",
+      "Both make the compost too dry",
+      "They are nonliving"
+    ],
+    "solution": "Plastic is not food for decomposers. Meat decomposes but can attract animals and create odors in a home compost pile.",
+    "hint": "One cannot decompose; one causes problems.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      1,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "If decomposers stopped working, which stage of the cycle would stop receiving matter first?",
+    "answers": [
+      "Soil",
+      "Animals",
+      "Plants",
+      "The Sun"
+    ],
+    "solution": "Decomposers pass matter to soil. Without them, nutrients would stop returning to the soil.",
+    "hint": "Which arrow leaves decomposers?",
+    "format": "prediction",
+    "difficulty": 2,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "If plants in an area died off, how would the cycle be affected?",
+    "answers": [
+      "Animals would lose food, and less matter would move through the whole cycle",
+      "Only plants would be affected",
+      "Decomposers would make more plants",
+      "Nothing would change"
+    ],
+    "solution": "Plants bring matter into food chains. Without them, animals lack food, and less matter reaches decomposers and soil.",
+    "hint": "Who depends on plants?",
+    "format": "prediction",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "Why does plastic waste cause problems for the Cycle of Matter?",
+    "answers": [
+      "Decomposers cannot break it down, so it does not return to the soil as nutrients",
+      "It decomposes too fast",
+      "It is a nutrient for plants",
+      "It turns into humus quickly"
+    ],
+    "solution": "Most plastics are not food for decomposers. They stay as waste for a very long time instead of cycling.",
+    "hint": "Can microbes eat plastic bottles?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "A city sends all food scraps to a landfill sealed under plastic. What does this do to that matter?",
+    "answers": [
+      "It is kept out of soil where plants could use it",
+      "It goes straight to plants",
+      "It becomes compost in a garden",
+      "It returns to animals immediately"
+    ],
+    "solution": "Sealed landfills slow decomposition and keep the nutrients away from plants. Composting returns them to the cycle.",
+    "hint": "Where would the nutrients be useful?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "A disease kills most of the rabbits in a meadow. How might the Cycle of Matter change there?",
+    "answers": [
+      "Less plant matter is eaten, and less animal waste returns to the soil until the population recovers",
+      "Plants stop growing",
+      "Decomposers disappear",
+      "Soil turns into rock"
+    ],
+    "solution": "Fewer rabbits means less matter moving from plants to animals and from animals to decomposers. The cycle continues but changes speed.",
+    "hint": "Rabbits connect plants and decomposers.",
+    "format": "prediction",
+    "difficulty": 3,
+    "photoNumbers": [
+      4
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "Which human action helps keep matter cycling?",
+    "answers": [
+      "Composting food scraps and leaving leaves to decompose",
+      "Putting yard waste in plastic bags for the landfill",
+      "Spraying chemicals that kill soil microbes",
+      "Covering soil with concrete"
+    ],
+    "solution": "Composting and leaving leaves let decomposers return matter to the soil. The other actions block or slow the cycle.",
+    "hint": "Which action helps decomposers?",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      1,
+      3
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "Very cold, dry places like deserts and the Arctic decompose things slowly. Why?",
+    "answers": [
+      "Decomposers need warmth and moisture to work quickly",
+      "There are too many decomposers",
+      "Cold makes matter disappear",
+      "Decomposers prefer cold and dry"
+    ],
+    "solution": "Decomposers are living things that work fastest when warm and moist, so cold or dry conditions slow them down.",
+    "hint": "What do decomposers need?",
+    "format": "scenario",
+    "difficulty": 2,
+    "photoNumbers": [
+      2
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "If soil loses all of its nutrients, what happens to plants growing in it?",
+    "answers": [
+      "They grow poorly or die",
+      "They grow faster",
+      "They make nutrients from sunlight",
+      "Nothing"
+    ],
+    "solution": "Plants need nutrients from soil. Without them, growth suffers, and that affects every stage after plants.",
+    "hint": "Plants need more than sunlight.",
+    "format": "prediction",
+    "difficulty": 2,
+    "photoNumbers": [
+      3,
+      4
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "Which of these is waste that can return to the Cycle of Matter?",
+    "answers": [
+      "Grass clippings",
+      "A plastic bottle",
+      "A glass jar",
+      "A metal can"
+    ],
+    "solution": "Grass clippings were once living, so decomposers can break them down. The others need recycling programs, not decomposers.",
+    "hint": "Ask yourself: was this item ever part of a living thing?",
+    "format": "reasoning",
+    "difficulty": 2,
+    "photoNumbers": [
+      3
+    ]
+  },
+  {
+    "skill": "cyc-breaks",
+    "text": "Why does every part of the Cycle of Matter depend on decomposers, even animals that never eat dead things?",
+    "answers": [
+      "Decomposers return nutrients to soil so plants can grow, and animals depend on those plants",
+      "Animals eat decomposers every day",
+      "Decomposers make sunlight for animals",
+      "They do not depend on decomposers"
+    ],
+    "solution": "Decomposers keep nutrients cycling to soil and plants. Animals eat plants, so they depend on decomposers indirectly.",
+    "hint": "Follow the cycle all the way around.",
+    "format": "reasoning",
+    "difficulty": 3,
+    "photoNumbers": [
+      2,
+      4
+    ]
+  }
+]
