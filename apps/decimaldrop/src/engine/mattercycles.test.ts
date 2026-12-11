@@ -29,7 +29,8 @@ it('states the key matter-cycle facts correctly',()=>{
  expect(find('largest to smallest rock particles')).toBe('Sand, silt, clay');
  expect(find('what is a microbe')).toBe('A very small life-form, especially a bacterium');
 });
-it('leaves all 484 earlier science and social studies question definitions unchanged',()=>{
+it('leaves the 484 pre-Food-Webs science and social studies question definitions unchanged',()=>{
+ expect(prior.questionHashes).toHaveLength(484);
  for(const r of prior.questionHashes){const [s,n]=r.id.split(':');expect(createHash('sha256').update(JSON.stringify(generateQuestion(s,Number(n)))).digest('hex'),r.id).toBe(r.sha256);}
 });
 it('covers all ten skills in each diagnostic, keeps evidence separate, and round-trips saves',()=>{
@@ -46,3 +47,12 @@ it('lets every matter cycle skill reach Mastered with sustained independent work
  expect(assess(p,Date.now(),'mattercycles').every(e=>e.status==='Mastered')).toBe(true);
 });
 it('keeps the 4 reference photos out of the public repo and matches the private copy when present',()=>{expect(checkArchive('matter-cycles-2026-12-10','photos',4).manifest.count).toBe(4);});
+it('has no second defensible answer or misleading text in reviewed items',()=>{
+ const all=bank.map(q=>[q.text,q.hint,q.solution,...q.choices!].join(' '));
+ expect(bank.find(q=>q.text.includes('things plants use to make sugar'))!.choices).not.toContain('Energy from sunlight');
+ expect(bank.find(q=>q.text.includes('matter moving from one place to another'))!.choices).not.toContain('A ball being thrown');
+ expect(all.filter(t=>t.includes('Decomposition Race'))).toHaveLength(0);
+ expect(all.filter(t=>/cold, dry places like deserts/.test(t))).toHaveLength(0);
+ expect(all.filter(t=>/decomposers such as [^.]*(, and|, |and )insects/i.test(t))).toHaveLength(0);
+ expect(matterCyclesUnit.intel.find(c=>c.title==='Waste')!.text).toContain('most plastics');
+});

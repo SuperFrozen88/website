@@ -2,7 +2,7 @@
 
 > The 4 original photos are kept in the private `whitejs/website-references` repository (`decimaldrop/matter-cycles-2026-12-10/`), unchanged. They are **not** stored here because this repository is published by GitHub Pages and one page shows a student's name. [manifest.json](manifest.json) records each file's byte count and SHA-256 hash.
 
-| # | Page | Coverage | Question skills |
+| # | Page | Coverage | Main skills |
 | --- | --- | --- | --- |
 | 1 | Packet cover (compost bin photo) | Composting as a matter cycle | compost, conservation, energy |
 | 2 | Picture vocabulary: decomposer, environment, interactions, microbe | Definitions | vocab, decomposers, cycle |

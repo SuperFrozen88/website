@@ -159,7 +159,7 @@
       "Waste that could be composted",
       "Microbes",
       "Producers",
-      "Humus already"
+      "Clay"
     ],
     "solution": "They are unwanted materials, so they count as waste. Because they were once living, decomposers can turn them into compost.",
     "hint": "Is it unwanted material?",
@@ -484,14 +484,14 @@
   },
   {
     "skill": "cyc-plants",
-    "text": "Which is NOT one of the materials plants use to make sugar?",
+    "text": "Which is NOT one of the things plants use to make sugar?",
     "answers": [
       "Soil",
       "Carbon dioxide",
       "Water",
-      "Energy from sunlight"
+      "Sunlight"
     ],
-    "solution": "Plants combine carbon dioxide and water using sunlight’s energy. Soil supplies nutrients and support, not the ingredients of sugar.",
+    "solution": "Plants combine carbon dioxide and water, using energy from sunlight, to make sugar. Soil supplies water, nutrients, and support, but it is not an ingredient of sugar.",
     "hint": "The recipe: carbon dioxide + water + light.",
     "format": "classify",
     "difficulty": 2,
@@ -578,7 +578,7 @@
       "It stays exactly the same forever",
       "It turns into sunlight"
     ],
-    "solution": "Decomposers such as bacteria, fungi, and insects break down the body. Its matter returns to the soil and air.",
+    "solution": "Decomposers such as bacteria and fungi, helped by insects and worms, break down the body. Its matter returns to the soil and air.",
     "hint": "Follow the arrow from animals to decomposers.",
     "format": "scenario",
     "difficulty": 2,
@@ -1146,11 +1146,11 @@
     "text": "Which change shows matter moving from one place to another rather than disappearing?",
     "answers": [
       "Leaves decomposing into soil",
-      "A ball being thrown",
+      "A shadow growing longer",
       "A light turning on",
       "A song getting louder"
     ],
-    "solution": "Decomposing leaves move matter into the soil. The others are not about matter moving through a cycle.",
+    "solution": "Decomposing leaves change form and move their matter into the soil. A shadow, a light, and a sound are not matter changing form.",
     "hint": "Which choice involves stuff changing form?",
     "format": "reasoning",
     "difficulty": 2,
@@ -1496,7 +1496,7 @@
       "Nothing living is involved"
     ],
     "solution": "Bacteria, fungi, and worms break down the scraps.",
-    "hint": "Think about decomposers and detritivores.",
+    "hint": "Think about decomposers and the worms that help them.",
     "format": "classify",
     "difficulty": 2,
     "photoNumbers": [
@@ -1514,7 +1514,7 @@
       "Neither decomposes"
     ],
     "solution": "Smaller pieces give microbes more surface to work on, so they break down faster.",
-    "hint": "Think about the earthworms in the Decomposition Race.",
+    "hint": "Smaller pieces have more surface for decomposers to work on.",
     "format": "scenario",
     "difficulty": 3,
     "photoNumbers": [
@@ -1663,7 +1663,7 @@
   },
   {
     "skill": "cyc-breaks",
-    "text": "Very cold, dry places like deserts and the Arctic decompose things slowly. Why?",
+    "text": "Very cold places like the Arctic and very dry places like deserts decompose things slowly. Why?",
     "answers": [
       "Decomposers need warmth and moisture to work quickly",
       "There are too many decomposers",
