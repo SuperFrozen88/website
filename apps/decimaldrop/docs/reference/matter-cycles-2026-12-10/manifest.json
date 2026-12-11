@@ -1,0 +1,31 @@
+{
+  "source": "Photos sent via Messages, copied unchanged 2026-12-10",
+  "description": "Matter Cycles lesson pages: cover, picture vocabulary (two sheets), Cycle of Matter organizer",
+  "count": 4,
+  "files": [
+    {
+      "number": 1,
+      "filename": "IMG_6130.HEIC",
+      "bytes": 2304829,
+      "sha256": "d6cf57596a3b1322cb53a1e68c916e011708160a9fd147b638df8db95acab2bb"
+    },
+    {
+      "number": 2,
+      "filename": "IMG_6131.HEIC",
+      "bytes": 2394395,
+      "sha256": "9bd8fb9e593cb8c8a9f65b792de70a32535f2aca2e641828c853c95a90753354"
+    },
+    {
+      "number": 3,
+      "filename": "IMG_6132.HEIC",
+      "bytes": 2372597,
+      "sha256": "239eabe326f0a5c76d5dee1bd482e9d4e40e83ab8325a97c03d692ed911224c8"
+    },
+    {
+      "number": 4,
+      "filename": "IMG_6133.HEIC",
+      "bytes": 2305899,
+      "sha256": "ab8f08b206ca87330f41ee9b71b57d5976357d7d600d28e907ba27afbc013f2c"
+    }
+  ]
+}
