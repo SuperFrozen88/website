@@ -31,7 +31,10 @@ it('provides 192 distinct, validated seeded questions across 12 skills and four 
   for(const q of many(s.id)){
    expect(validateQuestion(q),q.id).toBe(true);expect(validAnswer(q.answer,q),q.id).toBe(true);
    expect(q.solution,q.id).toContain(q.answer);expect(q.hint.length).toBeGreaterThan(20);
-   expect(q.text+' '+q.solution,q.id).not.toMatch(/\.\.(?!\.)/);
+   const shown=[q.text,q.solution,q.hint,...(q.choices||[]),q.figure?JSON.stringify(q.figure):''].join(' ');
+   expect(shown,q.id).not.toMatch(/(?<!\.)\.\.(?!\.)|FigureSpec/);
+   // Screen-reader text names the base shape, as the picture shows it, but never states the count asked for.
+   if(q.format==='figure-count')expect(q.figure!.alt,q.id).not.toMatch(new RegExp(`\\b(${q.answer}|${['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'][+q.answer]})\\b(?!-sided)`,'i'));
    if(q.choices){expect(new Set(q.choices).size).toBe(q.choices.length);expect(q.choices.length).toBeGreaterThanOrEqual(3);for(const c of q.choices)if(c!==q.answer)expect(validAnswer(c,q)).toBe(false);}
    else expect(q.answer).toMatch(/^\d+$/);
    for(const f of figures(q.figure)){expect(f.alt.length).toBeGreaterThan(10);expect(JSON.stringify(f)).not.toMatch(/\d\.\d/);}
@@ -41,8 +44,8 @@ it('provides 192 distinct, validated seeded questions across 12 skills and four 
 });
 
 it('accepts counts typed with commas, units, or degree signs, and rejects other numbers',()=>{
- for(const [raw,n] of [['240','240'],['240 cu ft','240'],['24,000','24000'],['24,000 cu cm','24000'],['90°','90'],['3 layers','3'],[' 7 ','7']])expect(countWithOptionalUnit(raw)).toBe(n);
- for(const raw of ['','cu ft','2 4','24,00','one','-3','2.5','2,000.5','20 sq cm','20 square inches','20 Sq. ft'])expect(countWithOptionalUnit(raw)).toBeNull();
+ for(const [raw,n] of [['240','240'],['240 cu ft','240'],['24,000','24000'],['24,000 cu cm','24000'],['90°','90'],['3 layers','3'],[' 7 ','7'],['6 square faces','6'],['6 squares','6']])expect(countWithOptionalUnit(raw)).toBe(n);
+ for(const raw of ['','cu ft','2 4','24,00','one','-3','2.5','2,000.5','20 sq cm','20 square inches','20 Sq. ft','20 sq. units','20 square cm'])expect(countWithOptionalUnit(raw)).toBeNull();
  const q=geometryQuestion('geo-volume',0);expect(validAnswer(q.answer+' cu cm',q)).toBe(true);expect(validAnswer(String(Number(q.answer)+1),q)).toBe(false);
 });
 
@@ -91,7 +94,7 @@ it('draws triangles with the labeled side lengths and angle measures',()=>{
 
 it('counts cubes and volumes that match the drawn figure',()=>{
  for(const q of many('geo-cubes',400)){const fs=figures(q.figure);if(q.format==='prism'||q.format==='stack')expect(Number(q.answer)).toBe(fs[0].kind==='cubes'&&fs[0].cubes.length);
-  if(q.format==='compare'){const [a,b]=fs.map(f=>f.kind==='cubes'?f.cubes.length:0);expect(q.answer).toBe(`FigureSpec A ${a<b?'<':a>b?'>':'='} FigureSpec B`);}
+  if(q.format==='compare'){const [a,b]=fs.map(f=>f.kind==='cubes'?f.cubes.length:0);expect(q.answer).toBe(`Figure A ${a<b?'<':a>b?'>':'='} Figure B`);}
   if(q.format==='builds'){const n=Number(q.text.match(/has (\d+) unit cubes/)![1]);let count=0;for(let a=1;a<=n;a++)for(let b=a;b<=n;b++)for(let c=b;c<=n;c++)if(a*b*c===n)count++;expect(Number(q.answer)).toBe(count);}}
  for(const q of many('geo-volume',400)){const [f]=figures(q.figure);if(q.format==='figure'&&f.kind==='box')expect(Number(q.answer)).toBe(f.l*f.w*f.h);if(q.format==='layers'&&f?.kind==='box')expect(Number(q.answer)).toBe(f.h);}
  for(const q of many('geo-estimate',400)){const per=Number(q.text.match(/(\d+) cu /)?.[1]);const [f]=figures(q.figure);if(f?.kind==='box'&&q.format==='figure')expect(Number(q.answer)).toBe(f.l*f.w*f.h*per);if(f?.kind==='box'&&q.format==='count-boxes')expect(Number(q.answer)).toBe(f.l*f.w*f.h);}
@@ -134,6 +137,12 @@ it('covers all twelve skills in each diagnostic quiz, keeps evidence separate, a
  expect(generateQuestion('geo-polygons',3)).toEqual(geometryQuestion('geo-polygons',3));
 });
 
+it('submitting a count accepts a unit word and rejects a square unit with its own message',()=>{
+ const p=startSession(emptyProgress(),'quick',['geo-volume'],'geometry'),q=p.active!.questions[0];expect(q.kind).toBe('numeric');
+ expect(advance(submitDraft(p,`${q.answer} cubic units`,20,''),20).active!.responses[0].correct).toBe(true);
+ expect(()=>submitDraft(p,`${q.answer} sq cm`,20,'')).toThrow('Square units measure area');
+ expect(()=>submitDraft(p,'about 20',20,'')).toThrow('Enter a whole number');
+});
 it('every geometry skill can reach Mastered only with sustained varied evidence',()=>{
  let p=emptyProgress();for(const s of geometrySkills)for(let i=0;i<3;i++)p=finish(startSession(p,'quick',[s.id],'geometry'));
  expect(assess(p,Date.now(),'geometry').map(e=>e.status)).toEqual(geometrySkills.map(()=>'Mastered'));

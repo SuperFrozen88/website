@@ -4,7 +4,7 @@ import type { Unit } from './units';
 // practice and Lesson Check pages plus the Mid-Chapter Checkpoint. Spiral Review items on those
 // pages belong to other chapters and are not practiced here. Questions are original.
 // Note: this book defines a trapezoid as having EXACTLY one pair of parallel sides
-// (“Trapezoids are never parallelograms”), and every classification below follows that.
+// (p. 476B: “What quadrilateral has exactly one pair of parallel sides?” “A trapezoid”), and every classification below follows that.
 const definitions=[
  ['polygons','Polygons','Name polygons','Count the sides or vertices: 3 triangle, 4 quadrilateral, 5 pentagon, 6 hexagon, 7 heptagon, 8 octagon, 9 nonagon, 10 decagon.'],
  ['regular','Polygons','Regular or not regular','A regular polygon needs BOTH all sides congruent and all angles congruent. Check the tick marks and the angle marks.'],
@@ -129,11 +129,11 @@ type SolidInfo={cat:'prism'|'pyramid'|'cone'|'cylinder'|'sphere';n:number;desc:s
 const SOLIDS:Record<SolidName,SolidInfo>={
  'cube':{cat:'prism',n:4,desc:'It has 6 congruent square faces.',alt:'A box-shaped solid whose faces are all the same size square (hidden edges dashed)'},
  'rectangular prism':{cat:'prism',n:4,desc:'It has 2 congruent rectangle bases and 4 rectangle lateral faces, and its faces are not all squares.',alt:'A box-shaped solid with rectangle faces (hidden edges dashed)'},
- 'triangular prism':{cat:'prism',n:3,desc:'It has 2 congruent triangle bases and 3 rectangle lateral faces.',alt:'A solid with a triangle at each end joined by 3 rectangles (hidden edges dashed)'},
+ 'triangular prism':{cat:'prism',n:3,desc:'It has 2 congruent triangle bases and 3 rectangle lateral faces.',alt:'A solid with a triangle at each end joined by rectangles (hidden edges dashed)'},
  'pentagonal prism':{cat:'prism',n:5,desc:'It has 2 congruent pentagon bases and 5 rectangle lateral faces.',alt:'A solid with a five-sided figure at each end joined by rectangles (hidden edges dashed)'},
  'hexagonal prism':{cat:'prism',n:6,desc:'It has 2 congruent hexagon bases and 6 rectangle lateral faces.',alt:'A solid with a six-sided figure at each end joined by rectangles (hidden edges dashed)'},
- 'triangular pyramid':{cat:'pyramid',n:3,desc:'It has 4 faces, and all of them are triangles.',alt:'A solid with a triangle base and three triangle faces meeting at a point (hidden edges dashed)'},
- 'square pyramid':{cat:'pyramid',n:4,desc:'It has 1 square base and 4 triangle lateral faces that meet at a vertex.',alt:'A solid with a square base and four triangle faces meeting at a point (hidden edges dashed)'},
+ 'triangular pyramid':{cat:'pyramid',n:3,desc:'It has 4 faces, and all of them are triangles.',alt:'A solid with a triangle base and triangle faces meeting at a point (hidden edges dashed)'},
+ 'square pyramid':{cat:'pyramid',n:4,desc:'It has 1 square base and 4 triangle lateral faces that meet at a vertex.',alt:'A solid with a square base and triangle faces meeting at a point (hidden edges dashed)'},
  'pentagonal pyramid':{cat:'pyramid',n:5,desc:'It has 1 pentagon base and 5 triangle lateral faces that meet at a vertex.',alt:'A solid with a five-sided base and triangle faces meeting at a point (hidden edges dashed)'},
  'hexagonal pyramid':{cat:'pyramid',n:6,desc:'It has 1 hexagon base and 6 triangle lateral faces that meet at a vertex.',alt:'A solid with a six-sided base and triangle faces meeting at a point (hidden edges dashed)'},
  'cone':{cat:'cone',n:0,desc:'It has 1 circular base and 1 curved surface that comes to a point.',alt:'A solid with one flat circle and a curved surface that narrows to a point'},
@@ -370,9 +370,9 @@ export function geometryQuestion(skill:string,seed:number):Question {
    text='Count the unit cubes used to build this solid figure. It is one cube deep, so you can see every cube.';numeric(N);
    solution=`Count column by column, left to right: ${hs.join(' + ')} = ${N} unit cubes.`;}
   else if(v===2){const A=at(STACKS,k),B=k%3===2?[...A.slice(1),A[0]]:at(STACKS,k+3),a=sum(A),b=sum(B),sym=a<b?'<':a>b?'>':'=';
-   figure={kind:'group',alt:'Two figures built from unit cubes, one cube deep',items:[{label:'FigureSpec A',figure:{kind:'cubes',alt:`FigureSpec A: columns of heights ${A.join(', ')}`,cubes:stack(A)}},{label:'FigureSpec B',figure:{kind:'cubes',alt:`FigureSpec B: columns of heights ${B.join(', ')}`,cubes:stack(B)}}]};
-   text='Compare the number of unit cubes in each solid figure. Which is true?';choose(`FigureSpec A ${sym} FigureSpec B`,(['<','>','='].filter(x=>x!==sym)).map(x=>`FigureSpec A ${x} FigureSpec B`));
-   solution=`FigureSpec A: ${A.join(' + ')} = ${a} cubes. FigureSpec B: ${B.join(' + ')} = ${b} cubes. ${a} ${sym} ${b}, so ${answer}.`;}
+   figure={kind:'group',alt:'Two figures built from unit cubes, one cube deep',items:[{label:'Figure A',figure:{kind:'cubes',alt:`Figure A: columns of heights ${A.join(', ')}`,cubes:stack(A)}},{label:'Figure B',figure:{kind:'cubes',alt:`Figure B: columns of heights ${B.join(', ')}`,cubes:stack(B)}}]};
+   text='Compare the number of unit cubes in each solid figure. Which is true?';choose(`Figure A ${sym} Figure B`,(['<','>','='].filter(x=>x!==sym)).map(x=>`Figure A ${x} Figure B`));
+   solution=`Figure A: ${A.join(' + ')} = ${a} cubes. Figure B: ${B.join(' + ')} = ${b} cubes. ${a} ${sym} ${b}, so ${answer}.`;}
   else {const N=at([18,16,12,8,24,20,10,30],k),builds=prismBuilds(N),who=at(NAMES_PEOPLE,k+3);
    text=`${who} has ${N} unit cubes. How many different rectangular prisms can be built using all ${N} cubes? (Turning a prism does not make a new one.)`;numeric(builds.length);
    solution=`List the length × width × height choices whose product is ${N}: ${builds.join('; ')}. That makes ${builds.length} different prisms.`;}
@@ -427,7 +427,7 @@ export function geometryQuestion(skill:string,seed:number):Question {
   break;}
  }
  // Lengths such as “4 in.” can end a sentence; keep one period, not two.
- const single=(t:string)=>t.replace(/\.\.(?!\.)/g,'.');text=single(text);solution=single(solution);
+ const single=(t:string)=>t.replace(/(?<!\.)\.\.(?!\.)/g,'.');text=single(text);solution=single(solution);
  const q:Question={id:`${skill}:${seed}`,skill,difficulty,kind:choices?'choice':'numeric',family:`${skill}-${v}`,format,text,answer,equivalents:[],choices,solution,hint,misconceptions:{},estimatedSeconds:difficulty>=3?90:60,source:'Family-supplied Go Math! Grade 5 Chapter 11 pages: Lessons 11.1–11.7 and the Mid-Chapter Checkpoint (5.G.3, 5.G.4, 5.MD.3, 5.MD.4). Original practice questions.',...(figure?{figure}:{}),proof:{op:'geometry',values:[],result:0}};
  if(!text||!answer||!solution||!hint||choices&&(new Set(choices).size!==choices.length||choices.length<3||!choices.includes(answer))||!choices&&!/^\d+$/.test(answer))throw new Error(`Invalid geometry question ${q.id}`);
  return q;

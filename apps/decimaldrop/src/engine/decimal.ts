@@ -44,10 +44,11 @@ export function divideExact(a:string,b:string):string|null {
 }
 export const decimalPlaces=(raw:string)=>normalizeExact(raw)?.split('.')[1]?.length||0;
 // Geometry answers are whole-number counts and measures. Accept thousands commas and a trailing
-// unit or word, so "24,000", "240 cu ft", "90°", and "3 layers" all count. Square units are
-// rejected: they measure area, never the volume or count being asked for.
+// unit or word, so "24,000", "240 cu ft", "90°", and "3 layers" all parse. A square unit such as
+// "sq cm" is rejected because it measures area; "6 square faces" is still a count.
+export const isSquareUnit=(t:string)=>/\b(?:sq\.?|square)\s*(?:units?|in\.?|inch(?:es)?|ft\.?|feet|foot|cm|centimeters?|m|meters?|yd\.?|yards?)(?![a-z])/i.test(t);
 export function countWithOptionalUnit(raw:string):string|null {
  const m=raw.trim().match(/^(\d{1,3}(?:,\d{3})+|\d{1,15})\s*(°|[a-z][a-z.]*(?:\s+[a-z][a-z.]*){0,3})?$/i);
- if(!m||/\b(?:sq|square)\b/i.test(m[2]||''))return null;
+ if(!m||isSquareUnit(m[2]||''))return null;
  return normalizeExact(m[1].replace(/,/g,''));
 }
