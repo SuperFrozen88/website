@@ -4,7 +4,8 @@ import type { Unit } from './units';
 // practice and Lesson Check pages plus the Mid-Chapter Checkpoint. Spiral Review items on those
 // pages belong to other chapters and are not practiced here. Questions are original.
 // Note: this book defines a trapezoid as having EXACTLY one pair of parallel sides
-// (p. 476B: “What quadrilateral has exactly one pair of parallel sides?” “A trapezoid”), and every classification below follows that.
+// (p. 476B gives “A trapezoid” for exactly one pair, and the checked p. 482 answer for a square lists no trapezoid).
+// Every classification below follows that.
 const definitions=[
  ['polygons','Polygons','Name polygons','Count the sides or vertices: 3 triangle, 4 quadrilateral, 5 pentagon, 6 hexagon, 7 heptagon, 8 octagon, 9 nonagon, 10 decagon.'],
  ['regular','Polygons','Regular or not regular','A regular polygon needs BOTH all sides congruent and all angles congruent. Check the tick marks and the angle marks.'],

@@ -17,6 +17,6 @@ The photos cover the practice page (A side) and Lesson Check / Spiral Review pag
 
 Spiral Review items on the B pages (measurement conversions, elapsed time, fractions, division, coordinate grids) belong to other chapters and are not practiced here.
 
-This book defines a trapezoid as a quadrilateral with **exactly one** pair of parallel sides (photo 6, p. 476B: “What quadrilateral has exactly one pair of parallel sides?” is answered “A trapezoid”). The app follows that definition everywhere.
+This book defines a trapezoid as a quadrilateral with **exactly one** pair of parallel sides (photo 6, p. 476B answers “What quadrilateral has exactly one pair of parallel sides?” with “A trapezoid”, and on photo 16, p. 482, the checked answer for a square is “quadrilateral, square, rectangle, rhombus”, with no trapezoid). The app follows that definition everywhere.
 
 The `geo-` skills have their own evidence; earlier units and saves are unchanged.

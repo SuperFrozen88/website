@@ -44,8 +44,8 @@ it('provides 192 distinct, validated seeded questions across 12 skills and four 
 });
 
 it('accepts counts typed with commas, units, or degree signs, and rejects other numbers',()=>{
- for(const [raw,n] of [['240','240'],['240 cu ft','240'],['24,000','24000'],['24,000 cu cm','24000'],['90°','90'],['3 layers','3'],[' 7 ','7'],['6 square faces','6'],['6 squares','6']])expect(countWithOptionalUnit(raw)).toBe(n);
- for(const raw of ['','cu ft','2 4','24,00','one','-3','2.5','2,000.5','20 sq cm','20 square inches','20 Sq. ft','20 sq. units','20 square cm'])expect(countWithOptionalUnit(raw)).toBeNull();
+ for(const [raw,n] of [['240','240'],['240 cu ft','240'],['24,000','24000'],['24,000 cu cm','24000'],['90°','90'],['3 layers','3'],[' 7 ','7'],['6 square faces','6'],['6 squares','6'],['5 square pyramid faces','5'],['20 squared','20']])expect(countWithOptionalUnit(raw)).toBe(n);
+ for(const raw of ['','cu ft','2 4','24,00','one','-3','2.5','2,000.5','20 sq cm','20 square inches','20 Sq. ft','20 sq. units','20 square cm','20 sq','20 sq.','20 sq ins','20 sq yds','20 sq mm','20 sqft','20 sq.ft','20 square feet','20 square millimeters','20 square kilometers','20 sq mi'])expect(countWithOptionalUnit(raw)).toBeNull();
  const q=geometryQuestion('geo-volume',0);expect(validAnswer(q.answer+' cu cm',q)).toBe(true);expect(validAnswer(String(Number(q.answer)+1),q)).toBe(false);
 });
 
@@ -140,7 +140,7 @@ it('covers all twelve skills in each diagnostic quiz, keeps evidence separate, a
 it('submitting a count accepts a unit word and rejects a square unit with its own message',()=>{
  const p=startSession(emptyProgress(),'quick',['geo-volume'],'geometry'),q=p.active!.questions[0];expect(q.kind).toBe('numeric');
  expect(advance(submitDraft(p,`${q.answer} cubic units`,20,''),20).active!.responses[0].correct).toBe(true);
- expect(()=>submitDraft(p,`${q.answer} sq cm`,20,'')).toThrow('Square units measure area');
+ for(const unit of ['sq cm','sq','square inches'])expect(()=>submitDraft(p,`${q.answer} ${unit}`,20,'')).toThrow('Square units measure area');
  expect(()=>submitDraft(p,'about 20',20,'')).toThrow('Enter a whole number');
 });
 it('every geometry skill can reach Mastered only with sustained varied evidence',()=>{
