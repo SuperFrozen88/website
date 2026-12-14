@@ -40,3 +40,11 @@
 .unit-division{border-bottom-color:#7ad7ff}.unit-division .unit-card-art{color:#7ad7ff}
 .unit-ecosystems{border-bottom-color:#9fd36b}.unit-ecosystems .unit-card-art{color:#9fd36b}
 .unit-mattercycles{border-bottom-color:#d2a86a}.unit-mattercycles .unit-card-art{color:#d2a86a}
+.unit-geometry{border-bottom-color:#ff9ecb}.unit-geometry .unit-card-art{color:#ff9ecb}
+.geo-figure{margin:14px 0 6px;padding:14px;border-radius:14px;background:#f8fbff;border:1px solid #d5e0f2;display:flex;flex-direction:column;align-items:center;gap:6px;color:#1d2433}
+.geo-figure svg{display:block;height:auto}
+.geo-figure figcaption,.geo-figure-item small{font-size:12px;font-weight:600;color:#3a4660}
+.geo-figure-group{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:18px}
+.geo-figure-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1 1 140px;max-width:300px}
+.geo-figure-item>span{font-size:13px;font-weight:800;letter-spacing:.04em;color:#1d2433}
+.debrief-body .geo-figure{max-width:420px}
