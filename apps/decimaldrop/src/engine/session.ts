@@ -4,7 +4,7 @@ import { scienceBank } from './science';
 import { skills, allSkills, skillsFor, modes, assessmentConfig } from './curriculum';
 import { assess, allResponses } from './assessment';
 import { generateQuestion,remixBank } from './questions';
-import { validAnswer, parseDecimal, decimal, normalizeExact, looseWholeNumber } from './decimal';
+import { validAnswer, parseDecimal, decimal, normalizeExact, countWithOptionalUnit } from './decimal';
 import type { Progress, Session, Mode, Question, Response } from './types';
 export const emptyProgress=():Progress=>({version:1,sessions:[],active:null,xp:0,sound:false});
 const emptyDraft=()=>({answer:'',work:'',hinted:false,answers:[] as string[],elapsed:0});
@@ -88,7 +88,8 @@ export function advance(p:Progress,seconds:number,early=false):Progress {
 export function submitDraft(p:Progress,answer:string,elapsed:number,work:string):Progress {
  if(!p.active)return p;
  const s=p.active,q=s.questions[s.responses.length];
- if(!answer.trim()||q.kind==='numeric'&&(q.proof.op==='geometry'?looseWholeNumber(answer)===null:q.proof.op==='multiply'||q.proof.op==='divide'?normalizeExact(answer)===null:parseDecimal(answer)===null))throw new Error('Enter a number, such as 4.50.');
+ if(q.kind==='numeric'&&q.proof.op==='geometry'&&countWithOptionalUnit(answer)===null)throw new Error(/\b(?:sq|square)\b/i.test(answer)?'Square units measure area. Enter the number, with a cubic unit or no unit.':'Enter a whole number, such as 240 or 240 cu ft.');
+ if(!answer.trim()||q.kind==='numeric'&&(q.proof.op==='geometry'?countWithOptionalUnit(answer)===null:q.proof.op==='multiply'||q.proof.op==='divide'?normalizeExact(answer)===null:parseDecimal(answer)===null))throw new Error('Enter a number, such as 4.50.');
  return {...p,active:{...s,draft:{...s.draft,answer,work,elapsed,firstHinted:s.draft.firstHinted??s.draft.hinted,answers:[...s.draft.answers,answer]}}};
 }
 export function achievements(p:Progress){const responses=allResponses(p).map(r=>r.response);return [

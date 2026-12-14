@@ -1,17 +1,17 @@
 import { it,expect } from 'vitest';
-import { geometryBank,geometrySkills,geometryQuestion,geometryUnit,geometryLessonMap } from './geometry';
+import { geometryBank,geometrySkills,geometryQuestion,geometryUnit } from './geometry';
 import { ngon,triangle,quad,interiorAngles,sideLengths,type P } from './figure-geometry';
-import { validAnswer,looseWholeNumber } from './decimal';
+import { validAnswer,countWithOptionalUnit } from './decimal';
 import { generateQuestion,validateQuestion } from './questions';
 import { emptyProgress,startSession,submitDraft,advance } from './session';
 import { assess,readiness } from './assessment';
 import { importProgress } from './storage';
 import { unitOfSkill } from './units';
 import { checkArchive } from './reference-archive';
-import type { Figure,Progress,QuadType } from './types';
+import type { FigureSpec,Progress,QuadType } from './types';
 const finish=(p:Progress)=>{while(p.active){const q=p.active.questions[p.active.responses.length];p=advance(submitDraft(p,q.answer,30,''),30);}return p;};
 const many=(skill:string,n=1000)=>Array.from({length:n},(_,seed)=>geometryQuestion(skill,seed));
-const figures=(f?:Figure):Figure[]=>!f?[]:f.kind==='group'?f.items.flatMap(i=>figures(i.figure)):[f];
+const figures=(f?:FigureSpec):FigureSpec[]=>!f?[]:f.kind==='group'?f.items.flatMap(i=>figures(i.figure)):[f];
 
 // Independent measuring helpers for the figure tests.
 const len=(a:P,b:P)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -26,11 +26,12 @@ it('provides 192 distinct, validated seeded questions across 12 skills and four 
  expect(geometrySkills).toHaveLength(12);expect(geometryBank).toHaveLength(192);
  expect(new Set(geometryBank.map(q=>JSON.stringify([q.text,[...(q.choices||[])].sort(),q.figure||null]))).size).toBe(192);
  for(const s of geometrySkills){
-  expect(unitOfSkill(s.id)).toBe('geometry');expect(geometryLessonMap[s.id]).toBeTruthy();
+  expect(unitOfSkill(s.id)).toBe('geometry');
   expect(new Set(geometryBank.filter(q=>q.skill===s.id).map(q=>q.family)).size).toBe(4);
   for(const q of many(s.id)){
    expect(validateQuestion(q),q.id).toBe(true);expect(validAnswer(q.answer,q),q.id).toBe(true);
    expect(q.solution,q.id).toContain(q.answer);expect(q.hint.length).toBeGreaterThan(20);
+   expect(q.text+' '+q.solution,q.id).not.toMatch(/\.\.(?!\.)/);
    if(q.choices){expect(new Set(q.choices).size).toBe(q.choices.length);expect(q.choices.length).toBeGreaterThanOrEqual(3);for(const c of q.choices)if(c!==q.answer)expect(validAnswer(c,q)).toBe(false);}
    else expect(q.answer).toMatch(/^\d+$/);
    for(const f of figures(q.figure)){expect(f.alt.length).toBeGreaterThan(10);expect(JSON.stringify(f)).not.toMatch(/\d\.\d/);}
@@ -40,8 +41,8 @@ it('provides 192 distinct, validated seeded questions across 12 skills and four 
 });
 
 it('accepts counts typed with commas, units, or degree signs, and rejects other numbers',()=>{
- for(const [raw,n] of [['240','240'],['240 cu ft','240'],['24,000','24000'],['24,000 cu cm','24000'],['90°','90'],['3 layers','3'],[' 7 ','7']])expect(looseWholeNumber(raw)).toBe(n);
- for(const raw of ['','cu ft','2 4','24,00','one'])expect(looseWholeNumber(raw)).toBeNull();
+ for(const [raw,n] of [['240','240'],['240 cu ft','240'],['24,000','24000'],['24,000 cu cm','24000'],['90°','90'],['3 layers','3'],[' 7 ','7']])expect(countWithOptionalUnit(raw)).toBe(n);
+ for(const raw of ['','cu ft','2 4','24,00','one','-3','2.5','2,000.5','20 sq cm','20 square inches','20 Sq. ft'])expect(countWithOptionalUnit(raw)).toBeNull();
  const q=geometryQuestion('geo-volume',0);expect(validAnswer(q.answer+' cu cm',q)).toBe(true);expect(validAnswer(String(Number(q.answer)+1),q)).toBe(false);
 });
 
@@ -55,7 +56,7 @@ it('draws regular polygons with equal sides and angles, and non-regular ones wit
   angles(e.points).forEach((x,i)=>angles(e.points).forEach((y,j)=>expect(close(x,y,1e-6)).toBe(e.arcs[i]===e.arcs[j])));
   sides(a.points).forEach((x,i)=>sides(a.points).forEach((y,j)=>expect(close(x,y,1e-6)).toBe(a.ticks[i]===a.ticks[j])));
  }
- for(let variant=0;variant<300;variant++)for(let n=3;n<=10;n++)for(const style of ['irregular','concave'] as const){
+ for(let variant=0;variant<997;variant++)for(let n=3;n<=10;n++)for(const style of ['irregular','concave'] as const){
   if(style==='concave'&&n<5)continue;
   const p=ngon({kind:'ngon',alt:'x',n,style,variant}).points,a=interiorAngles(p),s=sideLengths(p);
   expect(a.reduce((x,y)=>x+y,0)).toBeCloseTo((n-2)*180,6);expect(allEqual(s)&&allEqual(a)).toBe(false);
@@ -90,7 +91,7 @@ it('draws triangles with the labeled side lengths and angle measures',()=>{
 
 it('counts cubes and volumes that match the drawn figure',()=>{
  for(const q of many('geo-cubes',400)){const fs=figures(q.figure);if(q.format==='prism'||q.format==='stack')expect(Number(q.answer)).toBe(fs[0].kind==='cubes'&&fs[0].cubes.length);
-  if(q.format==='compare'){const [a,b]=fs.map(f=>f.kind==='cubes'?f.cubes.length:0);expect(q.answer).toBe(`Figure A ${a<b?'<':a>b?'>':'='} Figure B`);}
+  if(q.format==='compare'){const [a,b]=fs.map(f=>f.kind==='cubes'?f.cubes.length:0);expect(q.answer).toBe(`FigureSpec A ${a<b?'<':a>b?'>':'='} FigureSpec B`);}
   if(q.format==='builds'){const n=Number(q.text.match(/has (\d+) unit cubes/)![1]);let count=0;for(let a=1;a<=n;a++)for(let b=a;b<=n;b++)for(let c=b;c<=n;c++)if(a*b*c===n)count++;expect(Number(q.answer)).toBe(count);}}
  for(const q of many('geo-volume',400)){const [f]=figures(q.figure);if(q.format==='figure'&&f.kind==='box')expect(Number(q.answer)).toBe(f.l*f.w*f.h);if(q.format==='layers'&&f?.kind==='box')expect(Number(q.answer)).toBe(f.h);}
  for(const q of many('geo-estimate',400)){const per=Number(q.text.match(/(\d+) cu /)?.[1]);const [f]=figures(q.figure);if(f?.kind==='box'&&q.format==='figure')expect(Number(q.answer)).toBe(f.l*f.w*f.h*per);if(f?.kind==='box'&&q.format==='count-boxes')expect(Number(q.answer)).toBe(f.l*f.w*f.h);}
@@ -110,7 +111,11 @@ it('uses textbook facts from the supplied pages',()=>{
  expect(find('geo-tri-angles',t=>t.startsWith('Mary')).answer).toMatch(/^No\./);
  expect(find('geo-solids',t=>t.startsWith('Nanako')).answer).toMatch(/^No\./);
  expect(find('geo-solid-parts',t=>t==='In what shape are the lateral faces of a pyramid?').answer).toBe('Triangles');
- expect(find('geo-polygons',t=>t==='How many vertices does a heptagon have?')?.answer??'7').toBe('7');
+ expect(find('geo-polygons',t=>t==='How many vertices does a heptagon have?').answer).toBe('7');
+ for(const q of many('geo-solid-parts',400).filter(q=>/square pyramid/.test(q.text)&&q.format!=='which-faces'))expect(q.solution,q.id).toContain('1 square base');
+ for(const q of many('geo-solid-parts',2000))expect(q.solution,q.id).not.toMatch(/pyramid has 1 rectangle base/);
+ // Each distractor's explanation names its own value, so the explanation stays true of every choice.
+ for(const q of many('geo-estimate',2000).filter(q=>q.format==='reasonable'))for(const c of q.choices!)expect(q.solution,q.id).toContain(c.split(' ')[0]);
  const square=many('geo-quads',400).find(q=>q.figure?.kind==='quad'&&q.figure.type==='square'&&q.format!=='best-name')!;expect(square.answer).toBe('Quadrilateral, parallelogram, rectangle, rhombus, square');
  const trap=many('geo-quads',400).find(q=>q.figure?.kind==='quad'&&q.figure.type==='trapezoid'&&q.format!=='best-name')!;expect(trap.answer).toBe('Quadrilateral, trapezoid');
  expect(geometryQuestion('geo-volume',6).text).toContain('cubic inches');

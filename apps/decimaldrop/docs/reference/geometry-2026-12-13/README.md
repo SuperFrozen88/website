@@ -17,6 +17,6 @@ The photos cover the practice page (A side) and Lesson Check / Spiral Review pag
 
 Spiral Review items on the B pages (measurement conversions, elapsed time, fractions, division, coordinate grids) belong to other chapters and are not practiced here.
 
-This book defines a trapezoid as a quadrilateral with **exactly one** pair of parallel sides (page 6: “Trapezoids are never parallelograms”). The app follows that definition everywhere.
+This book defines a trapezoid as a quadrilateral with **exactly one** pair of parallel sides (photo 8, p. 480B: “Trapezoids are never parallelograms”). The app follows that definition everywhere.
 
 The `geo-` skills have their own evidence; earlier units and saves are unchanged.

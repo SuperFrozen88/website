@@ -10,7 +10,7 @@ test('geometry mobile diagnostic covers every skill, draws figures, and gives fe
  await p.getByRole('button',{name:'Launch mission',exact:true}).click();const skills=new Set<string>();let figures=0;
  for(let i=0;i<12;i++){
   const q=await current(p);expect(q.skill).toMatch(/^geo-/);skills.add(q.skill);
-  if(q.figure){figures++;const svg=p.locator('.question-panel .geo-figure svg').first();await expect(svg).toBeVisible();expect((await svg.boundingBox())!.width).toBeGreaterThan(100);await expect(p.locator('.question-panel .geo-figure')).toHaveAttribute('aria-label',q.figure.alt);if(figures===1)await p.screenshot({path:'.qa/geometry-mobile-figure.png',fullPage:true});}
+  if(q.figure){figures++;const svg=p.locator('.question-panel .geo-figure svg').first();await expect(svg).toBeVisible();expect((await svg.boundingBox())!.width).toBeGreaterThan(100);if(q.figure.kind==='group')await expect(p.locator('.question-panel .geo-figure')).toHaveAttribute('aria-label',q.figure.alt);else await expect(svg).toHaveAttribute('aria-label',q.figure.alt);if(figures===1)await p.screenshot({path:'.qa/geometry-mobile-figure.png',fullPage:true});}
   if(!i)await p.getByRole('button',{name:'Get a hint',exact:true}).click();
   await answer(p,q);await expect(p.getByText(q.solution,{exact:true})).toBeVisible();expect(await p.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
   await p.getByRole('button',{name:i===11?'Finish mission':'Next challenge',exact:true}).click();

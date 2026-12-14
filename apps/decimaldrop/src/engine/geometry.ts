@@ -1,4 +1,4 @@
-import type { Figure, Question, QuadType, Skill, SolidName } from './types';
+import type { FigureSpec, Question, QuadType, Skill, SolidName } from './types';
 import type { Unit } from './units';
 // Scope: family-supplied Go Math! Grade 5 Chapter 11 pages (December 13, 2026): Lessons 11.1–11.7
 // practice and Lesson Check pages plus the Mid-Chapter Checkpoint. Spiral Review items on those
@@ -6,21 +6,20 @@ import type { Unit } from './units';
 // Note: this book defines a trapezoid as having EXACTLY one pair of parallel sides
 // (“Trapezoids are never parallelograms”), and every classification below follows that.
 const definitions=[
- ['polygons','Polygons','Name polygons','Count the sides or vertices: 3 triangle, 4 quadrilateral, 5 pentagon, 6 hexagon, 7 heptagon, 8 octagon, 9 nonagon, 10 decagon.','11.1'],
- ['regular','Polygons','Regular or not regular','A regular polygon needs BOTH all sides congruent and all angles congruent. Check the tick marks and the angle marks.','11.1'],
- ['tri-sides','Triangles','Classify triangles by sides','Compare side lengths or tick marks: no congruent sides is scalene, two is isosceles, three is equilateral.','11.2'],
- ['tri-angles','Triangles','Classify triangles by angles','Find the largest angle (the three angles add to 180°): less than 90° acute, exactly 90° right, more than 90° obtuse.','11.2'],
- ['quads','Quadrilaterals','Classify quadrilaterals','Check parallel sides first, then right angles and congruent sides. Name every category that fits.','11.3'],
- ['quad-rules','Quadrilaterals','Always, sometimes, or never','Test the statement on squares, rectangles, rhombuses, parallelograms, and trapezoids before deciding.','11.3'],
- ['solids','Solid figures','Name solid figures','Look at the bases: polygons with flat faces make prisms and pyramids; curved surfaces make cylinders, cones, and spheres.','11.4'],
- ['solid-parts','Solid figures','Faces, edges & vertices','A prism has 2 bases and rectangle lateral faces; a pyramid has 1 base and triangle lateral faces that meet at a vertex.','11.4'],
- ['cubes','Unit cubes','Count unit cubes','Count by columns or by layers so no cube is missed or counted twice; compare totals with <, >, or =.','11.5'],
- ['volume','Volume','Understand volume','Find the cubes in one layer, multiply by the number of layers, and name the cubic unit.','11.6'],
- ['estimate','Volume','Estimate volume','Count the small boxes that fill the big box (front × rows deep), then multiply by one box’s volume.','11.7'],
- ['vocab','Vocabulary','Geometry vocabulary','Match congruent, polygon, regular polygon, polyhedron, base, lateral face, unit cube, and volume to their meanings.','Checkpoint'],
+ ['polygons','Polygons','Name polygons','Count the sides or vertices: 3 triangle, 4 quadrilateral, 5 pentagon, 6 hexagon, 7 heptagon, 8 octagon, 9 nonagon, 10 decagon.'],
+ ['regular','Polygons','Regular or not regular','A regular polygon needs BOTH all sides congruent and all angles congruent. Check the tick marks and the angle marks.'],
+ ['tri-sides','Triangles','Classify triangles by sides','Compare side lengths or tick marks: no congruent sides is scalene, two is isosceles, three is equilateral.'],
+ ['tri-angles','Triangles','Classify triangles by angles','Find the largest angle (the three angles add to 180°): less than 90° acute, exactly 90° right, more than 90° obtuse.'],
+ ['quads','Quadrilaterals','Classify quadrilaterals','Check parallel sides first, then right angles and congruent sides. Name every category that fits.'],
+ ['quad-rules','Quadrilaterals','Always, sometimes, or never','Test the statement on squares, rectangles, rhombuses, parallelograms, and trapezoids before deciding.'],
+ ['solids','Solid figures','Name solid figures','Look at the bases: polygons with flat faces make prisms and pyramids; curved surfaces make cylinders, cones, and spheres.'],
+ ['solid-parts','Solid figures','Faces, edges & vertices','A prism has 2 bases and rectangle lateral faces; a pyramid has 1 base and triangle lateral faces that meet at a vertex.'],
+ ['cubes','Unit cubes','Count unit cubes','Count by columns or by layers so no cube is missed or counted twice; compare totals with <, >, or =.'],
+ ['volume','Volume','Understand volume','Find the cubes in one layer, multiply by the number of layers, and name the cubic unit.'],
+ ['estimate','Volume','Estimate volume','Count the small boxes that fill the big box (front × rows deep), then multiply by one box’s volume.'],
+ ['vocab','Vocabulary','Geometry vocabulary','Match congruent, polygon, regular polygon, polyhedron, base, lateral face, unit cube, and volume to their meanings.'],
 ] as const;
 export const geometrySkills:Skill[]=definitions.map(([id,group,name,nextStep])=>({unit:'geometry',id:`geo-${id}`,group,name,nextStep}));
-export const geometryLessonMap=Object.fromEntries(definitions.map(([id,,,,lesson])=>[`geo-${id}`,lesson]));
 
 const NAMES=['','','','triangle','quadrilateral','pentagon','hexagon','heptagon','octagon','nonagon','decagon'];
 const cap=(s:string)=>s[0].toUpperCase()+s.slice(1);
@@ -128,7 +127,7 @@ const TRIANGLE_CLAIMS:Claim[]=[
 // Solid figures.
 type SolidInfo={cat:'prism'|'pyramid'|'cone'|'cylinder'|'sphere';n:number;desc:string;alt:string};
 const SOLIDS:Record<SolidName,SolidInfo>={
- 'cube':{cat:'prism',n:4,desc:'It has 6 congruent square faces.',alt:'A box-shaped solid whose 6 faces are all the same size square (hidden edges dashed)'},
+ 'cube':{cat:'prism',n:4,desc:'It has 6 congruent square faces.',alt:'A box-shaped solid whose faces are all the same size square (hidden edges dashed)'},
  'rectangular prism':{cat:'prism',n:4,desc:'It has 2 congruent rectangle bases and 4 rectangle lateral faces, and its faces are not all squares.',alt:'A box-shaped solid with rectangle faces (hidden edges dashed)'},
  'triangular prism':{cat:'prism',n:3,desc:'It has 2 congruent triangle bases and 3 rectangle lateral faces.',alt:'A solid with a triangle at each end joined by 3 rectangles (hidden edges dashed)'},
  'pentagonal prism':{cat:'prism',n:5,desc:'It has 2 congruent pentagon bases and 5 rectangle lateral faces.',alt:'A solid with a five-sided figure at each end joined by rectangles (hidden edges dashed)'},
@@ -153,7 +152,7 @@ function nearSolids(s:SolidName):string[]{
  return ['Cone','Cylinder','Sphere','Square pyramid'].filter(x=>x.toLowerCase()!==s).slice(0,3);
 }
 function counts(s:SolidName){const {cat,n}=SOLIDS[s];return cat==='prism'?{faces:n+2,'lateral faces':n,bases:2,edges:3*n,vertices:2*n}:{faces:n+1,'lateral faces':n,bases:1,edges:2*n,vertices:n+1};}
-function countWhy(s:SolidName){const {cat,n}=SOLIDS[s];const base=s==='cube'?'square':BASE_NOUN[n];
+function countWhy(s:SolidName){const {cat,n}=SOLIDS[s];const base=s==='cube'||s==='square pyramid'?'square':BASE_NOUN[n];
  return cat==='prism'?`A ${s} has 2 ${base} bases and ${n} ${s==='cube'?'square':'rectangle'} lateral faces, so ${n+2} faces. Each base has ${n} edges and ${n} more edges join the bases: ${n} + ${n} + ${n} = ${3*n} edges. Each base has ${n} vertices: ${2*n} vertices.`
  :`A ${s} has 1 ${base} base and ${n} triangle lateral faces, so ${n+1} faces. The base has ${n} edges and ${n} more edges rise to the top: ${2*n} edges. The base has ${n} vertices plus 1 at the top: ${n+1} vertices.`;}
 const SOLID_CLAIMS:Claim[]=[
@@ -230,7 +229,7 @@ const VOLUME_UNITS:[string,string,string[]][]=[
 export function geometryQuestion(skill:string,seed:number):Question {
  if(!geometrySkills.some(s=>s.id===skill)||!Number.isSafeInteger(seed)||seed<0||seed>1000000)throw new Error('Invalid geometry parameters');
  const v=seed%4,k=Math.floor(seed/4)%997;
- let text='',answer='',solution='',hint='',choices:string[]|undefined,figure:Figure|undefined;
+ let text='',answer='',solution='',hint='',choices:string[]|undefined,figure:FigureSpec|undefined;
  let difficulty:Question['difficulty']=2;
  let format='classify';
  const choose=(correct:string,others:string[])=>{answer=correct;const all=[correct,...others];const shift=seed%all.length;choices=[...all.slice(shift),...all.slice(0,shift)];};
@@ -371,9 +370,9 @@ export function geometryQuestion(skill:string,seed:number):Question {
    text='Count the unit cubes used to build this solid figure. It is one cube deep, so you can see every cube.';numeric(N);
    solution=`Count column by column, left to right: ${hs.join(' + ')} = ${N} unit cubes.`;}
   else if(v===2){const A=at(STACKS,k),B=k%3===2?[...A.slice(1),A[0]]:at(STACKS,k+3),a=sum(A),b=sum(B),sym=a<b?'<':a>b?'>':'=';
-   figure={kind:'group',alt:'Two figures built from unit cubes, one cube deep',items:[{label:'Figure A',figure:{kind:'cubes',alt:`Figure A: columns of heights ${A.join(', ')}`,cubes:stack(A)}},{label:'Figure B',figure:{kind:'cubes',alt:`Figure B: columns of heights ${B.join(', ')}`,cubes:stack(B)}}]};
-   text='Compare the number of unit cubes in each solid figure. Which is true?';choose(`Figure A ${sym} Figure B`,(['<','>','='].filter(x=>x!==sym)).map(x=>`Figure A ${x} Figure B`));
-   solution=`Figure A: ${A.join(' + ')} = ${a} cubes. Figure B: ${B.join(' + ')} = ${b} cubes. ${a} ${sym} ${b}, so ${answer}.`;}
+   figure={kind:'group',alt:'Two figures built from unit cubes, one cube deep',items:[{label:'FigureSpec A',figure:{kind:'cubes',alt:`FigureSpec A: columns of heights ${A.join(', ')}`,cubes:stack(A)}},{label:'FigureSpec B',figure:{kind:'cubes',alt:`FigureSpec B: columns of heights ${B.join(', ')}`,cubes:stack(B)}}]};
+   text='Compare the number of unit cubes in each solid figure. Which is true?';choose(`FigureSpec A ${sym} FigureSpec B`,(['<','>','='].filter(x=>x!==sym)).map(x=>`FigureSpec A ${x} FigureSpec B`));
+   solution=`FigureSpec A: ${A.join(' + ')} = ${a} cubes. FigureSpec B: ${B.join(' + ')} = ${b} cubes. ${a} ${sym} ${b}, so ${answer}.`;}
   else {const N=at([18,16,12,8,24,20,10,30],k),builds=prismBuilds(N),who=at(NAMES_PEOPLE,k+3);
    text=`${who} has ${N} unit cubes. How many different rectangular prisms can be built using all ${N} cubes? (Turning a prism does not make a new one.)`;numeric(builds.length);
    solution=`List the length × width × height choices whose product is ${N}: ${builds.join('; ')}. That makes ${builds.length} different prisms.`;}
@@ -386,7 +385,7 @@ export function geometryQuestion(skill:string,seed:number):Question {
    text=`Use the unit given. Find the volume of the rectangular prism in cubic ${UNIT_WORD[u]}.`;numeric(V);
    solution=`Each layer has ${l} × ${w} = ${l*w} cubes, and there are ${h} layers: ${l*w} × ${h} = ${V}. The volume is ${V} cu ${u}.`;}
   else if(v===1){const [A,B]=at([[[5,3,4],[6,5,2]],[[4,3,2],[5,2,3]],[[6,2,3],[4,4,2]],[[3,3,3],[4,3,2]],[[5,2,2],[4,5,1]]] as [number,number,number][][],k);
-   const VA=A[0]*A[1]*A[2],VB=B[0]*B[1]*B[2],box=(d:number[]):Figure=>({kind:'box',alt:`A prism of unit cubes labeled ${d[0]} ft long, ${d[1]} ft wide, ${d[2]} ft high`,l:d[0],w:d[1],h:d[2],dims:[`${d[0]} ft`,`${d[1]} ft`,`${d[2]} ft`]});
+   const VA=A[0]*A[1]*A[2],VB=B[0]*B[1]*B[2],box=(d:number[]):FigureSpec=>({kind:'box',alt:`A prism of unit cubes labeled ${d[0]} ft long, ${d[1]} ft wide, ${d[2]} ft high`,l:d[0],w:d[1],h:d[2],dims:[`${d[0]} ft`,`${d[1]} ft`,`${d[2]} ft`]});
    figure={kind:'group',alt:'Two rectangular prisms of unit cubes. Each cube is 1 cubic foot.',items:[{label:'Box A',figure:box(A)},{label:'Box B',figure:box(B)}]};
    text='Compare the volumes. Each cube = 1 cu ft.';choose(VA>VB?'Box A has the greater volume':VA<VB?'Box B has the greater volume':'The volumes are equal',['Box A has the greater volume','Box B has the greater volume','The volumes are equal'].filter(c=>c!==(VA>VB?'Box A has the greater volume':VA<VB?'Box B has the greater volume':'The volumes are equal')));
    solution=`Box A: ${A.join(' × ')} = ${VA} cu ft. Box B: ${B.join(' × ')} = ${VB} cu ft. ${VA} ${VA<VB?'<':VA>VB?'>':'='} ${VB}, so: ${answer}.`;}
@@ -406,13 +405,13 @@ export function geometryQuestion(skill:string,seed:number):Question {
   hint='Count the small boxes: boxes across the front × boxes up × rows deep. Then multiply by the volume of one small box.';
   format=['figure','count-boxes','reasonable','story'][v];difficulty=v===3?3:2;
   const [item,label,V,u]=at(PACKAGES,k*3+v),l=at([2,3,2,4,3],k+v),h=at([2,2,4,1,3],k+v+1),w=at([2,4,5,3,2],k+2*v),N=l*w*h,E=N*V;
-  const fig:Figure={kind:'box',alt:`A large box filled with boxes of ${item}: ${l} across and ${h} high on the front, and ${w} rows deep`,l,w,h,label};
+  const fig:FigureSpec={kind:'box',alt:`A large box filled with boxes of ${item}: ${l} across and ${h} high on the front, and ${w} rows deep`,l,w,h,label};
   const how=`The large box holds ${l} × ${h} = ${l*h} boxes on the front, and it is ${w} rows deep: ${l*h} × ${w} = ${N} boxes of ${item}.`;
   if(v===0){figure=fig;text=`The volume of one box of ${item} is ${V} cu ${u}. Estimate the volume of the large box, in cubic ${UNIT_WORD[u]}.`;numeric(E);solution=`${how} Volume ≈ ${N} × ${V} = ${E} cu ${u}.`;}
   else if(v===1){figure=fig;text=`The large box is completely filled with boxes of ${item}. How many boxes of ${item} fill the large box?`;numeric(N);solution=how;difficulty=1;}
   else if(v===2){figure=fig;text=`Each box of ${item} has a volume of ${V} cu ${u}. Which is the best estimate of the volume of the large box?`;
    choose(`${E} cu ${u}`,[`${E*10} cu ${u}`,`${l*h*V} cu ${u}`,`${(l+w+h)*V} cu ${u}`]);
-   solution=`${how} ${N} × ${V} = ${E}, so about ${answer}. Counting only the front (${l*h} boxes) or adding the dimensions gives too little.`;}
+   solution=`${how} ${N} × ${V} = ${E}, so about ${answer}. ${l*h*V} counts only the ${l*h} boxes on the front, ${(l+w+h)*V} adds ${l} + ${w} + ${h} instead of multiplying, and ${E*10} is 10 times too large.`;}
   else {const who=at(NAMES_PEOPLE,k+5);text=`${who} fills a large box with boxes of ${item}. The bottom layer is ${l} boxes long and ${w} boxes wide, and there are ${h} layers. Each box of ${item} has a volume of ${V} cu ${u}. Estimate the volume of the large box, in cubic ${UNIT_WORD[u]}.`;numeric(E);
    solution=`Boxes: ${l} × ${w} = ${l*w} in a layer, × ${h} layers = ${N} boxes. Volume ≈ ${N} × ${V} = ${E} cu ${u}.`;}
   break;}
@@ -427,13 +426,15 @@ export function geometryQuestion(skill:string,seed:number):Question {
    solution=`Volume is measured in cubic units, such as ${answer}. Square units measure area, plain units such as ${wrong[1]} measure length, and ${wrong[2]} measure weight or mass.`;}
   break;}
  }
+ // Lengths such as “4 in.” can end a sentence; keep one period, not two.
+ const single=(t:string)=>t.replace(/\.\.(?!\.)/g,'.');text=single(text);solution=single(solution);
  const q:Question={id:`${skill}:${seed}`,skill,difficulty,kind:choices?'choice':'numeric',family:`${skill}-${v}`,format,text,answer,equivalents:[],choices,solution,hint,misconceptions:{},estimatedSeconds:difficulty>=3?90:60,source:'Family-supplied Go Math! Grade 5 Chapter 11 pages: Lessons 11.1–11.7 and the Mid-Chapter Checkpoint (5.G.3, 5.G.4, 5.MD.3, 5.MD.4). Original practice questions.',...(figure?{figure}:{}),proof:{op:'geometry',values:[],result:0}};
  if(!text||!answer||!solution||!hint||choices&&(new Set(choices).size!==choices.length||choices.length<3||!choices.includes(answer))||!choices&&!/^\d+$/.test(answer))throw new Error(`Invalid geometry question ${q.id}`);
  return q;
 }
 // 16 seeds × 12 skills: 192 seeded prompts; four task families per skill, plus deterministic generation.
 export const geometryBank=geometrySkills.flatMap(s=>Array.from({length:16},(_,i)=>geometryQuestion(s.id,i)));
-export const geometryUnit:Unit={id:'geometry',subject:'Math',title:'Geometry & Volume',zone:'Cube Canyon',subtitle:'Name every shape. Stack every cube. Measure the space.',standard:'5.G.3 · 5.G.4 · 5.MD.3 · 5.MD.4',source:'Based on 16 family-supplied Go Math! Grade 5 Chapter 11 pages (December 13, 2026): Lessons 11.1–11.7 practice and Lesson Check pages and the Mid-Chapter Checkpoint. App skill labels are not official lesson titles; questions are original. This book defines a trapezoid as having exactly one pair of parallel sides.',verified:true,rarity:'LEGENDARY',accent:'#ff9ecb',intel:[
+export const geometryUnit:Unit={id:'geometry',subject:'Math',title:'Geometry & Volume',zone:'Cube Canyon',subtitle:'Name every shape. Stack every cube. Measure the space.',standard:'5.G.3 · 5.G.4 · 5.MD.3 · 5.MD.4',source:'Based on 16 family-supplied Go Math! Grade 5 Chapter 11 pages (December 13, 2026): Lessons 11.1–11.7 practice and Lesson Check pages and the Mid-Chapter Checkpoint. App skill labels are not official lesson titles.',verified:true,rarity:'LEGENDARY',accent:'#ff9ecb',intel:[
  {title:'Polygon names',text:'A polygon is a closed plane figure made of 3 or more line segments that meet only at their endpoints. 3 sides triangle, 4 quadrilateral, 5 pentagon, 6 hexagon, 7 heptagon, 8 octagon, 9 nonagon, 10 decagon. A heptagon has 7 sides, 7 vertices, and 7 angles.'},
  {title:'Regular or not regular',text:'Congruent means same length (sides) or same measure (angles). Matching tick marks show congruent sides; matching arcs show congruent angles. A regular polygon needs BOTH. A rhombus has congruent sides but not always congruent angles, so it is usually not regular.'},
  {title:'Triangles by sides',text:'Scalene: no congruent sides (8, 10, 6). Isosceles: two congruent sides. Equilateral: three congruent sides. Check the lengths or the tick marks.'},

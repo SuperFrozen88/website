@@ -1,7 +1,7 @@
 // Pure plane geometry for geometry figures. The SVG component draws these points and marks,
 // and the tests measure them, so a figure called a rhombus really has four equal sides.
 // Coordinates are math-style (y up); the component flips and scales them.
-import type { Figure, QuadType } from './types';
+import type { FigureSpec, QuadType } from './types';
 export type P=[number,number];
 export interface Marked {
  points:P[];
@@ -14,7 +14,7 @@ export interface Marked {
 }
 const rad=(d:number)=>d*Math.PI/180;
 const blank=(points:P[]):Marked=>({points,ticks:points.map(()=>0),arcs:points.map(()=>0),right:[],parallel:points.map(()=>0),sideLabels:points.map(()=>''),angleLabels:points.map(()=>'')});
-const unit=(a:number,b:number)=>{let x=(Math.imul(a+1,374761393)^Math.imul(b+7,668265263))>>>0;x=Math.imul(x^(x>>>13),1274126177)>>>0;return ((x^(x>>>16))>>>0)/4294967296;};
+const hash01=(a:number,b:number)=>{let x=(Math.imul(a+1,374761393)^Math.imul(b+7,668265263))>>>0;x=Math.imul(x^(x>>>13),1274126177)>>>0;return ((x^(x>>>16))>>>0)/4294967296;};
 function walk(sides:number[],turns:number[]):P[]{let x=0,y=0,h=0;const pts:P[]=[];sides.forEach((s,i)=>{pts.push([x,y]);x+=s*Math.cos(rad(h));y+=s*Math.sin(rad(h));h+=turns[i];});return pts;}
 const rotate=(pts:P[],deg:number):P[]=>pts.map(([x,y])=>[x*Math.cos(rad(deg))-y*Math.sin(rad(deg)),x*Math.sin(rad(deg))+y*Math.cos(rad(deg))]);
 
@@ -24,7 +24,7 @@ export function interiorAngles(p:P[]):number[]{
  const n=p.length,area=p.reduce((s,a,i)=>s+a[0]*p[(i+1)%n][1]-p[(i+1)%n][0]*a[1],0),ccw=area>0;
  return p.map((v,i)=>{const a=p[(i+n-1)%n],b=p[(i+1)%n];const t1=Math.atan2(a[1]-v[1],a[0]-v[0]),t2=Math.atan2(b[1]-v[1],b[0]-v[0]);let d=(ccw?t1-t2:t2-t1)*180/Math.PI;d=((d%360)+360)%360;return d;});
 }
-export function ngon(f:Extract<Figure,{kind:'ngon'}>):Marked{
+export function ngon(f:Extract<FigureSpec,{kind:'ngon'}>):Marked{
  const {n,style,variant}=f,step=360/n,start=270-180/n;
  if(style==='equilateral'||style==='equiangular'){
   if(n%2)throw new Error('Alternating polygons need an even number of sides');
@@ -38,8 +38,8 @@ export function ngon(f:Extract<Figure,{kind:'ngon'}>):Marked{
  // corner (no near-straight angles) and the sides are not wildly different, so sides are countable.
  const build=(attempt:number):P[]=>Array.from({length:n},(_,i)=>{
   const seed=variant*37+attempt;
-  const jitter=style==='regular'?0:(unit(seed,i)-0.5)*(n>6?0.25:0.4)*step;
-  let r=style==='regular'?1:(n>6?0.8:0.72)+(n>6?0.25:0.4)*unit(seed+97,i);
+  const jitter=style==='regular'?0:(hash01(seed,i)-0.5)*(n>6?0.25:0.4)*step;
+  let r=style==='regular'?1:(n>6?0.8:0.72)+(n>6?0.25:0.4)*hash01(seed+97,i);
   if(style==='concave'&&i===variant%n)r=n<=6?0.16:0.34;
   const a=rad(start+i*step+jitter);return [r*Math.cos(a),r*Math.sin(a)] as P;
  });
@@ -51,7 +51,7 @@ export function ngon(f:Extract<Figure,{kind:'ngon'}>):Marked{
  return m;
 }
 
-export function triangle(f:Extract<Figure,{kind:'triangle'}>):Marked{
+export function triangle(f:Extract<FigureSpec,{kind:'triangle'}>):Marked{
  if(f.sides){
   const [a,b,c]=f.sides,x=(b*b+c*c-a*a)/(2*c),m=blank([[0,0],[c,0],[x,Math.sqrt(b*b-x*x)]]);
   const lengths=[c,a,b];// side i runs from point i to point i+1
@@ -66,7 +66,7 @@ export function triangle(f:Extract<Figure,{kind:'triangle'}>):Marked{
  return m;
 }
 
-export function quad(f:Extract<Figure,{kind:'quad'}>):Marked{
+export function quad(f:Extract<FigureSpec,{kind:'quad'}>):Marked{
  const v=f.variant;let pts:P[];const opposite=[1,2,1,2];
  const marks:Partial<Marked>={};
  switch(f.type as QuadType){
@@ -83,4 +83,4 @@ export function quad(f:Extract<Figure,{kind:'quad'}>):Marked{
  return {...blank(rotate(pts,f.turn)),...marks};
 }
 
-export const marked=(f:Figure):Marked|null=>f.kind==='ngon'?ngon(f):f.kind==='triangle'?triangle(f):f.kind==='quad'?quad(f):null;
+export const markedPolygon=(f:FigureSpec):Marked|null=>f.kind==='ngon'?ngon(f):f.kind==='triangle'?triangle(f):f.kind==='quad'?quad(f):null;

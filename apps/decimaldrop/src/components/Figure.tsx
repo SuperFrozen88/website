@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import type { Figure as Spec, SolidName } from '../engine/types';
-import { marked, type Marked, type P } from '../engine/figure-geometry';
+import type { FigureSpec, SolidName } from '../engine/types';
+import { markedPolygon, type Marked, type P } from '../engine/figure-geometry';
 // Draws the semantic geometry specs from engine/geometry.ts as plain SVG, in the style of the
 // textbook pages: dark outlines on a light card, tick marks, arcs, right-angle squares, arrow
 // marks for parallel sides, and dashed hidden edges on solids.
@@ -52,8 +52,8 @@ function polyhedron(solid:SolidName,pose:number):{v:V3[];f:number[][];end:boolea
  const [n,r,offset,squash]=base[shape];
  const sides=(k:number)=>Array.from({length:k},(_,i)=>[i,(i+1)%k,k+(i+1)%k,k+i]);
  if(kind==='pyramid'){const v=[...ring(n,r,0,offset,squash),[0,1.55,0] as V3];return {v,f:[Array.from({length:n},(_,i)=>i),...Array.from({length:n},(_,i)=>[i,(i+1)%n,n])],end:false};}
- // Triangular prisms (always) and other prisms in pose 2 lie on a side with a base facing the viewer,
- // like the textbook drawings; otherwise prisms stand on a base.
+ // Triangular prisms always lie on a side with a base facing the viewer, like the textbook drawings,
+ // and so do pentagonal and hexagonal prisms in pose 2. Other prisms stand on a base.
  if(shape==='triangular'||(pose===2&&(shape==='pentagonal'||shape==='hexagonal'))){
   const start=270-180/n,face=(z:number):V3[]=>Array.from({length:n},(_,i)=>{const a=(start+i*360/n)*Math.PI/180;return [r*Math.cos(a),r*Math.sin(a),z];});
   return {v:[...face(0),...face(n===3?1.5:1.6)],f:[Array.from({length:n},(_,i)=>i),Array.from({length:n},(_,i)=>n+i),...sides(n)],end:true};
@@ -94,7 +94,7 @@ function drawCubes(c:Canvas,cubes:[number,number,number][]){
  });
 }
 
-function drawBox(c:Canvas,f:Extract<Spec,{kind:'box'}>){
+function drawBox(c:Canvas,f:Extract<FigureSpec,{kind:'box'}>){
  const S=Math.min(24,200/Math.max(f.l*(f.label?1.7:1)+f.w*0.45,f.h+f.w*0.35)),cw=f.label?S*1.7:S,ch=S,dx=S*0.45,dy=S*0.35,L=f.l*cw,H=f.h*ch,Wx=f.w*dx,Wy=f.w*dy;
  const filled=f.layers??f.h,FH=filled*ch,key=(s:string)=>`${s}${c.items.length}`;
  const face=(pts:P[],fill:string)=>c.add(<path key={key('f')} d={path(pts)} fill={fill} stroke={INK} strokeWidth={1.8} strokeLinejoin="round"/>,...pts);
@@ -108,15 +108,15 @@ function drawBox(c:Canvas,f:Extract<Spec,{kind:'box'}>){
  if(f.dims){c.text(L/2,16,f.dims[0]);c.text(L+Wx/2+8,-Wy/2+8,f.dims[1],'start');if(f.dims[2])c.text(L+Wx+7,-H/2-Wy,f.dims[2],'start');}
 }
 
-function render(spec:Spec):ReactNode{
+function render(spec:FigureSpec):ReactNode{
  if(spec.kind==='group')return spec.items.map(item=><div key={item.label} className="geo-figure-item">{render(item.figure)}<span>{item.label}</span>{item.figure.kind==='box'&&item.figure.note&&<small>{item.figure.note}</small>}</div>);
  const c=new Canvas();
  if(spec.kind==='solid')drawSolid(c,spec.solid,spec.pose);
  else if(spec.kind==='cubes')drawCubes(c,spec.cubes);
  else if(spec.kind==='box')drawBox(c,spec);
- else drawMarked(c,marked(spec)!);
+ else drawMarked(c,markedPolygon(spec)!);
  return c.svg(spec.alt,spec.kind==='box'||spec.kind==='cubes'?320:280);
 }
-export function GeometryFigure({figure}:{figure:Spec}){
- return <figure className={`geo-figure ${figure.kind==='group'?'geo-figure-group':''}`} aria-label={figure.alt}>{render(figure)}{figure.kind==='box'&&figure.note&&<figcaption>{figure.note}</figcaption>}</figure>;
+export function GeometryFigure({figure}:{figure:FigureSpec}){
+ return <figure className={`geo-figure ${figure.kind==='group'?'geo-figure-group':''}`} {...(figure.kind==='group'?{role:'group','aria-label':figure.alt}:{})}>{render(figure)}{figure.kind==='box'&&figure.note&&<figcaption>{figure.note}</figcaption>}</figure>;
 }

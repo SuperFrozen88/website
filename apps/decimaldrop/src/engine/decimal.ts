@@ -15,7 +15,7 @@ export function decimal(n:number,places?:number):string {
  return places===undefined?out.replace(/\.?0+$/,''):out.slice(0,out.indexOf('.')+1+places).replace(/\.$/,'');
 }
 export function equivalent(a:string,b:string):boolean {const x=parseDecimal(a),y=parseDecimal(b);return x!==null&&y!==null&&x===y;}
-export function validAnswer(raw:string,q:{kind:string;answer:string;equivalents:string[]}):boolean {return q.kind==='numeric'&&('proof' in q)&&(q as {proof:{op:string}}).proof.op==='geometry'?looseWholeNumber(raw)!==null&&looseWholeNumber(raw)===normalizeExact(q.answer):q.kind==='numeric'&&('proof' in q)&&['multiply','divide'].includes((q as {proof:{op:string}}).proof.op)?normalizeExact(raw)!==null&&normalizeExact(raw)===normalizeExact(q.answer):q.kind==='numeric'? [q.answer,...q.equivalents].some(a=>equivalent(raw,a)):[q.answer,...q.equivalents].includes(raw.trim());}
+export function validAnswer(raw:string,q:{kind:string;answer:string;equivalents:string[]}):boolean {return q.kind==='numeric'&&('proof' in q)&&(q as {proof:{op:string}}).proof.op==='geometry'?countWithOptionalUnit(raw)!==null&&countWithOptionalUnit(raw)===normalizeExact(q.answer):q.kind==='numeric'&&('proof' in q)&&['multiply','divide'].includes((q as {proof:{op:string}}).proof.op)?normalizeExact(raw)!==null&&normalizeExact(raw)===normalizeExact(q.answer):q.kind==='numeric'? [q.answer,...q.equivalents].some(a=>equivalent(raw,a)):[q.answer,...q.equivalents].includes(raw.trim());}
 export function roundWhole(n:number):number { return Math.floor((n+500)/1000)*1000; }
 
 // Arbitrary decimal places, bounded input, exact base-ten arithmetic for multiplication.
@@ -43,9 +43,11 @@ export function divideExact(a:string,b:string):string|null {
  return null;
 }
 export const decimalPlaces=(raw:string)=>normalizeExact(raw)?.split('.')[1]?.length||0;
-// Geometry answers are counts and measures. Accept thousands commas and a trailing unit or word,
-// so "24,000", "240 cu ft", "90°", and "3 layers" all read as numbers.
-export function looseWholeNumber(raw:string):string|null {
- const m=raw.trim().replace(/(\d),(?=\d{3}(?!\d))/g,'$1').match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(?:°|[a-z][a-z.]*(?:\s+[a-z][a-z.]*){0,3})?$/i);
- return m&&m[1].length<=20?normalizeExact(m[1]):null;
+// Geometry answers are whole-number counts and measures. Accept thousands commas and a trailing
+// unit or word, so "24,000", "240 cu ft", "90°", and "3 layers" all count. Square units are
+// rejected: they measure area, never the volume or count being asked for.
+export function countWithOptionalUnit(raw:string):string|null {
+ const m=raw.trim().match(/^(\d{1,3}(?:,\d{3})+|\d{1,15})\s*(°|[a-z][a-z.]*(?:\s+[a-z][a-z.]*){0,3})?$/i);
+ if(!m||/\b(?:sq|square)\b/i.test(m[2]||''))return null;
+ return normalizeExact(m[1].replace(/,/g,''));
 }
