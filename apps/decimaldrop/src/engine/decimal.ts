@@ -15,7 +15,7 @@ export function decimal(n:number,places?:number):string {
  return places===undefined?out.replace(/\.?0+$/,''):out.slice(0,out.indexOf('.')+1+places).replace(/\.$/,'');
 }
 export function equivalent(a:string,b:string):boolean {const x=parseDecimal(a),y=parseDecimal(b);return x!==null&&y!==null&&x===y;}
-export function validAnswer(raw:string,q:{kind:string;answer:string;equivalents:string[]}):boolean {return q.kind==='numeric'&&('proof' in q)&&(q as {proof:{op:string}}).proof.op==='geometry'?countWithOptionalUnit(raw)!==null&&countWithOptionalUnit(raw)===normalizeExact(q.answer):q.kind==='numeric'&&('proof' in q)&&['multiply','divide'].includes((q as {proof:{op:string}}).proof.op)?normalizeExact(raw)!==null&&normalizeExact(raw)===normalizeExact(q.answer):q.kind==='numeric'? [q.answer,...q.equivalents].some(a=>equivalent(raw,a)):[q.answer,...q.equivalents].includes(raw.trim());}
+export function validAnswer(raw:string,q:{kind:string;answer:string;equivalents:string[]}):boolean {return q.kind==='numeric'&&('proof' in q)&&(q as {proof:{op:string}}).proof.op==='geometry'?countWithOptionalUnit(raw)!==null&&countWithOptionalUnit(raw)===normalizeExact(q.answer):q.kind==='numeric'&&('proof' in q)&&['multiply','divide','testskills'].includes((q as {proof:{op:string}}).proof.op)?normalizeExact(raw)!==null&&normalizeExact(raw)===normalizeExact(q.answer):q.kind==='numeric'? [q.answer,...q.equivalents].some(a=>equivalent(raw,a)):[q.answer,...q.equivalents].includes(raw.trim());}
 export function roundWhole(n:number):number { return Math.floor((n+500)/1000)*1000; }
 
 // Arbitrary decimal places, bounded input, exact base-ten arithmetic for multiplication.

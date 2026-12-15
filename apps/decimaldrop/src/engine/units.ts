@@ -1,11 +1,12 @@
 import type { Skill } from './types';
-export type UnitId = 'decimals' | 'mixtures' | 'matter' | 'multiplication' | 'exploration' | 'plants' | 'foodwebs' | 'division' | 'ecosystems' | 'mattercycles' | 'geometry';
+export type UnitId = 'decimals' | 'mixtures' | 'matter' | 'multiplication' | 'exploration' | 'plants' | 'foodwebs' | 'division' | 'ecosystems' | 'mattercycles' | 'geometry' | 'testskills';
 export interface Unit { id:UnitId; subject:'Math'|'Science'|'Social Studies'; title:string; zone:string; subtitle:string; standard:string; source:string; verified:boolean; rarity:string; accent:string; intel:{title:string;text:string}[]; sources?:{title:string;url:string}[]; }
 import { explorationUnit } from './social-studies';
 import { plantsUnit, plantSkills } from './plants';
 import { foodWebsUnit, foodWebSkills } from './foodwebs';
 import { divisionUnit } from './division';
 import { geometryUnit } from './geometry';
+import { testSkillsUnit } from './testskills';
 import { ecosystemsUnit, ecosystemSkills } from './ecosystems';
 import { matterCyclesUnit, matterCycleSkills } from './mattercycles';
 export const units:Unit[] = [
@@ -14,6 +15,7 @@ export const units:Unit[] = [
  foodWebsUnit,
  plantsUnit,
  explorationUnit,
+ testSkillsUnit,
  geometryUnit,
  divisionUnit,
  {id:'multiplication',subject:'Math',title:'Multiplying Decimals',zone:'Product Peaks',subtitle:'Scale your supply drops. Explain every product.',standard:'5.NBT.B.7',source:'Provisional Go Math! Grade 5 Chapter 4 scope; edition and chapter contents unverified. App labels are not official lesson titles.',verified:false,rarity:'LEGENDARY',accent:'#ffcc66',intel:[
@@ -72,4 +74,4 @@ const scienceDefinitions:[UnitId,string,string,string,string][]=[
  ['matter','matter-investigate','Scientific reasoning','Fair tests & material choices','Choose a material from property evidence and keep comparison tests fair.'],
 ];
 export const scienceSkills:Skill[]=[...scienceDefinitions.map(([unit,id,group,name,nextStep])=>({unit,id,group,name,nextStep})),...plantSkills,...foodWebSkills,...ecosystemSkills,...matterCycleSkills];
-export const unitOfSkill=(id:string):UnitId=>id.startsWith('geo-')?'geometry':id.startsWith('cyc-')?'mattercycles':id.startsWith('eco-')?'ecosystems':id.startsWith('web-')?'foodwebs':id.startsWith('plant-')?'plants':id.startsWith('ss-')?'exploration':id.startsWith('mul-')?'multiplication':id.startsWith('div-')?'division':id.startsWith('mix-')?'mixtures':id.startsWith('matter-')?'matter':'decimals';
+export const unitOfSkill=(id:string):UnitId=>id.startsWith('ts-')?'testskills':id.startsWith('geo-')?'geometry':id.startsWith('cyc-')?'mattercycles':id.startsWith('eco-')?'ecosystems':id.startsWith('web-')?'foodwebs':id.startsWith('plant-')?'plants':id.startsWith('ss-')?'exploration':id.startsWith('mul-')?'multiplication':id.startsWith('div-')?'division':id.startsWith('mix-')?'mixtures':id.startsWith('matter-')?'matter':'decimals';
