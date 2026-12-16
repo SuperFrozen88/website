@@ -1,6 +1,6 @@
 import { it,expect } from 'vitest';
-import { testSkills,testSkillsBank,testSkillsQuestion,testSkillsUnit,share,pieces,drivers,bundle,lunch,compatible } from './testskills';
-import { paperTest,HABITS,needsZero } from './paper-test';
+import { testSkills,testSkillsBank,testSkillsQuestion,testSkillsUnit,needsZero,share,pieces,drivers,bundle,lunch,compatible } from './testskills';
+import { paperTest,HABITS } from './paper-test';
 import { addExact,divideExact,multiplyExact,normalizeExact,validAnswer } from './decimal';
 import { generateQuestion,validateQuestion } from './questions';
 import { emptyProgress,startSession,submitDraft,advance } from './session';
@@ -145,7 +145,7 @@ it('prints deterministic practice tests with an answer-free parent guide',()=>{
    expect(`${p.text} ${(p.list||[]).join(' ')}`).not.toMatch(/undefined|NaN|(?<!\.)\.\.(?!\.)/);
   }
   expect(new Set(ps.flatMap(p=>p.habits)).size).toBe(HABITS.length);
-  // “Makes sense” compares with the student’s estimate, so it is scored only where one is asked for.
+  // “Makes sense” compares with the student’s estimate, so it is scored only on problems that also score “Estimate first”.
   for(const p of ps)if(p.habits.includes('sense'))expect(p.habits,p.title).toContain('estimate');
  }
  for(const h of HABITS)expect(h.look).not.toMatch(/\d/);

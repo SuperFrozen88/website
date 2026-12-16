@@ -1,6 +1,5 @@
 import { addExact, divideExact, multiplyExact } from './decimal';
 import { bundle, cents, compatible, drivers, lower, lunch, money, n0, needsZero, perPound, pieces, places, share, show, testSkills, withUnit } from './testskills';
-export { needsZero };
 // Printable practice tests in the style of the Go Math! chapter test, one per version number.
 // The student copy has no answers. The parent guide scores visible habits only, so it needs no
 // answers either: “makes sense” compares the child’s answer with the child’s own estimate.

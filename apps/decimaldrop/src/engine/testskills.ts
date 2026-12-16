@@ -20,6 +20,8 @@ export const testSkills:Skill[]=definitions.map(([id,group,name,nextStep])=>({un
 
 // ---------- exact helpers ----------
 const at=<T,>(list:readonly T[],i:number):T=>list[((i%list.length)+list.length)%list.length];
+// Seeds map to k in 0…SEED_CYCLE−1; stepping k by a whole cycle never lands on another seed’s k.
+const SEED_CYCLE=997;
 export const n0=(s:string)=>normalizeExact(s)!;
 const mul=(a:string|number,b:string|number)=>multiplyExact(String(a),String(b));
 const div=(a:string|number,b:string|number)=>{const q=divideExact(String(a),String(b));if(q===null)throw new Error(`${a} ÷ ${b} does not terminate`);return q;};
@@ -166,9 +168,10 @@ function build(skill:string,v:number,k:number):Built {
  case 'ts-estimate': {
   if(v===0){
    const size=(k%3) as 0|1|2;
-   // Skip shares whose estimate rounds across a size boundary (9.55 estimated as 10).
+   // Skip shares whose estimate rounds across a size boundary (9.55 estimated as 10), stepping a
+   // whole seed cycle so the replacement is not another seed’s question.
    let kk=k,s=share(kk,size),c=compatible(s.total,s.count);
-   while(sizeOf(c.estimate)!==sizeOf(s.each)){kk+=997;s=share(kk,size);c=compatible(s.total,s.count);}
+   while(sizeOf(c.estimate)!==sizeOf(s.each)){kk+=SEED_CYCLE;if(kk>k+100*SEED_CYCLE)throw new Error(`No size-first share for k=${k}`);s=share(kk,size);c=compatible(s.total,s.count);}
    const i=sizeOf(s.each);
    const labels=[0,1,2,3].map(j=>sizeLabel(j,s.ctx.unit,s.ctx.money));
    return {text:`${s.setup} ${s.ctx.ask} Before you divide, how big must the answer be?`,answer:labels[i],choices:labels,solution:`Use compatible numbers: ${c.dividend} ÷ ${s.count} = ${show(c.estimate)}, so the answer is ${labels[i]}. (Exact: ${withUnit(s.each,s.ctx.unit,s.ctx.money)}.)`,hint,format:'size-first',difficulty:2};
@@ -324,7 +327,7 @@ function build(skill:string,v:number,k:number):Built {
 
 export function testSkillsQuestion(skill:string,seed:number):Question {
  if(!testSkills.some(s=>s.id===skill)||!Number.isSafeInteger(seed)||seed<0)throw new Error('Invalid question parameters');
- const v=seed%4,k=Math.floor(seed/4)%997,b=build(skill,v,k);
+ const v=seed%4,k=Math.floor(seed/4)%SEED_CYCLE,b=build(skill,v,k);
  let choices=b.choices;
  if(choices){const r=(k*7+v*3)%choices.length;choices=[...choices.slice(r),...choices.slice(0,r)];}
  const q:Question={id:`${skill}:${seed}`,skill,difficulty:b.difficulty,kind:choices?'choice':'numeric',family:`${skill}-${v}`,format:b.format,text:b.text,answer:b.answer,equivalents:[],choices,solution:b.solution,hint:b.hint,misconceptions:{},estimatedSeconds:b.difficulty>=3?90:60,source:'Original practice built from a family-supplied graded Go Math! Grade 5 Chapter 5 test (dividing decimals).',proof:{op:'testskills',values:[],result:0}};
