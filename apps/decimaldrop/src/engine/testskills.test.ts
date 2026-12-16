@@ -1,6 +1,6 @@
 import { it,expect } from 'vitest';
 import { testSkills,testSkillsBank,testSkillsQuestion,testSkillsUnit,share,pieces,drivers,bundle,lunch,compatible } from './testskills';
-import { paperTest,HABITS,maxPoints,needsZero } from './paper-test';
+import { paperTest,HABITS,needsZero } from './paper-test';
 import { addExact,divideExact,multiplyExact,normalizeExact,validAnswer } from './decimal';
 import { generateQuestion,validateQuestion } from './questions';
 import { emptyProgress,startSession,submitDraft,advance } from './session';
@@ -84,16 +84,22 @@ it('judges answers the way an estimate would',()=>{
   expect(q.answer,q.id).toBe(expected);
  }
  // Size-first estimates name the size of the exact quotient.
- for(const q of many('ts-estimate',400).filter(q=>q.format==='size-first'||q.format==='pieces-size')){
+ for(const q of many('ts-estimate',4000).filter(q=>q.format==='size-first'||q.format==='pieces-size')){
   const exact=Number(num(q.solution.match(/(?:Exact: |= )\$?([\d,]*\.?\d+)(?: \w+)?\.?[):]/)![1]));
   const size=exact<1?'less than':exact<10?'between 1 and 10':exact<100?'between 10 and 100':'more than 100';
   expect(q.answer.replaceAll('$',''),q.id).toContain(size);
+  if(q.format==='size-first'){const est=Number(q.solution.match(/ = ([\d,.]+), so/)![1].replace(/,/g,''));expect(est<1?0:est<10?1:est<100?2:3,q.id).toBe(exact<1?0:exact<10?1:exact<100?2:3);}
  }
  // Placing the decimal point: the answer is the exact share.
  for(const q of many('ts-estimate',400).filter(q=>q.format==='place-the-point')){const [,total,count]=q.text.match(/divided \$?([\d,]*\.?\d+) by (\d+)/)!;expect(q.answer).toBe(divideExact(num(total),count));}
  // Every family of “Find the mistake” is used, and the mistake named matches the work shown.
- const mistakes=many('ts-mistake',200).filter(q=>q.choices);
+ const mistakes=many('ts-mistake',400).filter(q=>q.choices);
  expect(new Set(mistakes.map(q=>q.answer)).size).toBe(4);
+ for(const q of mistakes){
+  const work=q.text.match(/(?:Work|shows|wrote): (.*?)\. (?:What|The answer)/)![1];
+  const named=/ → /.test(work)?'Only the divisor':/, then /.test(work)?'It answers a different question':/^A bus|“A bus/.test(q.text)?'A zero was skipped':'The division was set up right';
+  expect(q.answer.startsWith(named),`${q.id}: ${work}`).toBe(true);
+ }
 });
 
 it('decides when a zero must be written in the dividend',()=>{
@@ -138,11 +144,11 @@ it('prints deterministic practice tests with an answer-free parent guide',()=>{
    expect(p.title).not.toMatch(/\d/);
    expect(`${p.text} ${(p.list||[]).join(' ')}`).not.toMatch(/undefined|NaN|(?<!\.)\.\.(?!\.)/);
   }
-  expect(maxPoints(ps)).toBe(ps.reduce((n,p)=>n+p.habits.length,0));
+  expect(new Set(ps.flatMap(p=>p.habits)).size).toBe(HABITS.length);
+  // “Makes sense” compares with the student’s estimate, so it is scored only where one is asked for.
+  for(const p of ps)if(p.habits.includes('sense'))expect(p.habits,p.title).toContain('estimate');
  }
  for(const h of HABITS)expect(h.look).not.toMatch(/\d/);
- // Every habit is scored somewhere on every test.
- expect(new Set(paperTest(7).flatMap(p=>p.habits)).size).toBe(HABITS.length);
 });
 
 it('keeps the graded test photos out of the public repo',()=>{

@@ -7,12 +7,12 @@ const SPACE={1:'space-1',2:'space-2',3:'space-3'} as const;
 // The same sheets render twice: as an on-screen preview, and in a body-level container that is
 // the only thing shown when printing (see .print-root in styles.css).
 export function PrintCenter(){
- const [version,setVersion]=useState(1),[style,setStyle]=useState<Style>('coached'),[guide,setGuide]=useState(true),[answerKey,setAnswerKey]=useState(false);
+ const [versionText,setVersionText]=useState('1'),[version,setVersion]=useState(1),[style,setStyle]=useState<Style>('coached'),[guide,setGuide]=useState(true),[answerKey,setAnswerKey]=useState(false);
  const sheets=<Sheets version={version} style={style} guide={guide} answerKey={answerKey}/>;
  return <section className="panel print-center" id="print-center" aria-labelledby="print-title">
   <div className="section-heading"><div><p className="eyebrow">PAPER PRACTICE</p><h2 id="print-title">Print a practice test</h2><p>Ten problems in the style of the chapter test. The parent guide scores habits you can see on the paper, so it has no answers on it.</p></div><Icon name="Printer" size={24}/></div>
   <div className="print-controls">
-   <label className="print-version">Version<input type="number" min={1} max={999} value={version} onChange={e=>{const n=Math.round(Number(e.target.value));if(n>=1&&n<=999)setVersion(n);}}/></label>
+   <label className="print-version">Version<input type="number" min={1} max={999} step={1} value={versionText} onChange={e=>{setVersionText(e.target.value);const n=Number(e.target.value);if(Number.isInteger(n)&&n>=1&&n<=999)setVersion(n);}} onBlur={()=>setVersionText(String(version))}/></label>
    <fieldset><legend>Student copy</legend>
     <label><input type="radio" name="print-style" checked={style==='coached'} onChange={()=>setStyle('coached')}/> Coached: habit reminders under each problem</label>
     <label><input type="radio" name="print-style" checked={style==='real'} onChange={()=>setStyle('real')}/> Like the real test: no reminders</label>
@@ -24,7 +24,7 @@ export function PrintCenter(){
    <button className="primary" onClick={()=>window.print()}><Icon name="Printer" size={18}/> Print</button>
   </div>
   <p className="print-tip"><Icon name="Info" size={15}/> Start with a coached copy. Once the habits show up on their own, print a new version “like the real test” to see whether they stick. Each version number always prints the same problems.</p>
-  <div className="print-preview" aria-label="Print preview">{sheets}</div>
+  <div className="print-preview" role="region" aria-label="Print preview">{sheets}</div>
   {createPortal(<div className="print-root">{sheets}</div>,document.body)}
  </section>;
 }
@@ -57,7 +57,7 @@ function Problem({p}:{p:PaperProblem}){
 }
 function Reminder({habit}:{habit:Habit}){
  const h=HABITS.find(x=>x.id===habit)!;
- return habit==='E'||habit==='C'?<span className="habit-chip"><i className="box"/>{h.kid}<i className="blank"/></span>:<span className="habit-chip"><i className="box"/>{h.kid}</span>;
+ return habit==='estimate'||habit==='check'?<span className="habit-chip"><i className="box"/>{h.kid}<i className="blank"/></span>:<span className="habit-chip"><i className="box"/>{h.kid}</span>;
 }
 function ParentGuide({problems,version}:{problems:PaperProblem[];version:number}){
  const columns=HABITS.filter(h=>problems.some(p=>p.habits.includes(h.id)));

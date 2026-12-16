@@ -1,11 +1,10 @@
 import type { Question, Skill } from './types';
 import type { Unit } from './units';
 import { addExact, divideExact, multiplyExact, normalizeExact } from './decimal';
-// Test-taking techniques, built from a family-supplied graded Go Math! Grade 5 Chapter 5 test
-// (dividing decimals, December 2026). Points there were lost mostly to habits: no estimate or
-// sense-check, explanations without a reason, multi-step stories misread, and one shaky
-// concept (moving the decimal point in both numbers when the divisor is a decimal).
-// Every number here is computed with exact base-ten helpers; questions are original.
+// Test-taking techniques for the Go Math! Grade 5 Chapter 5 (dividing decimals) test formats:
+// read what is asked, estimate and sense-check, plan multi-step stories, explain with a reason,
+// and move the decimal point in both numbers when the divisor is a decimal.
+// Answers are computed with exact base-ten helpers; estimates may round. Questions are original.
 const definitions=[
  ['read','Before you solve','Read the question','Name what the question asks for, whether it wants an estimate or an exact answer, and what each number means.'],
  ['estimate','Before you solve','Estimate first','Round to compatible numbers and decide how big the answer must be before you divide.'],
@@ -21,24 +20,27 @@ export const testSkills:Skill[]=definitions.map(([id,group,name,nextStep])=>({un
 
 // ---------- exact helpers ----------
 const at=<T,>(list:readonly T[],i:number):T=>list[((i%list.length)+list.length)%list.length];
-const n0=(s:string)=>normalizeExact(s)!;
+export const n0=(s:string)=>normalizeExact(s)!;
 const mul=(a:string|number,b:string|number)=>multiplyExact(String(a),String(b));
 const div=(a:string|number,b:string|number)=>{const q=divideExact(String(a),String(b));if(q===null)throw new Error(`${a} ÷ ${b} does not terminate`);return q;};
 const add=(a:string|number,b:string|number)=>addExact(String(a),String(b));
 const sub=(a:string|number,b:string|number)=>addExact(String(a),String(b),-1);
-const places=(s:string)=>n0(s).split('.')[1]?.length||0;
+export const places=(s:string)=>n0(s).split('.')[1]?.length||0;
 export const cents=(c:number)=>n0(`${Math.floor(c/100)}.${String(c%100).padStart(2,'0')}`);
 export const money=(s:string)=>{const v=n0(s);if(places(v)>2)throw new Error(`Not money: ${s}`);const [w,f='']=v.split('.');return `$${w}.${(f+'00').slice(0,2)}`;};
 const commas=(s:string)=>{const [w,f]=s.split('.');return w.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(f?'.'+f:'');};
 export const show=(s:string,isMoney=false)=>isMoney?commas(money(s)):commas(n0(s));
 export const withUnit=(s:string,unit:string,isMoney=false)=>isMoney?show(s,true):`${show(s)} ${unit}`;
 const timesTen=(s:string,power:number)=>power>=0?mul(s,10**power):div(s,10**-power);
+// A zero is needed when the dividend has fewer decimal places than the divisor (2.4 ÷ 0.03), or
+// when the division keeps going past the shifted dividend’s digits (4.5 ÷ 0.6 = 45.0 ÷ 6 = 7.5).
+export function needsZero(dividend:string,divisor:string){const p=places(divisor),D=n0(timesTen(dividend,p)),q=n0(div(D,n0(timesTen(divisor,p))));return places(dividend)<p||places(q)>places(D);}
 const SIZE=['less than 1','between 1 and 10','between 10 and 100','more than 100'];
 const sizeOf=(s:string)=>{const v=Number(s);return v<1?0:v<10?1:v<100?2:3;};
 const sizeLabel=(i:number,unit:string,isMoney:boolean)=>isMoney?['less than $1','between $1 and $10','between $10 and $100','more than $100'][i]:`${SIZE[i]} ${i===0?unit.replace(/s$/,''):unit}`;
 // One tenth of a money amount can fall below a cent; use ten times instead so it stays real money.
 const tenthOr=(s:string,isMoney:boolean)=>isMoney&&places(div(s,10))>2?mul(s,10):div(s,10);
-const lower=(s:string)=>s[0].toLowerCase()+s.slice(1);
+export const lower=(s:string)=>s[0].toLowerCase()+s.slice(1);
 
 // ---------- story contexts ----------
 // A total shared equally: total ÷ count = each.
@@ -148,12 +150,12 @@ function build(skill:string,v:number,k:number):Built {
   if(v===2){
    const price=cents(18+(k*7)%30),oz=3+(k%6),spent=mul(price,oz),extra=cents(85+(k*13)%60),extraName=at(['Each pen costs','A notebook costs','Each eraser costs'],k);
    const extraLine=`${extraName} ${money(extra)}`;
-   const facts=[`She spends ${money(spent)} on pencils`,`Pencils cost ${money(price)} per ounce`,extraLine];
-   return {text:`Ms. Okafor buys pencils that cost ${money(price)} per ounce. ${extraName} ${money(extra)}. She spends ${money(spent)} on pencils. How many ounces of pencils does she buy? Which fact do you NOT need?`,answer:extraLine,choices:[...facts,'You need every fact'],solution:`Only the pencil facts matter: ${money(spent)} ÷ ${money(price)} = ${oz} ounces. “${extraLine}” is extra information; cross it out.`,hint,format:'extra-information',difficulty:2};
+   const facts=[`She spends ${money(spent)} on trail mix`,`Trail mix costs ${money(price)} per ounce`,extraLine];
+   return {text:`Ms. Okafor buys trail mix that costs ${money(price)} per ounce. ${extraName} ${money(extra)}. She spends ${money(spent)} on trail mix. How many ounces of trail mix does she buy? Which fact do you NOT need?`,answer:extraLine,choices:[...facts,'You need every fact'],solution:`Only the trail mix facts matter: ${money(spent)} ÷ ${money(price)} = ${oz} ounces. “${extraLine}” is extra information; cross it out.`,hint,format:'extra-information',difficulty:2};
   }
   const b=bundle(k),half=cents(289+(k*61)%300),tax=cents(80+(k*23)%120),pound=perPound(k);
   const options=[
-   {text:`The table shows prices for one-half dozen flowers. Roses: ${money(half)}. What does ${money(half)} buy?`,answer:'6 roses',wrong:['1 rose','12 roses','A half of one rose']},
+   {text:`A flower shop sign shows prices for one-half dozen flowers. Roses: ${money(half)}. What does ${money(half)} buy?`,answer:'6 roses',wrong:['1 rose','12 roses','A half of one rose']},
    {text:`${b.story} What does ${money(b.saved)} stand for?`,answer:`The amount saved on the whole set of ${b.count}`,wrong:[`The amount saved on each ${b.one}`,`The price of one ${b.one}`,'The sales tax']},
    {text:`Maria paid ${money(add(mul(cents(500),3),tax))} in all, including ${money(tax)} sales tax, for 3 shirts. What does ${money(tax)} stand for?`,answer:'Tax added on top of the shirt prices',wrong:['The price of one shirt','The price of all 3 shirts before tax','The change she got back']},
    {text:`Ruby buys tomatoes that cost ${money(pound)} per pound. What does ${money(pound)} stand for?`,answer:'The cost of 1 pound',wrong:['The cost of all the tomatoes','The number of pounds','The cost of 1 tomato']},
@@ -163,7 +165,11 @@ function build(skill:string,v:number,k:number):Built {
  }
  case 'ts-estimate': {
   if(v===0){
-   const size=(k%3) as 0|1|2,s=share(k,size),i=sizeOf(s.each),c=compatible(s.total,s.count);
+   const size=(k%3) as 0|1|2;
+   // Skip shares whose estimate rounds across a size boundary (9.55 estimated as 10).
+   let kk=k,s=share(kk,size),c=compatible(s.total,s.count);
+   while(sizeOf(c.estimate)!==sizeOf(s.each)){kk+=997;s=share(kk,size);c=compatible(s.total,s.count);}
+   const i=sizeOf(s.each);
    const labels=[0,1,2,3].map(j=>sizeLabel(j,s.ctx.unit,s.ctx.money));
    return {text:`${s.setup} ${s.ctx.ask} Before you divide, how big must the answer be?`,answer:labels[i],choices:labels,solution:`Use compatible numbers: ${c.dividend} ÷ ${s.count} = ${show(c.estimate)}, so the answer is ${labels[i]}. (Exact: ${withUnit(s.each,s.ctx.unit,s.ctx.money)}.)`,hint,format:'size-first',difficulty:2};
   }
@@ -179,7 +185,7 @@ function build(skill:string,v:number,k:number):Built {
   const count=at([3,4,6,7,8,9],k),whole=count*(3+(k%7))+at([1,-1,2,-2],k),D=n0(`${whole}.${1+(k%9)}`),near=Math.round(Number(D)/count)*count,c={dividend:String(near),estimate:div(near,count)};
   const right=`${c.dividend} ÷ ${count} = ${show(c.estimate)}`;
   const choices=[right,`${n0(mul(c.dividend,10))} ÷ ${count} = ${show(mul(c.estimate,10))}`,`${c.dividend} ÷ ${count*10} = ${show(div(c.estimate,10))}`,`${n0(add(c.dividend,count))} ÷ ${count} = ${show(add(c.estimate,1))}`];
-  return {text:`Wren rode ${D} miles in ${count} hours, the same distance each hour. Which division uses compatible numbers to estimate the distance in one hour?`,answer:right,choices,solution:`${c.dividend} is close to ${D} and divides evenly by ${count}, so ${right} miles is the best estimate. The others ignore the decimal point, change the divisor, or round too far.`,hint,format:'compatible-numbers',difficulty:2};
+  return {text:`Wren rode ${D} miles in ${count} hours, the same distance each hour. Which compatible-number estimate of the distance in one hour is closest?`,answer:right,choices,solution:`${c.dividend} is close to ${D} and divides evenly by ${count}, so ${right} miles is the best estimate. The others ignore the decimal point, change the divisor, or round too far.`,hint,format:'compatible-numbers',difficulty:2};
  }
  case 'ts-plan': {
   if(v===0){
@@ -204,11 +210,9 @@ function build(skill:string,v:number,k:number):Built {
   if(v===0)return {text:`To find ${D} ÷ ${p.piece}, make the divisor a whole number: ${D} ÷ ${p.piece} = ___ ÷ ${dWhole}. What number goes in the blank?`,answer:Dshift,solution:why,hint,format:'new-dividend',difficulty:3};
   if(v===1)return {text:`${p.setup} ${p.ctx.ask}`,answer:p.count,solution:why,hint,format:'story-quotient',difficulty:3};
   if(v===2){
-   // Two ways a zero is needed: the dividend has fewer decimal places than the divisor (2.4 ÷ 0.03),
-   // or the division keeps going past the dividend’s digits (4.5 ÷ 0.6 = 45.0 ÷ 6 = 7.5).
    let pd=D,pdv=p.piece;
    if(k%3===2){pdv=at(['0.4','0.8','0.5','0.2'],k);pd=n0(div(11+(k*7)%80,10));if(places(div(pd,pdv))===0)pd=n0(add(pd,'0.1'));}
-   const sh=places(pdv),ds=n0(timesTen(pdv,sh)),Ds=n0(timesTen(pd,sh)),q=n0(div(Ds,ds)),needs=places(pd)<sh||places(q)>places(Ds);
+   const sh=places(pdv),ds=n0(timesTen(pdv,sh)),Ds=n0(timesTen(pd,sh)),q=n0(div(Ds,ds)),needs=needsZero(pd,pdv);
    const choices=['Yes: you must write a zero in the dividend','No: the digits already there are enough','Yes: every decimal division needs a zero','No: only the divisor’s decimal point moves'];
    return {text:`Do you need to write a zero in the dividend to find ${pd} ÷ ${pdv}?`,answer:choices[needs?0:1],choices,solution:`Move both decimal points ${sh} place${sh>1?'s':''}: ${pd} ÷ ${pdv} = ${Ds} ÷ ${ds} = ${q}. ${places(pd)<sh?`${pd} has only ${places(pd)} decimal place${places(pd)===1?'':'s'}, so you write a zero to move its decimal point.`:places(q)>places(Ds)?`The division keeps going past ${Ds}, so you write zeros after its decimal point.`:'The digits already there are enough, so no zero is needed.'}`,hint,format:'need-a-zero',difficulty:3};
   }
@@ -239,7 +243,7 @@ function build(skill:string,v:number,k:number):Built {
  }
  case 'ts-mistake': {
   const types=['decimal','divisor','zero','question'] as const;
-  const labels={decimal:'The decimal point is in the wrong place in the quotient',divisor:'The divisor’s decimal point moved, but the dividend’s did not',zero:'A zero was skipped in the quotient',question:'It answers a different question than the one asked'};
+  const labels={decimal:'The division was set up right, but the answer’s decimal point is in the wrong place',divisor:'Only the divisor’s decimal point moved; the dividend’s should have moved too',zero:'A zero was skipped in the quotient',question:'It answers a different question than the one asked'};
   const type=v===3?at(types,k):at(types,k+v);
   let story='',work='',wrong='',right='',unit='',isMoney=false,fix='';
   if(type==='decimal'){const s=share(k,0,v);story=`${s.setup} ${s.ctx.ask}`;right=s.each;wrong=n0(mul(s.each,10));unit=s.ctx.unit;isMoney=s.ctx.money;work=`${s.totalText} ÷ ${s.count} = ${withUnit(wrong,unit,isMoney)}`;fix=`${s.totalText} is less than ${s.count}, so each share is less than 1: ${withUnit(right,unit,isMoney)}. Place the decimal point in the quotient right above the one in the dividend.`;}
@@ -303,7 +307,7 @@ function build(skill:string,v:number,k:number):Built {
    const missing=at(['because','partB','unit','claim'] as const,k);
    const responses={because:'Part A: “Yes.” Part B: “3.5 pounds, because 3.5 × $0.74 = $2.59.”',partB:'Part A: “Yes, because 4 × $0.74 = $2.96, which is close to $2.59.” Part B: (blank)',unit:'Part A: “Yes, because 4 × $0.74 = $2.96, which is close to $2.59.” Part B: “3.5”',claim:'Part A: “Because 4 × $0.74 = $2.96, which is close to $2.59.” Part B: “3.5 pounds”'};
    const labels={because:'A reason with numbers in Part A',partB:'An answer to Part B',unit:'The unit in Part B',claim:'A clear “Yes” or “No” in Part A'};
-   return {text:`Part A: Ruby estimates she bought 4 pounds of tomatoes at $0.74 per pound for $2.59. Is her estimate reasonable? Explain. Part B: How many pounds did she actually buy? A student wrote — ${responses[missing]} What is missing?`,answer:labels[missing],choices:Object.values(labels),solution:`Check every part against the question: claim, because, numbers, unit. Here the missing piece is: ${lower(labels[missing])}.`,hint,format:'whats-missing',difficulty:3};
+   return {text:`Part A: Ruby paid $2.59 for tomatoes that cost $0.74 per pound. She estimates she bought 4 pounds. Is her estimate reasonable? Explain. Part B: How many pounds did she actually buy? A student wrote — ${responses[missing]} What is missing?`,answer:labels[missing],choices:Object.values(labels),solution:`Check every part against the question: claim, because, numbers, unit. Here the missing piece is: ${lower(labels[missing])}.`,hint,format:'whats-missing',difficulty:3};
   }
   if(v===2){
    const total=at([125,150,240,360],k),count=at([100,10,1000,100],k),ctx=at([['feet of yarn','bracelets','bracelet'],['ounces of juice','glasses','glass'],['grams of clay','beads','bead'],['inches of tape','labels','label']] as const,k);

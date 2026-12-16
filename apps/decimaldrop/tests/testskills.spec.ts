@@ -42,7 +42,7 @@ test('print center previews a practice test and an answer-free parent guide, and
 
  // A different version changes the numbers; the plain style drops the habit reminders.
  const first=await preview.locator('.student-test').innerText();
- await center.getByLabel('Version').fill('2');await expect(preview.locator('.student-test')).not.toHaveText(first);
+ const version=center.getByLabel('Version');await version.click();await version.press('Backspace');await expect(version).toHaveValue('');await version.pressSequentially('27');await expect(preview.locator('.student-test')).toContainText('Version 27');await version.fill('2');await expect(preview.locator('.student-test')).not.toHaveText(first);
  await center.getByLabel(/Like the real test/).check();await expect(preview.locator('.habit-chip')).toHaveCount(0);await expect(preview.locator('.paper-routine')).toHaveCount(0);
 
  await p.emulateMedia({media:'print'});
@@ -50,4 +50,10 @@ test('print center previews a practice test and an answer-free parent guide, and
  await expect(p.locator('.print-root .paper')).toHaveCount(2);
  await p.pdf({path:'.qa/testskills-print.pdf',format:'Letter'}).catch(()=>{});
  await p.screenshot({path:'.qa/testskills-print.png',fullPage:true});
+});
+
+test('printing another unit still prints the page',async({page:p})=>{
+ await p.goto('./');await p.getByRole('button',{name:'Math',exact:true}).click();await p.getByRole('button',{name:/Cube Canyon/i}).click();
+ await p.emulateMedia({media:'print'});
+ await expect(p.locator('#root')).toBeVisible();await expect(p.locator('.print-root')).toHaveCount(0);
 });
