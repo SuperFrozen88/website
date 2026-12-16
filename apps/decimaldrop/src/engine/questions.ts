@@ -2,6 +2,7 @@ import { socialStudiesQuestion } from './social-studies';
 import { multiplicationQuestion } from './multiplication';
 import { divisionQuestion } from './division';
 import { geometryQuestion } from './geometry';
+import { testSkillsQuestion } from './testskills';
 import { scienceQuestion } from './science';
 import { decimal as d, roundWhole, validAnswer } from './decimal';
 import { skills } from './curriculum';
@@ -11,6 +12,7 @@ export function generateQuestion(skill:string,seed:number):Question {
  if(skill.startsWith('mul-'))return multiplicationQuestion(skill,seed);
  if(skill.startsWith('div-'))return divisionQuestion(skill,seed);
  if(skill.startsWith('geo-'))return geometryQuestion(skill,seed);
+ if(skill.startsWith('ts-'))return testSkillsQuestion(skill,seed);
  if(skill.startsWith('loot-')){
  const original=generateQuestion(skill.slice(5),seed);const {op,values}=original.proof;const [a,b]=values;
  if(!['add','sub'].includes(op)||values.length!==2)throw new Error('No remix for this skill');
@@ -78,6 +80,7 @@ export function validateQuestion(q:Question):boolean {
  const {op,values,result}=q.proof;
  if(op==='history'){try{return JSON.stringify(q)===JSON.stringify(socialStudiesQuestion(q.skill,Number(q.id.split(':')[1])));}catch{return false;}}
  if(op==='geometry'){try{return JSON.stringify(q)===JSON.stringify(geometryQuestion(q.skill,Number(q.id.split(':')[1])));}catch{return false;}}
+ if(op==='testskills'){try{return JSON.stringify(q)===JSON.stringify(testSkillsQuestion(q.skill,Number(q.id.split(':')[1])));}catch{return false;}}
  if(op==='divide'){try{return JSON.stringify(q)===JSON.stringify(divisionQuestion(q.skill,Number(q.id.split(':')[1])));}catch{return false;}}
  if(op==='multiply'){try{return JSON.stringify(q)===JSON.stringify(multiplicationQuestion(q.skill,Number(q.id.split(':')[1])));}catch{return false;}}
  if(op==='science'){try{return JSON.stringify(q)===JSON.stringify(scienceQuestion(q.skill,Number(q.id.split(':')[1])));}catch{return false;}}

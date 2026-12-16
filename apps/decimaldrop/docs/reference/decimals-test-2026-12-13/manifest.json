@@ -1,0 +1,56 @@
+{
+  "source": "Photos in ~/2026_12_13-decimals_test, copied unchanged 2026-12-14",
+  "description": "Go Math! Grade 5 Chapter 5 Test (dividing decimals), graded, with the Assessment Guide item-analysis page",
+  "count": 7,
+  "files": [
+    {
+      "number": 1,
+      "filename": "IMG_1093.jpeg",
+      "page": "Assessment Guide item-analysis page (AG257), with the teacher\u2019s score summary",
+      "bytes": 5116681,
+      "sha256": "1daab3a6bcf2bd27728d8fab01303f0bf8515016971034a82132c926e9f288ef"
+    },
+    {
+      "number": 2,
+      "filename": "IMG_1094.jpeg",
+      "page": "Chapter 5 Test, page 1 (AG61): items 1\u20133",
+      "bytes": 4892930,
+      "sha256": "78b5250e61067749df5394d6068f02bf3d86ef3a31eb4f137a4d3c9ce4ef2a13"
+    },
+    {
+      "number": 3,
+      "filename": "IMG_1095.jpeg",
+      "page": "Chapter 5 Test, page 2 (AG62): items 4\u20138",
+      "bytes": 4907387,
+      "sha256": "02ad8a2967481c3c34dead7c38182fd2246e0670c0dfb06994b36ade8fb6b1da"
+    },
+    {
+      "number": 4,
+      "filename": "IMG_1096.jpeg",
+      "page": "Chapter 5 Test, page 3 (AG63): items 9\u201310",
+      "bytes": 5072277,
+      "sha256": "c449348717fa12b4df5cbf4d28df6f4f56af36e818c73676e64b8fd58bb06e7b"
+    },
+    {
+      "number": 5,
+      "filename": "IMG_1097.jpeg",
+      "page": "Chapter 5 Test, page 4 (AG64): items 11\u201313",
+      "bytes": 4758639,
+      "sha256": "7e819744e4b16578938dc399203b7ccc523afe653f6b9a256353b4aa185d5376"
+    },
+    {
+      "number": 6,
+      "filename": "IMG_1098.jpeg",
+      "page": "Chapter 5 Test, page 5 (AG65): items 14\u201318",
+      "bytes": 4751493,
+      "sha256": "87de0f655a06eb96bca1ab4570adc290e9c1f09adb497889760c3d1c22ea89e3"
+    },
+    {
+      "number": 7,
+      "filename": "IMG_1099.jpeg",
+      "page": "Chapter 5 Test, page 6 (AG66): items 19\u201322",
+      "bytes": 5090741,
+      "sha256": "1e82afa84f3bdb90e0392aa7480acd49767c9641b907c6557bdb86802f103163"
+    }
+  ]
+}
