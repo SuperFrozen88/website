@@ -18,6 +18,6 @@ export type FigureSpec=
  | {kind:'solid'; alt:string; solid:SolidName; pose:number}
  | {kind:'cubes'; alt:string; cubes:[number,number,number][]}
  | {kind:'box'; alt:string; l:number; w:number; h:number; dims?:[string,string,string]; note?:string; label?:string; layers?:number; plain?:boolean}
- | {kind:'composite'; alt:string; d:number; tiers:[number,number][]; unit:string; show:'all'|'missing-w'|'missing-h'|'steps'}
- | {kind:'hierarchy'; alt:string; nodes:string[]}
+ | {kind:'composite'; alt:string; d:number; tiers:[number,number][]; unit:string; show:'all'|'missing-w'|'missing-h'}
+ | {kind:'hierarchy'; alt:string; nodes:{label:string; blank?:boolean}[]}
  | {kind:'group'; alt:string; items:{label:string; figure:FigureSpec}[]};

@@ -1,4 +1,6 @@
 import { it,expect } from 'vitest';
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { geometryBank,geometrySkills,geometryQuestion,geometryUnit } from './geometry';
 import { ngon,triangle,quad,interiorAngles,sideLengths,type P } from './figure-geometry';
 import { validAnswer,countWithOptionalUnit } from './decimal';
@@ -126,36 +128,75 @@ it('uses textbook facts from the supplied pages',()=>{
 
 it('verifies math invariants for the 5 Chapter 11 Review/Test skills',()=>{
  const num=(s:string)=>Number(s.replace(/,/g,''));
+ const evalExpr=(s:string)=>{const t=s.replace(/^V\s*=\s*/,'').replace(/×/g,'*');expect(t).toMatch(/^[\d\s+*()]+$/);return Function(`return (${t})`)() as number;};
  const sideOf=(a:[number,number,number])=>a[0]===a[1]&&a[1]===a[2]?'equilateral':a[0]===a[1]||a[1]===a[2]||a[0]===a[2]?'isosceles':'scalene';
  const angOf=(a:[number,number,number])=>{const m=Math.max(...a);return m<90?'acute':m===90?'right':'obtuse';};
+ const seenFormats=new Set<string>();
+ const plainUnits=new Set<string>(),matchPairs=new Set<string>(),matchButtons=new Set<number>();
+ const lMissPairs=new Set<string>(),formulaNames=new Set<string>();
  for(const q of many('geo-tri-both',200)){
+  seenFormats.add(`geo-tri-both:${q.format}`);
   if(q.format==='both-figure'&&q.figure?.kind==='triangle'){
-   const f=q.figure,a=f.angles!,m=triangle(f),sl=sides(m.points);
+   const f=q.figure,a=f.angles!,m=triangle(f),sl=sides(m.points),ma=angles(m.points);
    expect(a[0]+a[1]+a[2]).toBe(180);
+   a.forEach((deg,i)=>expect(close(ma[i],deg,1e-6)).toBe(true));
+   expect(m.right).toEqual(a.flatMap((deg,i)=>deg===90?[i]:[]));
    sl.forEach((x,i)=>sl.forEach((y,j)=>expect(close(x,y)).toBe(m.ticks[i]===m.ticks[j])));
    expect(q.answer).toBe(`${sideOf(a)[0].toUpperCase()+sideOf(a).slice(1)} and ${angOf(a)}`);
   }
   if(q.format==='pick-figure'&&q.figure?.kind==='group'){
    const [,wantS,wantA]=q.text.match(/Which triangle is (\w+) and (\w+)\?/)!;
+   for(const it of q.figure.items){
+    expect(it.figure.kind).toBe('triangle');
+    if(it.figure.kind!=='triangle')continue;
+    const f=it.figure,a=f.angles!,m=triangle(f),sl=sides(m.points),ma=angles(m.points);
+    expect(m.angleLabels.every(l=>l==='')).toBe(true);
+    expect(m.right).toEqual(a.flatMap((deg,i)=>deg===90?[i]:[]));
+    a.forEach((deg,i)=>expect(close(ma[i],deg,1e-6)).toBe(true));
+    sl.forEach((x,i)=>sl.forEach((y,j)=>expect(close(x,y)).toBe(m.ticks[i]===m.ticks[j])));
+   }
    const matches=q.figure.items.filter(it=>it.figure.kind==='triangle'&&sideOf(it.figure.angles!)===wantS&&angOf(it.figure.angles!)===wantA);
    expect(matches).toHaveLength(1);expect(q.answer).toBe(matches[0].label);
   }
+  if(q.format==='two-angles-or-impossible'&&q.text.startsWith('Two angles')){
+   const [,xs,ys]=q.text.match(/measure (\d+)° and (\d+)°/)!;
+   const a:[number,number,number]=[Number(xs),Number(ys),180-Number(xs)-Number(ys)];
+   expect(q.answer.toLowerCase()).toContain(angOf(a));
+  }
  }
  for(const q of many('geo-quad-tree',200)){
-  if(q.format==='hierarchy-blank')expect(q.figure?.kind).toBe('hierarchy');
+  seenFormats.add(`geo-quad-tree:${q.format}`);
+  if(q.format==='hierarchy-blank'&&q.figure?.kind==='hierarchy'){
+   expect(q.figure.nodes.some(n=>n.blank)).toBe(true);
+   expect(q.figure.nodes.every(n=>!n.label.startsWith('?'))).toBe(true);
+  }
   if(q.format==='fill-quad'&&q.text.includes('never a parallelogram'))expect(q.answer).toBe('Trapezoid');
   if(q.format==='fill-quad'&&q.text.includes('always a rhombus'))expect(q.answer).toBe('Square');
  }
  for(const q of many('geo-formula',200)){
+  seenFormats.add(`geo-formula:${q.format}`);
   const [f]=figures(q.figure);
-  if(q.format==='formula'&&f?.kind==='box'){expect(f.plain).toBe(true);expect(q.answer).toBe(`V = ${f.l} × ${f.w} × ${f.h}`);}
-  if(q.format==='plain-prism'&&f?.kind==='box'){expect(f.plain).toBe(true);expect(Number(q.answer)).toBe(f.l*f.w*f.h);}
+  if(q.format==='formula'&&f?.kind==='box'){
+   expect(f.plain).toBe(true);expect(q.answer).toBe(`V = ${f.l} × ${f.w} × ${f.h}`);
+   const V=f.l*f.w*f.h;
+   for(const c of q.choices!)if(c!==q.answer)expect(evalExpr(c),`${q.id}: ${c}`).not.toBe(V);
+  }
+  if(q.format==='plain-prism'&&f?.kind==='box'){expect(f.plain).toBe(true);expect(Number(q.answer)).toBe(f.l*f.w*f.h);plainUnits.add(f.dims![0].split(' ')[1]);}
   if(q.format==='plain-prism'&&!f){const [,B,h]=q.text.match(/base area B of (\d+).*height h of (\d+)/)!;expect(Number(q.answer)).toBe(Number(B)*Number(h));}
-  if(q.format==='cube-or-layers'&&!f){const [,e]=q.text.match(/is (\d+) /)!;expect(Number(q.answer)).toBe(Number(e)**3);}
-  if(q.format==='cube-or-layers'&&f?.kind==='box'){expect(Number(q.answer)).toBe(q.text.includes('layers')?f.h:f.l*f.w);}
+  if(q.format==='cube-or-layers'&&!f){const [,e]=q.text.match(/is (\d+) /)!;expect(Number(q.answer)).toBe(Number(e)**3);formulaNames.add(q.text.split(' ')[0]);}
+  if(q.format==='cube-or-layers'&&f?.kind==='box'){expect(Number(q.answer)).toBe(q.text.includes('layers')?f.h:f.l*f.w);formulaNames.add(q.text.split(' ')[0]);}
   if(q.format==='crate'&&q.kind==='numeric'){const [,n,l,w,h]=q.text.match(/holds (\d+).*measures (\d+) inches by (\d+) inches by (\d+) inches/)!;expect(Number(q.answer)).toBe(Number(n)*Number(l)*Number(w)*Number(h));}
+  if(q.format==='crate'&&q.kind==='choice'){
+   const [,l,w,h,n]=q.text.match(/measures (\d+) in\. by (\d+) in\. by (\d+) in\., and (\d+)/)!;
+   const Vt=Number(l)*Number(w)*Number(h)*Number(n),s1=Number(l)+Number(w)+Number(h);
+   expect(q.text).toContain(`${s1} cu in.`);expect(q.text).toContain(`${(s1*Number(n)).toLocaleString('en-US')} cu in.`);
+   expect(q.answer).toContain(`${Vt.toLocaleString('en-US')} cu in.`);
+  }
  }
+ expect([...plainUnits].sort()).toEqual(['cm','ft','in.','m']);
+ expect(formulaNames.size).toBe(8);
  for(const q of many('geo-compare-dims',200)){
+  seenFormats.add(`geo-compare-dims:${q.format}`);
   const [f]=figures(q.figure);
   const prod=(s:string)=>s.match(/\d+/g)!.map(Number).reduce((a,b)=>a*b,1);
   if(q.format==='match-dims'){const V=num(q.text.match(/volume of ([\d,]+)/)![1]);expect(prod(q.answer)).toBe(V);for(const c of q.choices!)if(c!==q.answer)expect(prod(c)).not.toBe(V);}
@@ -165,22 +206,47 @@ it('verifies math invariants for the 5 Chapter 11 Review/Test skills',()=>{
    expect(items).toHaveLength(4);
    const good=items.filter(x=>x.v===V).map(x=>x.L);
    expect(good).toHaveLength(2);expect(q.answer).toBe(`${good[0]} and ${good[1]}`);
+   matchPairs.add(q.answer);matchButtons.add(q.choices!.indexOf(q.answer));
   }
   if(q.format==='unlabeled-layers'&&f?.kind==='box'){expect(f.dims).toBeUndefined();const V=num(q.text.match(/volume of ([\d,]+)/)![1]);expect(Number(q.answer)*f.l*f.w).toBe(V);}
   if(q.format==='missing-dim'){const [,V,l,w]=q.text.match(/volume of ([\d,]+).*length is (\d+).*width is (\d+)/)!;expect(Number(q.answer)*Number(l)*Number(w)).toBe(num(V));}
  }
+ expect(matchPairs.size).toBe(6);
+ expect(matchButtons.size).toBe(4);
  for(const q of many('geo-composite',200)){
+  seenFormats.add(`geo-composite:${q.format}`);
   const [f]=figures(q.figure);
   if(f?.kind==='composite'){
    for(let i=1;i<f.tiers.length;i++)expect(f.tiers[i][0]).toBeLessThan(f.tiers[i-1][0]);
    for(const [w,h] of f.tiers){expect(w).toBeGreaterThan(0);expect(h).toBeGreaterThan(0);}
    const V=f.d*f.tiers.reduce((s,[w,h])=>s+w*h,0);
+   if(q.format==='l-shape-missing'){
+    lMissPairs.add(`${f.tiers[0][0]}x${f.tiers[0][1]}:${f.show}`);
+    if(f.show==='missing-h')expect(f.alt).not.toContain('inner riser');
+    if(f.show==='missing-w')expect(f.alt).not.toContain('right step');
+   }
+   if(q.format==='staircase'){
+    const [[w0,h0],[w1,h1],[w2,h2]]=f.tiers;
+    expect(f.alt).toContain(`middle step ledge ${w1-w2} ${f.unit}`);
+    expect(f.alt).toContain(`lower step ledge ${w0-w1} ${f.unit}`);
+    expect(f.alt).toContain(`${h0} ${f.unit}, ${h1} ${f.unit}, and ${h2} ${f.unit}`);
+   }
    if(q.kind==='numeric')expect(Number(q.answer)).toBe(V);
-   else {const groups=[...q.answer.matchAll(/\(([^)]+)\)/g)].map(m=>m[1].split('×').map(x=>Number(x.trim())).reduce((a,b)=>a*b,1));expect(groups.reduce((a,b)=>a+b,0)).toBe(V);}
+   else {
+    expect(evalExpr(q.answer)).toBe(V);
+    for(const c of q.choices!)if(c!==q.answer)expect(evalExpr(c),`${q.id}: ${c}`).not.toBe(V);
+   }
   } else if(f?.kind==='cubes'){
    expect(Number(q.answer)).toBe(f.cubes.length);
+   const [,full,removed,left]=q.solution.match(/holds (\d+) cubes\. Subtract the (\d+) missing cubes?: \1 − \2 = (\d+)/)!;
+   expect(Number(full)-Number(removed)).toBe(Number(left));
+   expect(Number(left)).toBe(f.cubes.length);
+   expect(q.text).not.toContain('top-front');
+   expect(f.alt).not.toContain('top front');
   }
  }
+ expect(lMissPairs.size).toBe(12);
+ expect(seenFormats.size).toBe(20);
 });
 
 it('covers all seventeen skills across diagnostic quizzes, keeps evidence separate, and round-trips saves with figures',()=>{
@@ -210,7 +276,9 @@ it('every geometry skill can reach Mastered only with sustained varied evidence'
  expect(assess(one,Date.now(),'geometry')[0].status).toBe('Not Assessed');
 });
 
-it('describes the supplied scope and keeps the 16 reference photos out of the public repo',()=>{
+it('describes the supplied scope and keeps reference photos out of the public repo',()=>{
  expect(geometryUnit.verified).toBe(true);expect(geometryUnit.intel).toHaveLength(15);expect(geometryUnit.source).toContain('Chapter 11');
  expect(checkArchive('geometry-2026-12-13','photos',16).manifest.count).toBe(16);
+ const reviewDir=fileURLToPath(new URL('../../docs/reference/geometry-review-2026-12-16/',import.meta.url));
+ expect(readdirSync(reviewDir)).toEqual(['README.md']);
 });

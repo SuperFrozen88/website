@@ -137,7 +137,7 @@ function drawComposite(c:Canvas,f:Extract<FigureSpec,{kind:'composite'}>){
   if(!(k===2&&i===1&&f.show==='missing-h')){const rm=p(w,f.d,zMid);c.text(rm[0]+8,rm[1],lbl(h),'start',sz);}
   if(i<k-1){
    const nextW=f.tiers[i+1][0],ledge=w-nextW;
-   if(!(k===2&&f.show==='missing-w')){const lm=p(nextW+ledge/2,f.d/2,zs[i+1]);c.text(lm[0],lm[1],lbl(ledge),'middle',11);}
+   if(!(k===2&&f.show==='missing-w')){const lm=p(nextW+ledge/2,f.d/2,zs[i+1]);c.text(lm[0],lm[1],lbl(ledge),'middle',k===3?10:11);}
   }
  }
 }
@@ -145,9 +145,9 @@ function drawComposite(c:Canvas,f:Extract<FigureSpec,{kind:'composite'}>){
 function drawHierarchy(c:Canvas,f:Extract<FigureSpec,{kind:'hierarchy'}>){
  const bw=176,bh=32,gap=24;
  f.nodes.forEach((node,i)=>{
-  const y=i*(bh+gap),blankSlot=node.startsWith('?'),label=blankSlot?node.slice(1).trim():node;
+  const y=i*(bh+gap),blankSlot=!!node.blank;
   c.add(<rect key={`hb${i}`} x={-bw/2} y={y} width={bw} height={bh} rx={8} fill={blankSlot?SOFT:FILL} stroke={INK} strokeWidth={blankSlot?1.8:2} strokeDasharray={blankSlot?'5 4':undefined}/>,[-bw/2,y],[bw/2,y+bh]);
-  c.text(0,y+bh/2,label,'middle',13);
+  c.text(0,y+bh/2,node.label,'middle',13);
   if(i<f.nodes.length-1){
    const y0=y+bh+2,y1=y+bh+gap-2;
    c.add(<path key={`ha${i}`} d={`M0 ${y0}L0 ${y1}M-5 ${y1-6}L0 ${y1}L5 ${y1-6}`} fill="none" stroke={INK} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"/>,[-5,y0],[5,y1]);

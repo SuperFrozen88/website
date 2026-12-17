@@ -1,8 +1,9 @@
 import type { FigureSpec, Question, QuadType, Skill, SolidName } from './types';
 import type { Unit } from './units';
-// Scope: family-supplied Go Math! Grade 5 Chapter 11 pages (December 13, 2026): Lessons 11.1–11.7
-// practice and Lesson Check pages plus the Mid-Chapter Checkpoint. Spiral Review items on those
-// pages belong to other chapters and are not practiced here. Questions are original.
+// Scope: family-supplied Go Math! Grade 5 Chapter 11 pages: Lessons 11.1–11.7 practice and Lesson
+// Check pages plus the Mid-Chapter Checkpoint (December 13, 2026), and the Chapter 11 Review/Test
+// (pp. 511–516, December 16, 2026). Spiral Review items belong to other chapters and are not
+// practiced here. Questions are original.
 // Note: this book defines a trapezoid as having EXACTLY one pair of parallel sides
 // (p. 476B gives “A trapezoid” for exactly one pair, and the checked p. 482 answer for a square lists no trapezoid).
 // Every classification below follows that.
@@ -265,13 +266,16 @@ const TRI_TWO_ANGLE:[number,number,SideClass,AngleClass,string][]=[
  [45,45,'isosceles','right','exactly two of its sides are congruent'],
  [48,62,'scalene','acute','none of its sides are congruent'],
 ];
-const QUAD_CHAINS:{nodes:string[];prompt:string;answer:string;wrong:string[];why:string}[]=[
- {nodes:['Quadrilateral','? Box A','? Box B','Square'],prompt:'Each shape below can also be described by every shape above it. Using tiles from trapezoid, triangle, rhombus, and parallelogram, which pair completes the diagram?',answer:'Box A: Parallelogram · Box B: Rhombus',wrong:['Box A: Trapezoid · Box B: Rhombus','Box A: Rhombus · Box B: Parallelogram','Box A: Parallelogram · Box B: Trapezoid'],why:'Every square is a rhombus, every rhombus is a parallelogram, and every parallelogram is a quadrilateral. A trapezoid has only 1 pair of parallel sides and a triangle has only 3 sides.'},
- {nodes:['Quadrilateral','? Box A','? Box B','Square'],prompt:'Each shape below can also be described by every shape above it. Using tiles from trapezoid, triangle, rectangle, and parallelogram, which pair completes the diagram?',answer:'Box A: Parallelogram · Box B: Rectangle',wrong:['Box A: Rectangle · Box B: Parallelogram','Box A: Trapezoid · Box B: Rectangle','Box A: Parallelogram · Box B: Trapezoid'],why:'Every square is a rectangle, every rectangle is a parallelogram, and every parallelogram is a quadrilateral. Going downward goes from broader to more specific.'},
- {nodes:['Quadrilateral','? Missing shape','Rectangle','Square'],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Parallelogram',wrong:['Trapezoid','Rhombus','Triangle'],why:'Every rectangle is a parallelogram (2 pairs of parallel sides), and every parallelogram is a quadrilateral.'},
- {nodes:['Quadrilateral','? Missing shape','Rhombus','Square'],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Parallelogram',wrong:['Trapezoid','Rectangle','Triangle'],why:'Every rhombus is a parallelogram (2 pairs of parallel sides), and every parallelogram is a quadrilateral.'},
- {nodes:['Quadrilateral','Parallelogram','? Missing shape','Square'],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Rhombus',wrong:['Trapezoid','Triangle','Pentagon'],why:'Every square is a rhombus (4 congruent sides), and every rhombus is a parallelogram.'},
- {nodes:['Quadrilateral','Parallelogram','? Missing shape','Square'],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Rectangle',wrong:['Trapezoid','Triangle','Hexagon'],why:'Every square is a rectangle (4 right angles), and every rectangle is a parallelogram.'},
+type HierarchyNode={label:string;blank?:boolean};
+const hNode=(label:string):HierarchyNode=>({label});
+const hBlank=(label:string):HierarchyNode=>({label,blank:true});
+const QUAD_CHAINS:{nodes:HierarchyNode[];prompt:string;answer:string;wrong:string[];why:string}[]=[
+ {nodes:[hNode('Quadrilateral'),hBlank('Box A'),hBlank('Box B'),hNode('Square')],prompt:'Each shape below can also be described by every shape above it. Using tiles from trapezoid, triangle, rhombus, and parallelogram, which pair completes the diagram?',answer:'Box A: Parallelogram · Box B: Rhombus',wrong:['Box A: Trapezoid · Box B: Rhombus','Box A: Rhombus · Box B: Parallelogram','Box A: Parallelogram · Box B: Trapezoid'],why:'Every square is a rhombus, every rhombus is a parallelogram, and every parallelogram is a quadrilateral. A trapezoid has only 1 pair of parallel sides and a triangle has only 3 sides.'},
+ {nodes:[hNode('Quadrilateral'),hBlank('Box A'),hBlank('Box B'),hNode('Square')],prompt:'Each shape below can also be described by every shape above it. Using tiles from trapezoid, triangle, rectangle, and parallelogram, which pair completes the diagram?',answer:'Box A: Parallelogram · Box B: Rectangle',wrong:['Box A: Rectangle · Box B: Parallelogram','Box A: Trapezoid · Box B: Rectangle','Box A: Parallelogram · Box B: Trapezoid'],why:'Every square is a rectangle, every rectangle is a parallelogram, and every parallelogram is a quadrilateral. Going downward goes from broader to more specific.'},
+ {nodes:[hNode('Quadrilateral'),hBlank('Missing shape'),hNode('Rectangle'),hNode('Square')],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Parallelogram',wrong:['Trapezoid','Rhombus','Triangle'],why:'Every rectangle is a parallelogram (2 pairs of parallel sides), and every parallelogram is a quadrilateral.'},
+ {nodes:[hNode('Quadrilateral'),hBlank('Missing shape'),hNode('Rhombus'),hNode('Square')],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Parallelogram',wrong:['Trapezoid','Rectangle','Triangle'],why:'Every rhombus is a parallelogram (2 pairs of parallel sides), and every parallelogram is a quadrilateral.'},
+ {nodes:[hNode('Quadrilateral'),hNode('Parallelogram'),hBlank('Missing shape'),hNode('Square')],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Rhombus',wrong:['Trapezoid','Triangle','Pentagon'],why:'Every square is a rhombus (4 congruent sides), and every rhombus is a parallelogram.'},
+ {nodes:[hNode('Quadrilateral'),hNode('Parallelogram'),hBlank('Missing shape'),hNode('Square')],prompt:'Each shape below can also be called by every name above it. Which shape fills the missing box?',answer:'Rectangle',wrong:['Trapezoid','Triangle','Hexagon'],why:'Every square is a rectangle (4 right angles), and every rectangle is a parallelogram.'},
 ];
 const QUAD_TREE_RULES:{text:string;answer:string;wrong:string[];why:string}[]=[
  {text:'In a quadrilateral hierarchy, each lower shape can also be called by every name above it. Which shape sits directly above both rectangle and rhombus?',answer:'Parallelogram',wrong:['Square','Trapezoid','Triangle'],why:'Both rectangles and rhombuses are parallelograms, because both have 2 pairs of parallel sides.'},
@@ -336,6 +340,8 @@ const NOTCHED_CUBES:{l:number;w:number;h:number;rm:[number,number,number][]}[]=[
  {l:4,w:2,h:3,rm:[[3,0,2],[2,0,2],[3,1,2]]},
  {l:3,w:3,h:2,rm:[[2,0,1],[2,1,1]]},
 ];
+// All 6 unordered pairs of {0,1,2,3} as [okPos0, okPos1, badPos0, badPos1].
+const PAIR_PERMS:[number,number,number,number][]=[[0,1,2,3],[0,2,1,3],[0,3,1,2],[1,2,0,3],[1,3,0,2],[2,3,0,1]];
 const compVol=(tiers:[number,number][],d:number)=>d*tiers.reduce((s,[w,h])=>s+w*h,0);
 const triAlt=(angles:[number,number,number],s:SideClass,showAngles:boolean)=>{
  const marks=s==='equilateral'?'one tick mark on every side':s==='isosceles'?'one tick mark on two sides and two tick marks on the third side':'one, two, and three tick marks on its three sides';
@@ -352,6 +358,8 @@ export function geometryQuestion(skill:string,seed:number):Question {
  let format='classify';
  let source='Family-supplied Go Math! Grade 5 Chapter 11 pages: Lessons 11.1–11.7 and the Mid-Chapter Checkpoint (5.G.3, 5.G.4, 5.MD.3, 5.MD.4). Original practice questions.';
  const choose=(correct:string,others:string[])=>{answer=correct;const all=[correct,...others];const shift=seed%all.length;choices=[...all.slice(shift),...all.slice(0,shift)];};
+ // Rotate by (seed + k) for new skills so a fixed v = seed % 4 does not pin the answer button.
+ const chooseNew=(correct:string,others:string[])=>{answer=correct;const all=[correct,...others];const shift=(seed+k)%all.length;choices=[...all.slice(shift),...all.slice(0,shift)];};
  const numeric=(n:number)=>{answer=String(n);};
  switch(skill){
  case 'geo-polygons': {
@@ -551,39 +559,39 @@ export function geometryQuestion(skill:string,seed:number):Question {
   const otherPairs=(s:SideClass,a:AngleClass)=>TRI_BOTH_DESC.map(([x,y])=>pair(x,y)).filter(p=>p!==pair(s,a));
   if(v===0){const [s,a,desc]=at(TRI_BOTH_DESC,k*3),who=at(NAMES_PEOPLE,k),opts=otherPairs(s,a);
    text=`${who} drew a triangle with ${desc}. Which two terms accurately describe the triangle?`;
-   choose(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)]);
+   chooseNew(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)]);
    solution=`By sides, it is ${s}. By angles, it is ${a}. Together, it is ${answer}.`;}
   else if(v===1){const [angles,s,a]=at(TRI_BOTH_ANGLES,k*2+1),opts=otherPairs(s,a),max=Math.max(...angles);
    figure={kind:'triangle',alt:triAlt(angles,s,true),angles,ticks:true,turn:at([0,18,-16,30,-24,12],k)};
    text='Classify the triangle by both its sides (tick marks) and its angles.';
-   choose(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)]);
+   chooseNew(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)]);
    solution=`The tick marks show it is ${s}. ${angleReason(max)}, so it is ${a}. Together: ${answer}.`;}
   else if(v===2){const [s,a,good,bads]=at(TRI_PICK_SETS,k),turns=[at([0,20,-18],k),at([-25,15,32],k),at([28,-12,0],k)];
    const all:{angles:[number,number,number];ok:boolean}[]=[{angles:good,ok:true},{angles:bads[0],ok:false},{angles:bads[1],ok:false}];
    const shift=k%3,ordered=[...all.slice(shift),...all.slice(0,shift)],labels=['Triangle A','Triangle B','Triangle C'];
    const okIdx=ordered.findIndex(x=>x.ok);
-   const sideOf=(ang:[number,number,number]):SideClass=>ang[0]===ang[1]&&ang[1]===ang[2]?'equilateral':ang[0]===ang[1]||ang[1]===ang[2]||ang[0]===ang[2]?'isosceles':'scalene';
-   figure={kind:'group',alt:'Three triangles labeled A, B, and C with side tick marks and any right angle marked',items:ordered.map((x,i)=>({label:labels[i],figure:{kind:'triangle',alt:triAlt(x.angles,sideOf(x.angles),false),angles:x.angles,ticks:true,hideAngles:true,turn:turns[i]}}))};
-   text=`Which triangle is ${s} and ${a}?`;choose(labels[okIdx],labels.filter((_,i)=>i!==okIdx));
-   solution=ordered.map((x,i)=>`${labels[i]} is ${sideOf(x.angles)} and ${angleClass(Math.max(...x.angles))}`).join('; ')+`. So ${answer} is ${s} and ${a}.`;}
+   // Equal angles sit opposite equal sides (Law of Sines), so sideClass classifies angle triples too.
+   figure={kind:'group',alt:'Three triangles labeled A, B, and C with side tick marks and any right angle marked',items:ordered.map((x,i)=>({label:labels[i],figure:{kind:'triangle',alt:triAlt(x.angles,sideClass(x.angles),false),angles:x.angles,ticks:true,hideAngles:true,turn:turns[i]}}))};
+   text=`Which triangle is ${s} and ${a}?`;chooseNew(labels[okIdx],labels.filter((_,i)=>i!==okIdx));
+   solution=ordered.map((x,i)=>`${labels[i]} is ${sideClass(x.angles)} and ${angleClass(Math.max(...x.angles))}`).join('; ')+`. So ${answer} is ${s} and ${a}.`;}
   else if(k%2===0){const imp=at(['Equilateral and right','Equilateral and obtuse'],k/2),valid=TRI_BOTH_DESC.map(([x,y])=>pair(x,y));
    text='Which kind of triangle is NOT possible to draw?';
-   choose(imp,[at(valid,k),at(valid,k+2),at(valid,k+4)]);
+   chooseNew(imp,[at(valid,k),at(valid,k+2),at(valid,k+4)]);
    solution=`Every equilateral triangle has three 60° angles, so it can only be acute—never right or obtuse. ${answer} is not possible.`;}
   else {const [x,y,s,a,desc]=at(TRI_TWO_ANGLE,(k-1)/2),z=180-x-y,opts=otherPairs(s,a);
    text=`Two angles of a triangle measure ${x}° and ${y}°, and ${desc}. Classify the triangle by both its sides and its angles.`;
-   choose(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)]);
+   chooseNew(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)]);
    solution=`The third angle is 180° − ${x}° − ${y}° = ${z}°. ${angleReason(Math.max(x,y,z))}, so it is ${a}, and by sides it is ${s}. ${answer}.`;}
   break;}
  case 'geo-quad-tree': {
   source=REVIEW_SOURCE;hint='In a hierarchy, each shape below can also be called by every name above it. In this book, a trapezoid has exactly 1 pair of parallel sides, so it is never a parallelogram.';
   format=['hierarchy-blank','hierarchy-rule','fill-quad','paired-claim'][v];difficulty=v===2?2:3;
   if(v===0){const item=at(QUAD_CHAINS,k);
-   figure={kind:'hierarchy',alt:`Vertical hierarchy from top to bottom: ${item.nodes.map(n=>n.replace(/^\?\s*/,'blank ')).join(', then ')}`,nodes:item.nodes};
-   text=item.prompt;choose(item.answer,item.wrong);solution=`${item.why} ${answer}.`;}
-  else if(v===1){const item=at(QUAD_TREE_RULES,k);text=item.text;choose(item.answer,item.wrong);solution=`${item.why} ${answer}.`;}
-  else if(v===2){const [stmt,ans,wrong,why]=at(QUAD_FILLS,k);text=`Choose the quadrilateral that makes the statement true: “${stmt}”`;choose(ans,wrong);solution=`${stmt.replace('______',ans.toLowerCase())} ${why} ${answer}.`;}
-  else {const c=at(QUAD_PAIRED_CLAIMS,k);text=c.text;choose(c.answer,c.wrong);solution=`${answer} Check the exact definitions (parallel sides, right angles, and congruent sides).`;}
+   figure={kind:'hierarchy',alt:`Vertical hierarchy from top to bottom: ${item.nodes.map(n=>n.blank?`blank ${n.label}`:n.label).join(', then ')}`,nodes:item.nodes};
+   text=item.prompt;chooseNew(item.answer,item.wrong);solution=`${item.why} ${answer}.`;}
+  else if(v===1){const item=at(QUAD_TREE_RULES,k);text=item.text;chooseNew(item.answer,item.wrong);solution=`${item.why} ${answer}.`;}
+  else if(v===2){const [stmt,ans,wrong,why]=at(QUAD_FILLS,k);text=`Choose the quadrilateral that makes the statement true: “${stmt}”`;chooseNew(ans,wrong);solution=`${stmt.replace('______',ans.toLowerCase())} ${why} ${answer}.`;}
+  else {const c=at(QUAD_PAIRED_CLAIMS,k);text=c.text;chooseNew(c.answer,c.wrong);solution=`${answer} Check the exact definitions (parallel sides, right angles, and congruent sides).`;}
   break;}
  case 'geo-formula': {
   source=REVIEW_SOURCE;hint='Use V = l × w × h (or V = B × h, where B is the base area). Always multiply the dimensions—do not add them.';
@@ -591,19 +599,19 @@ export function geometryQuestion(skill:string,seed:number):Question {
   if(v===0){const [l,w,h]=at(PLAIN_PRISMS,k),u=at(['in.','cm','ft'],k),V=l*w*h,who=at(NAMES_PEOPLE,k);
    figure={kind:'box',alt:`A rectangular prism labeled ${l} ${u} long, ${w} ${u} wide, and ${h} ${u} high`,l,w,h,dims:[`${l} ${u}`,`${w} ${u}`,`${h} ${u}`],plain:true};
    text=`${who} stores trading cards in a box like the one shown. Which equation represents the volume V of the box?`;
-   choose(`V = ${l} × ${w} × ${h}`,[`V = ${l} + ${w} + ${h}`,`V = ${l} × ${w} + ${h}`,`V = (${l} + ${w}) × ${h}`]);
+   chooseNew(`V = ${l} × ${w} × ${h}`,[`V = ${l} + ${w} + ${h}`,`V = ${l} × ${w} + ${h}`,`V = (${l} + ${w}) × ${h}`]);
    solution=`Volume of a rectangular prism is length × width × height: ${answer} (which equals ${fmt(V)} cu ${u}). Adding dimensions does not give volume.`;}
-  else if(v===1&&k%2===0){const [l,w,h]=at(PRISM_VOL_SETS,k/2),u=at(['in.','cm','ft','m'],k),V=l*w*h;
+  else if(v===1&&k%2===0){const [l,w,h]=at(PRISM_VOL_SETS,k/2),u=at(['in.','cm','ft','m'],k/2),V=l*w*h;
    figure={kind:'box',alt:`A rectangular prism labeled ${l} ${u} long, ${w} ${u} wide, and ${h} ${u} high`,l,w,h,dims:[`${l} ${u}`,`${w} ${u}`,`${h} ${u}`],plain:true};
    text=`What is the volume of this rectangular prism, in cubic ${UNIT_WORD[u]}?`;numeric(V);
    solution=`Multiply length × width × height: ${l} × ${w} × ${h} = ${l*w} × ${h} = ${V}. The volume is ${V} cu ${u}.`;}
-  else if(v===1){const [B,h]=at(BASE_AREA_SETS,(k-1)/2),u=at(['cm','in.','ft'],k),V=B*h;
+  else if(v===1){const [B,h]=at(BASE_AREA_SETS,(k-1)/2),u=at(['cm','in.','ft'],(k-1)/2),V=B*h;
    text=`A rectangular prism has a base area B of ${B} square ${UNIT_WORD[u]} and a height h of ${h} ${u}. What is its volume, in cubic ${UNIT_WORD[u]}?`;numeric(V);
    solution=`Use V = B × h: ${B} × ${h} = ${V}. The volume is ${V} cu ${u}.`;}
-  else if(v===2&&k%2===0){const e=at([4,5,6,7,8,9,10],k/2),item=at(CUBE_ITEMS,k/2),u=at(['in.','cm','ft'],k),V=e*e*e,who=at(NAMES_PEOPLE,k);
+  else if(v===2&&k%2===0){const e=at([4,5,6,7,8,9,10],k/2),item=at(CUBE_ITEMS,k/2),u=at(['in.','cm','ft'],k/2),V=e*e*e,who=at(NAMES_PEOPLE,k/2);
    text=`${who} has a cube-shaped ${item}. Each edge of the cube is ${e} ${UNIT_WORD[u]}. What is the volume of the ${item}, in cubic ${UNIT_WORD[u]}?`;numeric(V);
    solution=`A cube has equal length, width, and height: ${e} × ${e} × ${e} = ${e*e} × ${e} = ${V} (not ${e} × 3 = ${e*3}). The volume is ${V} cu ${u}.`;}
-  else if(v===2){const [l,w,h]=at([[6,4,3],[5,4,2],[7,3,4],[6,3,5],[4,4,3],[8,3,2]] as [number,number,number][],(k-1)/2),u=at(['in.','cm','ft'],k),who=at(NAMES_PEOPLE,k+2),askLayers=((k-1)/2)%2===1;
+  else if(v===2){const idx=(k-1)/2,[l,w,h]=at([[6,4,3],[5,4,2],[7,3,4],[6,3,5],[4,4,3],[8,3,2]] as [number,number,number][],idx),u=at(['in.','cm','ft'],idx),who=at(NAMES_PEOPLE,idx+2),askLayers=idx%2===1;
    figure={kind:'box',alt:`A rectangular prism of 1-${UNIT_SING[u]} cubes labeled ${l} ${u} long, ${w} ${u} wide, and ${h} ${u} high`,l,w,h,dims:[`${l} ${u}`,`${w} ${u}`,`${h} ${u}`]};
    if(askLayers){text=`${who} built this rectangular prism using 1-${UNIT_SING[u]} cubes. Each cube has a volume of 1 cu ${u}. How many horizontal layers of cubes are in the prism?`;numeric(h);
     solution=`The height is ${h} ${u}, so there are ${h} layers of cubes (each layer has ${l} × ${w} = ${l*w} cubes, for ${l*w*h} total).`;}
@@ -612,28 +620,29 @@ export function geometryQuestion(skill:string,seed:number):Question {
   else if(k%2===0){const [l,w,h,n,item]=at(CRATE_SETS,k/2),V1=l*w*h,Vt=V1*n;
    text=`A shipping crate holds ${n} ${item} boxes. Each ${item} box measures ${l} inches by ${w} inches by ${h} inches. What is the approximate volume of the crate, in cubic inches?`;numeric(Vt);
    solution=`First find one box: ${l} × ${w} × ${h} = ${V1} cu in. (not ${l} + ${w} + ${h} = ${l+w+h}). Then multiply by ${n} boxes: ${V1} × ${n} = ${Vt} (${fmt(Vt)} cu in.).`;}
-  else {const [l,w,h,n,item]=at(CRATE_SETS,(k-1)/2),V1=l*w*h,Vt=V1*n,s1=l+w+h,st=s1*n,who=at(NAMES_PEOPLE,k+1);
+  else {const idx=(k-1)/2,[l,w,h,n,item]=at(CRATE_SETS,idx),V1=l*w*h,Vt=V1*n,s1=l+w+h,st=s1*n,who=at(NAMES_PEOPLE,idx+1);
    text=`A ${item} box measures ${l} in. by ${w} in. by ${h} in., and ${n} of them fill a crate. ${who} says each box has a volume of ${s1} cu in., so the crate is about ${fmt(st)} cu in. What mistake did ${who} make, and what is the crate’s true volume?`;
-   choose(`${who} added instead of multiplying; the crate is about ${fmt(Vt)} cu in.`,[`${who} is correct; the crate is about ${fmt(st)} cu in.`,`${who} added instead of multiplying; the crate is about ${fmt(V1)} cu in.`,`${who} multiplied by ${n} instead of dividing; the crate is about ${fmt(V1*n+s1)} cu in.`]);
+   chooseNew(`${who} added instead of multiplying; the crate is about ${fmt(Vt)} cu in.`,[`${who} is correct; the crate is about ${fmt(st)} cu in.`,`${who} added instead of multiplying; the crate is about ${fmt(V1)} cu in.`,`${who} multiplied by ${n} instead of dividing; the crate is about ${fmt(V1*n+s1)} cu in.`]);
    solution=`${answer} One box is ${l} × ${w} × ${h} = ${V1} cu in., and ${n} × ${V1} = ${fmt(Vt)} cu in.`;}
   break;}
  case 'geo-compare-dims': {
   source=REVIEW_SOURCE;hint='Multiply length × width × height to test each set of dimensions. To find a missing height or layer count, divide volume by the base layer (l × w).';
   format=['match-dims','match-pair','unlabeled-layers','missing-dim'][v];difficulty=v===1?3:2;
   const say=(d:[number,number,number],u:string)=>`${d[0]} ${u} by ${d[1]} ${u} by ${d[2]} ${u}`;
-  if(v===0){const item=at(DIM_SINGLE,k),u=at(['in.','cm'],k);
+  if(v===0){const item=at(DIM_SINGLE,k),u=at(['in.','cm'],k+Math.floor(k/DIM_SINGLE.length));
    text=`A storage tank has a volume of ${fmt(item.V)} cubic ${UNIT_WORD[u]}. Which could be the dimensions of the tank?`;
-   choose(say(item.ok,u),item.bad.map(b=>say(b,u)));
+   chooseNew(say(item.ok,u),item.bad.map(b=>say(b,u)));
    solution=`${answer}: ${item.ok.join(' × ')} = ${fmt(item.V)} cu ${u}. ` + item.bad.map(b=>`${b.join(' × ')} = ${fmt(b[0]*b[1]*b[2])}`).join('; ')+'.';}
-  else if(v===1){const item=at(DIM_PAIRS,k),u=at(['in.','cm'],k);
-   const entries=[{d:item.ok[0],ok:true},{d:item.bad[0],ok:false},{d:item.ok[1],ok:true},{d:item.bad[1],ok:false}];
-   const shift=k%4,ord=[...entries.slice(shift),...entries.slice(0,shift)],letters=['A','B','C','D'];
-   const good=ord.map((e,i)=>e.ok?letters[i]:'').filter(Boolean),ans=`${good[0]} and ${good[1]}`;
+  else if(v===1){const item=at(DIM_PAIRS,k),u=at(['in.','cm'],k+Math.floor(k/DIM_PAIRS.length));
+   const [p0,p1,b0,b1]=at(PAIR_PERMS,k),letters=['A','B','C','D'];
+   const ord=new Array<{d:[number,number,number];ok:boolean}>(4);
+   ord[p0]={d:item.ok[0],ok:true};ord[p1]={d:item.ok[1],ok:true};ord[b0]={d:item.bad[0],ok:false};ord[b1]={d:item.bad[1],ok:false};
+   const ans=`${letters[p0]} and ${letters[p1]}`;
    const allPairs=['A and B','A and C','A and D','B and C','B and D','C and D'].filter(p=>p!==ans);
    text=`A planter box has a volume of ${fmt(item.V)} cubic ${UNIT_WORD[u]}. Test all four: ` + ord.map((e,i)=>`(${letters[i]}) ${say(e.d,u)}`).join(', ') + `. Which two both give ${fmt(item.V)} cubic ${UNIT_WORD[u]}?`;
-   choose(ans,[at(allPairs,k),at(allPairs,k+2),at(allPairs,k+4)]);
+   chooseNew(ans,[at(allPairs,k),at(allPairs,k+2),at(allPairs,k+4)]);
    solution=ord.map((e,i)=>`(${letters[i]}) ${e.d.join(' × ')} = ${fmt(e.d[0]*e.d[1]*e.d[2])}`).join('; ')+`. So ${answer} both equal ${fmt(item.V)} cu ${u}.`;}
-  else if(v===2){const [l,w,h]=at([[7,3,4],[6,4,3],[5,3,6],[7,4,5],[8,4,3],[5,4,4]] as [number,number,number][],k),T=l*w*h,u=at(['in.','cm'],k),who=at(NAMES_PEOPLE,k+3);
+  else if(v===2){const [l,w,h]=at([[7,3,4],[6,4,3],[5,3,6],[7,4,5],[8,4,3],[5,4,4]] as [number,number,number][],k),T=l*w*h,u=at(['in.','cm'],k+Math.floor(k/6)),who=at(NAMES_PEOPLE,k+3);
    figure={kind:'box',alt:`An unlabeled wireframe box showing only the bottom layer of unit cubes: ${l} cubes along the front and ${w} cubes deep`,l,w,h,layers:1};
    text=`${who} packed 1-${UNIT_SING[u]} cubes into a box with a volume of ${T} cubic ${UNIT_WORD[u]}. The bottom layer is shown. How many layers of cubes did ${who} pack?`;numeric(h);
    solution=`Count the bottom layer: ${l} cubes long × ${w} cubes deep = ${l*w} cubes per layer. Divide the total volume: ${T} ÷ ${l*w} = ${h} layers.`;}
@@ -644,7 +653,8 @@ export function geometryQuestion(skill:string,seed:number):Question {
  case 'geo-composite': {
   source=REVIEW_SOURCE;hint='Break the figure into separate rectangular prisms with no overlap. Multiply length × width × height for each prism, then add them together.';
   format=['l-shape','l-shape-missing','staircase','missing-or-split'][v];difficulty=v===0?2:3;
-  const lAlt=(tiers:[[number,number],[number,number]],d:number,u:string,show:'all'|'missing-w'|'missing-h')=>{
+  type CompositeShow=Extract<FigureSpec,{kind:'composite'}>['show'];
+  const lAlt=(tiers:[[number,number],[number,number]],d:number,u:string,show:CompositeShow)=>{
    const [[w0,h0],[w1,h1]]=tiers,H=h0+h1,ledge=w0-w1;
    return `An L-shaped composite prism, ${w0} ${u} wide on the bottom, ${H} ${u} tall on the left, ${d} ${u} deep, ${w1} ${u} wide on the top, ${h0} ${u} tall on the right${show==='missing-h'?'':`, inner riser ${h1} ${u}`}${show==='missing-w'?'':`, right step ${ledge} ${u}`}`;
   };
@@ -652,26 +662,26 @@ export function geometryQuestion(skill:string,seed:number):Question {
    figure={kind:'composite',alt:lAlt(tiers,d,u,'all'),d,tiers,unit:u,show:'all'};
    text=`What is the volume of this composite figure, in cubic ${UNIT_WORD[u]}?`;numeric(V);
    solution=`Split horizontally into bottom and top prisms. Bottom: ${w0} × ${h0} × ${d} = ${Vb}. Top: ${w1} × ${h1} × ${d} = ${Vt}. Total: ${Vb} + ${Vt} = ${V} cu ${u}.`;}
-  else if(v===1){const {tiers,d,u}=at(L_MISS,k),[[w0,h0],[w1,h1]]=tiers,show=k%2===0?'missing-h':'missing-w',H=h0+h1,ledge=w0-w1;
+  else if(v===1){const {tiers,d,u}=at(L_MISS,k),[[w0,h0],[w1,h1]]=tiers,show:CompositeShow=(k+Math.floor(k/L_MISS.length))%2===0?'missing-h':'missing-w',H=h0+h1,ledge=w0-w1;
    const Vb=w0*h0*d,Vt=w1*h1*d,V=Vb+Vt;
    figure={kind:'composite',alt:lAlt(tiers,d,u,show),d,tiers,unit:u,show};
    text=`Find any unlabeled edge first, then find the volume of this composite figure, in cubic ${UNIT_WORD[u]}.`;numeric(V);
    solution=show==='missing-h'?`Missing top height: ${H} − ${h0} = ${h1} ${u}. Bottom prism: ${w0} × ${h0} × ${d} = ${Vb}. Top prism: ${w1} × ${h1} × ${d} = ${Vt}. Total: ${Vb} + ${Vt} = ${V} cu ${u}.`
     :`Missing right width: ${w0} − ${w1} = ${ledge} ${u}. Left prism: ${w1} × ${H} × ${d} = ${w1*H*d}. Right prism: ${ledge} × ${h0} × ${d} = ${ledge*h0*d}. Total: ${w1*H*d} + ${ledge*h0*d} = ${V} cu ${u}.`;}
-  else if(v===2){const {tiers,d,u}=at(STAIRS,k),H=tiers.reduce((s,[,h])=>s+h,0),parts=tiers.map(([w,h])=>w*h*d),V=compVol(tiers,d);
-   figure={kind:'composite',alt:`A 3-step staircase prism, ${tiers[0][0]} ${u} wide on the bottom, ${H} ${u} tall on the left, ${d} ${u} deep, with tiers from bottom to top of width ${tiers[0][0]} by height ${tiers[0][1]}, width ${tiers[1][0]} by height ${tiers[1][1]}, and width ${tiers[2][0]} by height ${tiers[2][1]} ${u}`,d,tiers,unit:u,show:'steps'};
+  else if(v===2){const {tiers,d,u}=at(STAIRS,k),[[w0,h0],[w1,h1],[w2,h2]]=tiers,H=h0+h1+h2,parts=tiers.map(([w,h])=>w*h*d),V=compVol(tiers,d);
+   figure={kind:'composite',alt:`A 3-step staircase prism, ${w0} ${u} wide on the bottom, ${H} ${u} tall on the left, ${d} ${u} deep, ${w2} ${u} wide on the top; middle step ledge ${w1-w2} ${u}, lower step ledge ${w0-w1} ${u}; step risers from bottom to top are ${h0} ${u}, ${h1} ${u}, and ${h2} ${u}`,d,tiers,unit:u,show:'all'};
    text=`What is the volume of this stepped composite figure, in cubic ${UNIT_WORD[u]}?`;numeric(V);
-   solution=`Add the three horizontal layers (each ${d} ${u} deep): bottom ${tiers[0][0]} × ${tiers[0][1]} × ${d} = ${parts[0]}, middle ${tiers[1][0]} × ${tiers[1][1]} × ${d} = ${parts[1]}, top ${tiers[2][0]} × ${tiers[2][1]} × ${d} = ${parts[2]}. Total: ${parts.join(' + ')} = ${V} cu ${u}.`;}
+   solution=`Add the three horizontal layers (each ${d} ${u} deep): bottom ${w0} × ${h0} × ${d} = ${parts[0]}, middle ${w1} × ${h1} × ${d} = ${parts[1]}, top ${w2} × ${h2} × ${d} = ${parts[2]}. Total: ${parts.join(' + ')} = ${V} cu ${u}.`;}
   else if(k%2===0){const item=at(NOTCHED_CUBES,k/2),rmSet=new Set(item.rm.map(c=>c.join(',')));
    const cubes=block(item.l,item.w,item.h).filter(c=>!rmSet.has(c.join(','))),N=cubes.length,full=item.l*item.w*item.h;
-   figure={kind:'cubes',alt:`A rectangular prism of unit cubes, ${item.l} long, ${item.w} deep, and ${item.h} high, with ${item.rm.length} cube${item.rm.length>1?'s':''} removed from the top front`,cubes};
-   text='How many unit cubes are needed to build this solid figure? (Only the top-front corner has cubes removed; there are no hidden gaps.)';numeric(N);
+   figure={kind:'cubes',alt:`A rectangular prism of unit cubes, ${item.l} long, ${item.w} deep, and ${item.h} high, with ${item.rm.length} cube${item.rm.length>1?'s':''} removed from the top-right side`,cubes};
+   text='How many unit cubes are needed to build this solid figure? (Only the top-right part of the top layer has cubes removed; there are no hidden gaps.)';numeric(N);
    solution=`A full ${item.l} × ${item.w} × ${item.h} prism holds ${full} cubes. Subtract the ${item.rm.length} missing cube${item.rm.length>1?'s':''}: ${full} − ${item.rm.length} = ${N} unit cubes.`;}
   else {const {tiers,d,u}=at(L_ALL,(k-1)/2),[[w0,h0],[w1,h1]]=tiers,H=h0+h1,V=compVol(tiers,d);
    figure={kind:'composite',alt:lAlt(tiers,d,u,'all'),d,tiers,unit:u,show:'all'};
    text='Which expression shows a correct way to find the volume of this composite figure?';
    const good=`(${w0} × ${h0} × ${d}) + (${w1} × ${h1} × ${d})`;
-   choose(good,[`(${w0} × ${H} × ${d}) + (${w1} × ${h1} × ${d})`,`(${w0} + ${h0} + ${d}) + (${w1} + ${h1} + ${d})`,`(${w0} × ${h0}) + (${w1} × ${h1})`]);
+   chooseNew(good,[`(${w0} × ${H} × ${d}) + (${w1} × ${h1} × ${d})`,`(${w0} + ${h0} + ${d}) + (${w1} + ${h1} + ${d})`,`(${w0} × ${h0}) + (${w1} × ${h1})`]);
    solution=`Split horizontally into two non-overlapping prisms and add their volumes: ${answer} = ${w0*h0*d} + ${w1*h1*d} = ${V} cu ${u}.`;}
   break;}
  }

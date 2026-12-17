@@ -51,6 +51,7 @@ export function ngon(f:Extract<FigureSpec,{kind:'ngon'}>):Marked{
  return m;
 }
 
+const tickCounts=(values:number[])=>{const order=[...new Set(values)].sort((p,q)=>values.filter(s=>s===q).length-values.filter(s=>s===p).length);return values.map(s=>order.indexOf(s)+1);};
 export function triangle(f:Extract<FigureSpec,{kind:'triangle'}>):Marked{
  if(f.sides){
   const [a,b,c]=f.sides,x=(b*b+c*c-a*a)/(2*c);
@@ -59,7 +60,7 @@ export function triangle(f:Extract<FigureSpec,{kind:'triangle'}>):Marked{
   const m=blank(pts);
   const lengths=[c,a,b];// side i runs from point i to point i+1
   if(f.unit)m.sideLabels=lengths.map(s=>`${s} ${f.unit}`);
-  if(f.ticks){const order=[...new Set(lengths)].sort((p,q)=>lengths.filter(s=>s===q).length-lengths.filter(s=>s===p).length);m.ticks=lengths.map(s=>order.indexOf(s)+1);}
+  if(f.ticks)m.ticks=tickCounts(lengths);
   if(c*c===a*a+b*b)m.right=[2];else if(a*a===b*b+c*c)m.right=[0];else if(b*b===a*a+c*c)m.right=[1];
   return m;
  }
@@ -69,7 +70,7 @@ export function triangle(f:Extract<FigureSpec,{kind:'triangle'}>):Marked{
  const m=blank(pts);
  m.right=f.angles!.flatMap((A,i)=>A===90?[i]:[]);
  if(!f.hideAngles)m.angleLabels=f.angles!.map(A=>A===90?'':`${A}°`);
- if(f.ticks){const opp=[A2,A0,A1];const order=[...new Set(opp)].sort((p,q)=>opp.filter(s=>s===q).length-opp.filter(s=>s===p).length);m.ticks=opp.map(s=>order.indexOf(s)+1);}
+ if(f.ticks)m.ticks=tickCounts([A2,A0,A1]);
  return m;
 }
 
