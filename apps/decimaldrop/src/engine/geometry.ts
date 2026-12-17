@@ -266,7 +266,7 @@ const TRI_TWO_ANGLE:[number,number,SideClass,AngleClass,string][]=[
  [45,45,'isosceles','right','exactly two of its sides are congruent'],
  [48,62,'scalene','acute','none of its sides are congruent'],
 ];
-type HierarchyNode={label:string;blank?:boolean};
+type HierarchyNode=Extract<FigureSpec,{kind:'hierarchy'}>['nodes'][number];
 const hNode=(label:string):HierarchyNode=>({label});
 const hBlank=(label:string):HierarchyNode=>({label,blank:true});
 const QUAD_CHAINS:{nodes:HierarchyNode[];prompt:string;answer:string;wrong:string[];why:string}[]=[
@@ -340,7 +340,7 @@ const NOTCHED_CUBES:{l:number;w:number;h:number;rm:[number,number,number][]}[]=[
  {l:4,w:2,h:3,rm:[[3,0,2],[2,0,2],[3,1,2]]},
  {l:3,w:3,h:2,rm:[[2,0,1],[2,1,1]]},
 ];
-// All 6 unordered pairs of {0,1,2,3} as [okPos0, okPos1, badPos0, badPos1].
+// All 6 unordered pairs of {0,1,2,3} as [okPos0, okPos1, badPos0, badPos1], with okPos0 < okPos1.
 const PAIR_PERMS:[number,number,number,number][]=[[0,1,2,3],[0,2,1,3],[0,3,1,2],[1,2,0,3],[1,3,0,2],[2,3,0,1]];
 const compVol=(tiers:[number,number][],d:number)=>d*tiers.reduce((s,[w,h])=>s+w*h,0);
 const triAlt=(angles:[number,number,number],s:SideClass,showAngles:boolean)=>{
@@ -358,8 +358,8 @@ export function geometryQuestion(skill:string,seed:number):Question {
  let format='classify';
  let source='Family-supplied Go Math! Grade 5 Chapter 11 pages: Lessons 11.1–11.7 and the Mid-Chapter Checkpoint (5.G.3, 5.G.4, 5.MD.3, 5.MD.4). Original practice questions.';
  const choose=(correct:string,others:string[])=>{answer=correct;const all=[correct,...others];const shift=seed%all.length;choices=[...all.slice(shift),...all.slice(0,shift)];};
- // Rotate by (seed + k) for new skills so a fixed v = seed % 4 does not pin the answer button.
- const chooseNew=(correct:string,others:string[])=>{answer=correct;const all=[correct,...others];const shift=(seed+k)%all.length;choices=[...all.slice(shift),...all.slice(0,shift)];};
+ // Rotate by (seed + step) for new skills so neither v = seed % 4 nor a k % 2 split pins the answer button.
+ const chooseNew=(correct:string,others:string[],step=k)=>{answer=correct;const all=[correct,...others];const shift=(seed+step)%all.length;choices=[...all.slice(shift),...all.slice(0,shift)];};
  const numeric=(n:number)=>{answer=String(n);};
  switch(skill){
  case 'geo-polygons': {
@@ -576,11 +576,11 @@ export function geometryQuestion(skill:string,seed:number):Question {
    solution=ordered.map((x,i)=>`${labels[i]} is ${sideClass(x.angles)} and ${angleClass(Math.max(...x.angles))}`).join('; ')+`. So ${answer} is ${s} and ${a}.`;}
   else if(k%2===0){const imp=at(['Equilateral and right','Equilateral and obtuse'],k/2),valid=TRI_BOTH_DESC.map(([x,y])=>pair(x,y));
    text='Which kind of triangle is NOT possible to draw?';
-   chooseNew(imp,[at(valid,k),at(valid,k+2),at(valid,k+4)]);
+   chooseNew(imp,[at(valid,k),at(valid,k+2),at(valid,k+4)],k/2);
    solution=`Every equilateral triangle has three 60° angles, so it can only be acute—never right or obtuse. ${answer} is not possible.`;}
   else {const [x,y,s,a,desc]=at(TRI_TWO_ANGLE,(k-1)/2),z=180-x-y,opts=otherPairs(s,a);
    text=`Two angles of a triangle measure ${x}° and ${y}°, and ${desc}. Classify the triangle by both its sides and its angles.`;
-   chooseNew(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)]);
+   chooseNew(pair(s,a),[at(opts,k),at(opts,k+2),at(opts,k+4)],(k-1)/2);
    solution=`The third angle is 180° − ${x}° − ${y}° = ${z}°. ${angleReason(Math.max(x,y,z))}, so it is ${a}, and by sides it is ${s}. ${answer}.`;}
   break;}
  case 'geo-quad-tree': {
@@ -622,7 +622,7 @@ export function geometryQuestion(skill:string,seed:number):Question {
    solution=`First find one box: ${l} × ${w} × ${h} = ${V1} cu in. (not ${l} + ${w} + ${h} = ${l+w+h}). Then multiply by ${n} boxes: ${V1} × ${n} = ${Vt} (${fmt(Vt)} cu in.).`;}
   else {const idx=(k-1)/2,[l,w,h,n,item]=at(CRATE_SETS,idx),V1=l*w*h,Vt=V1*n,s1=l+w+h,st=s1*n,who=at(NAMES_PEOPLE,idx+1);
    text=`A ${item} box measures ${l} in. by ${w} in. by ${h} in., and ${n} of them fill a crate. ${who} says each box has a volume of ${s1} cu in., so the crate is about ${fmt(st)} cu in. What mistake did ${who} make, and what is the crate’s true volume?`;
-   chooseNew(`${who} added instead of multiplying; the crate is about ${fmt(Vt)} cu in.`,[`${who} is correct; the crate is about ${fmt(st)} cu in.`,`${who} added instead of multiplying; the crate is about ${fmt(V1)} cu in.`,`${who} multiplied by ${n} instead of dividing; the crate is about ${fmt(V1*n+s1)} cu in.`]);
+   chooseNew(`${who} added instead of multiplying; the crate is about ${fmt(Vt)} cu in.`,[`${who} is correct; the crate is about ${fmt(st)} cu in.`,`${who} added instead of multiplying; the crate is about ${fmt(V1)} cu in.`,`${who} multiplied by ${n} instead of dividing; the crate is about ${fmt(V1*n+s1)} cu in.`],idx);
    solution=`${answer} One box is ${l} × ${w} × ${h} = ${V1} cu in., and ${n} × ${V1} = ${fmt(Vt)} cu in.`;}
   break;}
  case 'geo-compare-dims': {
@@ -633,7 +633,7 @@ export function geometryQuestion(skill:string,seed:number):Question {
    text=`A storage tank has a volume of ${fmt(item.V)} cubic ${UNIT_WORD[u]}. Which could be the dimensions of the tank?`;
    chooseNew(say(item.ok,u),item.bad.map(b=>say(b,u)));
    solution=`${answer}: ${item.ok.join(' × ')} = ${fmt(item.V)} cu ${u}. ` + item.bad.map(b=>`${b.join(' × ')} = ${fmt(b[0]*b[1]*b[2])}`).join('; ')+'.';}
-  else if(v===1){const item=at(DIM_PAIRS,k),u=at(['in.','cm'],k+Math.floor(k/DIM_PAIRS.length));
+  else if(v===1){const item=at(DIM_PAIRS,k),u=at(['in.','cm'],k);
    const [p0,p1,b0,b1]=at(PAIR_PERMS,k),letters=['A','B','C','D'];
    const ord=new Array<{d:[number,number,number];ok:boolean}>(4);
    ord[p0]={d:item.ok[0],ok:true};ord[p1]={d:item.ok[1],ok:true};ord[b0]={d:item.bad[0],ok:false};ord[b1]={d:item.bad[1],ok:false};
@@ -642,7 +642,7 @@ export function geometryQuestion(skill:string,seed:number):Question {
    text=`A planter box has a volume of ${fmt(item.V)} cubic ${UNIT_WORD[u]}. Test all four: ` + ord.map((e,i)=>`(${letters[i]}) ${say(e.d,u)}`).join(', ') + `. Which two both give ${fmt(item.V)} cubic ${UNIT_WORD[u]}?`;
    chooseNew(ans,[at(allPairs,k),at(allPairs,k+2),at(allPairs,k+4)]);
    solution=ord.map((e,i)=>`(${letters[i]}) ${e.d.join(' × ')} = ${fmt(e.d[0]*e.d[1]*e.d[2])}`).join('; ')+`. So ${answer} both equal ${fmt(item.V)} cu ${u}.`;}
-  else if(v===2){const [l,w,h]=at([[7,3,4],[6,4,3],[5,3,6],[7,4,5],[8,4,3],[5,4,4]] as [number,number,number][],k),T=l*w*h,u=at(['in.','cm'],k+Math.floor(k/6)),who=at(NAMES_PEOPLE,k+3);
+  else if(v===2){const boxes:[number,number,number][]=[[7,3,4],[6,4,3],[5,3,6],[7,4,5],[8,4,3],[5,4,4]];const [l,w,h]=at(boxes,k),T=l*w*h,u=at(['in.','cm'],k+Math.floor(k/boxes.length)),who=at(NAMES_PEOPLE,k+3);
    figure={kind:'box',alt:`An unlabeled wireframe box showing only the bottom layer of unit cubes: ${l} cubes along the front and ${w} cubes deep`,l,w,h,layers:1};
    text=`${who} packed 1-${UNIT_SING[u]} cubes into a box with a volume of ${T} cubic ${UNIT_WORD[u]}. The bottom layer is shown. How many layers of cubes did ${who} pack?`;numeric(h);
    solution=`Count the bottom layer: ${l} cubes long × ${w} cubes deep = ${l*w} cubes per layer. Divide the total volume: ${T} ÷ ${l*w} = ${h} layers.`;}
@@ -681,7 +681,7 @@ export function geometryQuestion(skill:string,seed:number):Question {
    figure={kind:'composite',alt:lAlt(tiers,d,u,'all'),d,tiers,unit:u,show:'all'};
    text='Which expression shows a correct way to find the volume of this composite figure?';
    const good=`(${w0} × ${h0} × ${d}) + (${w1} × ${h1} × ${d})`;
-   chooseNew(good,[`(${w0} × ${H} × ${d}) + (${w1} × ${h1} × ${d})`,`(${w0} + ${h0} + ${d}) + (${w1} + ${h1} + ${d})`,`(${w0} × ${h0}) + (${w1} × ${h1})`]);
+   chooseNew(good,[`(${w0} × ${H} × ${d}) + (${w1} × ${h1} × ${d})`,`(${w0} + ${h0} + ${d}) + (${w1} + ${h1} + ${d})`,`(${w0} × ${h0}) + (${w1} × ${h1})`],(k-1)/2);
    solution=`Split horizontally into two non-overlapping prisms and add their volumes: ${answer} = ${w0*h0*d} + ${w1*h1*d} = ${V} cu ${u}.`;}
   break;}
  }

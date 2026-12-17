@@ -133,7 +133,9 @@ it('verifies math invariants for the 5 Chapter 11 Review/Test skills',()=>{
  const angOf=(a:[number,number,number])=>{const m=Math.max(...a);return m<90?'acute':m===90?'right':'obtuse';};
  const seenFormats=new Set<string>();
  const plainUnits=new Set<string>(),matchPairs=new Set<string>(),matchButtons=new Set<number>();
- const lMissPairs=new Set<string>(),formulaNames=new Set<string>();
+ const matchDimsUnits=new Set<string>(),matchPairUnits=new Set<string>(),unlabeledUnits=new Set<string>();
+ const lMissPairs=new Set<string>(),cubeNames=new Set<string>(),layerNames=new Set<string>();
+ const splitButtons={imp:new Set<number>(),twoAng:new Set<number>(),crate:new Set<number>(),split:new Set<number>()};
  for(const q of many('geo-tri-both',200)){
   seenFormats.add(`geo-tri-both:${q.format}`);
   if(q.format==='both-figure'&&q.figure?.kind==='triangle'){
@@ -162,7 +164,9 @@ it('verifies math invariants for the 5 Chapter 11 Review/Test skills',()=>{
    const [,xs,ys]=q.text.match(/measure (\d+)° and (\d+)°/)!;
    const a:[number,number,number]=[Number(xs),Number(ys),180-Number(xs)-Number(ys)];
    expect(q.answer.toLowerCase()).toContain(angOf(a));
+   splitButtons.twoAng.add(q.choices!.indexOf(q.answer));
   }
+  if(q.format==='two-angles-or-impossible'&&q.text.includes('NOT possible'))splitButtons.imp.add(q.choices!.indexOf(q.answer));
  }
  for(const q of many('geo-quad-tree',200)){
   seenFormats.add(`geo-quad-tree:${q.format}`);
@@ -183,32 +187,33 @@ it('verifies math invariants for the 5 Chapter 11 Review/Test skills',()=>{
   }
   if(q.format==='plain-prism'&&f?.kind==='box'){expect(f.plain).toBe(true);expect(Number(q.answer)).toBe(f.l*f.w*f.h);plainUnits.add(f.dims![0].split(' ')[1]);}
   if(q.format==='plain-prism'&&!f){const [,B,h]=q.text.match(/base area B of (\d+).*height h of (\d+)/)!;expect(Number(q.answer)).toBe(Number(B)*Number(h));}
-  if(q.format==='cube-or-layers'&&!f){const [,e]=q.text.match(/is (\d+) /)!;expect(Number(q.answer)).toBe(Number(e)**3);formulaNames.add(q.text.split(' ')[0]);}
-  if(q.format==='cube-or-layers'&&f?.kind==='box'){expect(Number(q.answer)).toBe(q.text.includes('layers')?f.h:f.l*f.w);formulaNames.add(q.text.split(' ')[0]);}
+  if(q.format==='cube-or-layers'&&!f){const [,e]=q.text.match(/is (\d+) /)!;expect(Number(q.answer)).toBe(Number(e)**3);cubeNames.add(q.text.split(' ')[0]);}
+  if(q.format==='cube-or-layers'&&f?.kind==='box'){expect(Number(q.answer)).toBe(q.text.includes('layers')?f.h:f.l*f.w);layerNames.add(q.text.split(' ')[0]);}
   if(q.format==='crate'&&q.kind==='numeric'){const [,n,l,w,h]=q.text.match(/holds (\d+).*measures (\d+) inches by (\d+) inches by (\d+) inches/)!;expect(Number(q.answer)).toBe(Number(n)*Number(l)*Number(w)*Number(h));}
   if(q.format==='crate'&&q.kind==='choice'){
    const [,l,w,h,n]=q.text.match(/measures (\d+) in\. by (\d+) in\. by (\d+) in\., and (\d+)/)!;
    const Vt=Number(l)*Number(w)*Number(h)*Number(n),s1=Number(l)+Number(w)+Number(h);
    expect(q.text).toContain(`${s1} cu in.`);expect(q.text).toContain(`${(s1*Number(n)).toLocaleString('en-US')} cu in.`);
    expect(q.answer).toContain(`${Vt.toLocaleString('en-US')} cu in.`);
+   splitButtons.crate.add(q.choices!.indexOf(q.answer));
   }
  }
  expect([...plainUnits].sort()).toEqual(['cm','ft','in.','m']);
- expect(formulaNames.size).toBe(8);
+ expect(cubeNames.size).toBe(8);expect(layerNames.size).toBe(8);
  for(const q of many('geo-compare-dims',200)){
   seenFormats.add(`geo-compare-dims:${q.format}`);
   const [f]=figures(q.figure);
   const prod=(s:string)=>s.match(/\d+/g)!.map(Number).reduce((a,b)=>a*b,1);
-  if(q.format==='match-dims'){const V=num(q.text.match(/volume of ([\d,]+)/)![1]);expect(prod(q.answer)).toBe(V);for(const c of q.choices!)if(c!==q.answer)expect(prod(c)).not.toBe(V);}
+  if(q.format==='match-dims'){const [,vs,uw]=q.text.match(/volume of ([\d,]+) cubic (\w+)/)!;const V=num(vs);expect(prod(q.answer)).toBe(V);for(const c of q.choices!)if(c!==q.answer)expect(prod(c)).not.toBe(V);matchDimsUnits.add(`${V}:${uw}`);}
   if(q.format==='match-pair'){
-   const V=num(q.text.match(/volume of ([\d,]+)/)![1]);
+   const [,vs,uw]=q.text.match(/volume of ([\d,]+) cubic (\w+)/)!;const V=num(vs);
    const items=[...q.text.matchAll(/\(([A-D])\) (\d+ \S+ by \d+ \S+ by \d+ \S+)/g)].map(([,L,d])=>({L,v:prod(d)}));
    expect(items).toHaveLength(4);
    const good=items.filter(x=>x.v===V).map(x=>x.L);
    expect(good).toHaveLength(2);expect(q.answer).toBe(`${good[0]} and ${good[1]}`);
-   matchPairs.add(q.answer);matchButtons.add(q.choices!.indexOf(q.answer));
+   matchPairs.add(q.answer);matchButtons.add(q.choices!.indexOf(q.answer));matchPairUnits.add(`${V}:${uw}`);
   }
-  if(q.format==='unlabeled-layers'&&f?.kind==='box'){expect(f.dims).toBeUndefined();const V=num(q.text.match(/volume of ([\d,]+)/)![1]);expect(Number(q.answer)*f.l*f.w).toBe(V);}
+  if(q.format==='unlabeled-layers'&&f?.kind==='box'){expect(f.dims).toBeUndefined();const [,vs,uw]=q.text.match(/volume of ([\d,]+) cubic (\w+)/)!;const V=num(vs);expect(Number(q.answer)*f.l*f.w).toBe(V);unlabeledUnits.add(`${f.l}x${f.w}x${f.h}:${uw}`);}
   if(q.format==='missing-dim'){const [,V,l,w]=q.text.match(/volume of ([\d,]+).*length is (\d+).*width is (\d+)/)!;expect(Number(q.answer)*Number(l)*Number(w)).toBe(num(V));}
  }
  expect(matchPairs.size).toBe(6);
@@ -235,6 +240,7 @@ it('verifies math invariants for the 5 Chapter 11 Review/Test skills',()=>{
    else {
     expect(evalExpr(q.answer)).toBe(V);
     for(const c of q.choices!)if(c!==q.answer)expect(evalExpr(c),`${q.id}: ${c}`).not.toBe(V);
+    splitButtons.split.add(q.choices!.indexOf(q.answer));
    }
   } else if(f?.kind==='cubes'){
    expect(Number(q.answer)).toBe(f.cubes.length);
@@ -245,6 +251,8 @@ it('verifies math invariants for the 5 Chapter 11 Review/Test skills',()=>{
    expect(f.alt).not.toContain('top front');
   }
  }
+ expect(matchDimsUnits.size).toBe(12);expect(matchPairUnits.size).toBe(10);expect(unlabeledUnits.size).toBe(12);
+ expect(splitButtons.imp.size).toBe(4);expect(splitButtons.twoAng.size).toBe(4);expect(splitButtons.crate.size).toBe(4);expect(splitButtons.split.size).toBe(4);
  expect(lMissPairs.size).toBe(12);
  expect(seenFormats.size).toBe(20);
 });
