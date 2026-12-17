@@ -101,11 +101,58 @@ function drawBox(c:Canvas,f:Extract<FigureSpec,{kind:'box'}>){
  const line=(a:P,b:P,w=1)=>c.add(<path key={key('l')} d={path([a,b],false)} stroke={INK} strokeWidth={w}/>);
  if(filled<f.h){face([[0,0],[L,0],[L,-H],[0,-H]],'none');face([[0,-H],[L,-H],[L+Wx,-H-Wy],[Wx,-H-Wy]],'none');face([[L,0],[L+Wx,-Wy],[L+Wx,-H-Wy],[L,-H]],'none');}
  face([[0,0],[L,0],[L,-FH],[0,-FH]],SIDE);face([[0,-FH],[L,-FH],[L+Wx,-FH-Wy],[Wx,-FH-Wy]],SOFT);face([[L,0],[L+Wx,-Wy],[L+Wx,-FH-Wy],[L,-FH]],SHADE);
- for(let i=1;i<f.l;i++){line([i*cw,0],[i*cw,-FH]);line([i*cw,-FH],[i*cw+Wx,-FH-Wy]);}
- for(let j=1;j<filled;j++){line([0,-j*ch],[L,-j*ch]);line([L,-j*ch],[L+Wx,-j*ch-Wy]);}
- for(let j=1;j<f.w;j++){line([j*dx,-FH-j*dy],[L+j*dx,-FH-j*dy]);line([L+j*dx,-j*dy],[L+j*dx,-FH-j*dy]);}
+ if(!f.plain){
+  for(let i=1;i<f.l;i++){line([i*cw,0],[i*cw,-FH]);line([i*cw,-FH],[i*cw+Wx,-FH-Wy]);}
+  for(let j=1;j<filled;j++){line([0,-j*ch],[L,-j*ch]);line([L,-j*ch],[L+Wx,-j*ch-Wy]);}
+  for(let j=1;j<f.w;j++){line([j*dx,-FH-j*dy],[L+j*dx,-FH-j*dy]);line([L+j*dx,-j*dy],[L+j*dx,-FH-j*dy]);}
+ } else {
+  const dash=(a:P,b:P)=>c.add(<path key={key('d')} d={path([a,b],false)} stroke={INK} strokeWidth={1.1} strokeDasharray="4 4" strokeOpacity={0.55}/>);
+  dash([0,0],[Wx,-Wy]);dash([Wx,-Wy],[L+Wx,-Wy]);dash([Wx,-Wy],[Wx,-H-Wy]);
+ }
  if(f.label)for(let i=0;i<f.l;i++)for(let j=0;j<filled;j++)c.text(i*cw+cw/2,-j*ch-ch/2,f.label,'middle',Math.min(9,cw/(f.label.length*0.72)));
  if(f.dims){c.text(L/2,16,f.dims[0]);c.text(L+Wx/2+8,-Wy/2+8,f.dims[1],'start');if(f.dims[2])c.text(L+Wx+7,-H/2-Wy,f.dims[2],'start');}
+}
+
+function drawComposite(c:Canvas,f:Extract<FigureSpec,{kind:'composite'}>){
+ const k=f.tiers.length,W=f.tiers[0][0],zs=[0];
+ for(const [,h] of f.tiers)zs.push(zs.at(-1)!+h);
+ const H=zs[k],S=Math.min(22,190/Math.max(W+f.d*0.48,H+f.d*0.38)),dx=S*0.48,dy=S*0.38;
+ const p=(x:number,y:number,z:number):P=>[x*S+y*dx,-z*S-y*dy],lbl=(n:number)=>`${n} ${f.unit}`;
+ const face=(pts:P[],fill:string)=>c.add(<path key={`cf${c.items.length}`} d={path(pts)} fill={fill} stroke={INK} strokeWidth={1.8} strokeLinejoin="round"/>,...pts);
+ const front:P[]=[p(0,0,0),p(W,0,0)];
+ for(let i=0;i<k;i++){const [w]=f.tiers[i],nextW=f.tiers[i+1]?.[0]??0;front.push(p(w,0,zs[i+1]),p(nextW,0,zs[i+1]));}
+ face(front,SIDE);
+ for(let i=0;i<k;i++){
+  const [w]=f.tiers[i],nextW=f.tiers[i+1]?.[0]??0,z0=zs[i],z1=zs[i+1];
+  face([p(w,0,z0),p(w,f.d,z0),p(w,f.d,z1),p(w,0,z1)],SHADE);
+  face([p(nextW,0,z1),p(w,0,z1),p(w,f.d,z1),p(nextW,f.d,z1)],SOFT);
+ }
+ c.text(W*S/2,16,lbl(W));
+ c.text(-10,-H*S/2,lbl(H),'end');
+ const dm=p(W,f.d/2,0);c.text(dm[0]+8,dm[1]+10,lbl(f.d),'start');
+ const topW=f.tiers[k-1][0],tm=p(topW/2,f.d,H);c.text(tm[0],tm[1]-12,lbl(topW));
+ const sz=k===3?11:12;
+ for(let i=0;i<k;i++){
+  const [w,h]=f.tiers[i],zMid=(zs[i]+zs[i+1])/2;
+  if(!(k===2&&i===1&&f.show==='missing-h')){const rm=p(w,f.d,zMid);c.text(rm[0]+8,rm[1],lbl(h),'start',sz);}
+  if(i<k-1){
+   const nextW=f.tiers[i+1][0],ledge=w-nextW;
+   if(!(k===2&&f.show==='missing-w')){const lm=p(nextW+ledge/2,f.d/2,zs[i+1]);c.text(lm[0],lm[1],lbl(ledge),'middle',k===3?10:11);}
+  }
+ }
+}
+
+function drawHierarchy(c:Canvas,f:Extract<FigureSpec,{kind:'hierarchy'}>){
+ const bw=176,bh=32,gap=24;
+ f.nodes.forEach((node,i)=>{
+  const y=i*(bh+gap),blankSlot=!!node.blank;
+  c.add(<rect key={`hb${i}`} x={-bw/2} y={y} width={bw} height={bh} rx={8} fill={blankSlot?SOFT:FILL} stroke={INK} strokeWidth={blankSlot?1.8:2} strokeDasharray={blankSlot?'5 4':undefined}/>,[-bw/2,y],[bw/2,y+bh]);
+  c.text(0,y+bh/2,node.label,'middle',13);
+  if(i<f.nodes.length-1){
+   const y0=y+bh+2,y1=y+bh+gap-2;
+   c.add(<path key={`ha${i}`} d={`M0 ${y0}L0 ${y1}M-5 ${y1-6}L0 ${y1}L5 ${y1-6}`} fill="none" stroke={INK} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round"/>,[-5,y0],[5,y1]);
+  }
+ });
 }
 
 function render(spec:FigureSpec):ReactNode{
@@ -114,8 +161,10 @@ function render(spec:FigureSpec):ReactNode{
  if(spec.kind==='solid')drawSolid(c,spec.solid,spec.pose);
  else if(spec.kind==='cubes')drawCubes(c,spec.cubes);
  else if(spec.kind==='box')drawBox(c,spec);
+ else if(spec.kind==='composite')drawComposite(c,spec);
+ else if(spec.kind==='hierarchy')drawHierarchy(c,spec);
  else drawMarked(c,markedPolygon(spec)!);
- return c.svg(spec.alt,spec.kind==='box'||spec.kind==='cubes'?320:280);
+ return c.svg(spec.alt,spec.kind==='box'||spec.kind==='cubes'||spec.kind==='composite'?320:280);
 }
 export function GeometryFigure({figure}:{figure:FigureSpec}){
  return <figure className={`geo-figure ${figure.kind==='group'?'geo-figure-group':''}`} {...(figure.kind==='group'?{role:'group','aria-label':figure.alt}:{})}>{render(figure)}{figure.kind==='box'&&figure.note&&<figcaption>{figure.note}</figcaption>}</figure>;

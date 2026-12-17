@@ -13,9 +13,11 @@ export type SolidName='cube'|'rectangular prism'|'triangular prism'|'pentagonal 
 export type QuadType='quadrilateral'|'trapezoid'|'parallelogram'|'rectangle'|'rhombus'|'square';
 export type FigureSpec=
  | {kind:'ngon'; alt:string; n:number; style:'regular'|'irregular'|'concave'|'equilateral'|'equiangular'; variant:number}
- | {kind:'triangle'; alt:string; sides?:[number,number,number]; unit?:string; angles?:[number,number,number]; ticks?:boolean}
+ | {kind:'triangle'; alt:string; sides?:[number,number,number]; unit?:string; angles?:[number,number,number]; ticks?:boolean; hideAngles?:boolean; turn?:number}
  | {kind:'quad'; alt:string; type:QuadType; variant:number; turn:number}
  | {kind:'solid'; alt:string; solid:SolidName; pose:number}
  | {kind:'cubes'; alt:string; cubes:[number,number,number][]}
- | {kind:'box'; alt:string; l:number; w:number; h:number; dims?:[string,string,string]; note?:string; label?:string; layers?:number}
+ | {kind:'box'; alt:string; l:number; w:number; h:number; dims?:[string,string,string]; note?:string; label?:string; layers?:number; plain?:boolean}
+ | {kind:'composite'; alt:string; d:number; tiers:[number,number][]; unit:string; show:'all'|'missing-w'|'missing-h'}
+ | {kind:'hierarchy'; alt:string; nodes:{label:string; blank?:boolean}[]}
  | {kind:'group'; alt:string; items:{label:string; figure:FigureSpec}[]};
