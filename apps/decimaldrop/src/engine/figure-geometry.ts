@@ -53,7 +53,10 @@ export function ngon(f:Extract<FigureSpec,{kind:'ngon'}>):Marked{
 
 export function triangle(f:Extract<FigureSpec,{kind:'triangle'}>):Marked{
  if(f.sides){
-  const [a,b,c]=f.sides,x=(b*b+c*c-a*a)/(2*c),m=blank([[0,0],[c,0],[x,Math.sqrt(b*b-x*x)]]);
+  const [a,b,c]=f.sides,x=(b*b+c*c-a*a)/(2*c);
+  let pts:P[]=[[0,0],[c,0],[x,Math.sqrt(b*b-x*x)]];
+  if(f.turn)pts=rotate(pts,f.turn);
+  const m=blank(pts);
   const lengths=[c,a,b];// side i runs from point i to point i+1
   if(f.unit)m.sideLabels=lengths.map(s=>`${s} ${f.unit}`);
   if(f.ticks){const order=[...new Set(lengths)].sort((p,q)=>lengths.filter(s=>s===q).length-lengths.filter(s=>s===p).length);m.ticks=lengths.map(s=>order.indexOf(s)+1);}
@@ -61,8 +64,12 @@ export function triangle(f:Extract<FigureSpec,{kind:'triangle'}>):Marked{
   return m;
  }
  const [A0,A1,A2]=f.angles!,b=Math.sin(rad(A1))/Math.sin(rad(A2));
- const m=blank([[0,0],[1,0],[b*Math.cos(rad(A0)),b*Math.sin(rad(A0))]]);
- m.right=f.angles!.flatMap((A,i)=>A===90?[i]:[]);m.angleLabels=f.angles!.map(A=>A===90?'':`${A}°`);
+ let pts:P[]=[[0,0],[1,0],[b*Math.cos(rad(A0)),b*Math.sin(rad(A0))]];
+ if(f.turn)pts=rotate(pts,f.turn);
+ const m=blank(pts);
+ m.right=f.angles!.flatMap((A,i)=>A===90?[i]:[]);
+ if(!f.hideAngles)m.angleLabels=f.angles!.map(A=>A===90?'':`${A}°`);
+ if(f.ticks){const opp=[A2,A0,A1];const order=[...new Set(opp)].sort((p,q)=>opp.filter(s=>s===q).length-opp.filter(s=>s===p).length);m.ticks=opp.map(s=>order.indexOf(s)+1);}
  return m;
 }
 
