@@ -287,6 +287,7 @@ it('every geometry skill can reach Mastered only with sustained varied evidence'
 it('describes the supplied scope and keeps reference photos out of the public repo',()=>{
  expect(geometryUnit.verified).toBe(true);expect(geometryUnit.intel).toHaveLength(15);expect(geometryUnit.source).toContain('Chapter 11');
  expect(checkArchive('geometry-2026-12-13','photos',16).manifest.count).toBe(16);
+ expect(checkArchive('geometry-review-2026-12-16','photos',6).manifest.count).toBe(6);
  const reviewDir=fileURLToPath(new URL('../../docs/reference/geometry-review-2026-12-16/',import.meta.url));
- expect(readdirSync(reviewDir)).toEqual(['README.md']);
+ expect(readdirSync(reviewDir).sort()).toEqual(['README.md','manifest.json']);
 });

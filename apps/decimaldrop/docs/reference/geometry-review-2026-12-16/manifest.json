@@ -1,0 +1,43 @@
+{
+  "source": "Photos from Photos Library (originals), copied unchanged 2026-12-17",
+  "description": "Go Math! Grade 5 Chapter 11 Review/Test (pp. 511–516, items 1–18)",
+  "count": 6,
+  "files": [
+    {
+      "number": 1,
+      "filename": "page-1-p511.heic",
+      "bytes": 2456377,
+      "sha256": "52e38b59ffabed81b8df49582ab6a76705d9c0ec29476f5de49e6fb90aaeaad4"
+    },
+    {
+      "number": 2,
+      "filename": "page-2-p512.heic",
+      "bytes": 2730883,
+      "sha256": "902969164068363f59fe595387969c55a43706373b95356dc11bfa105e8444b4"
+    },
+    {
+      "number": 3,
+      "filename": "page-3-p513.heic",
+      "bytes": 2865738,
+      "sha256": "879936c82ef70f471a61bfdac49df7844cdea0ffa5e04a5fb37aa4fb7c9e508c"
+    },
+    {
+      "number": 4,
+      "filename": "page-4-p514.heic",
+      "bytes": 2743968,
+      "sha256": "5662d58c1986bddfefd8b89d7ea886815d1d4ceb6caad9fc833ba74ff65c7209"
+    },
+    {
+      "number": 5,
+      "filename": "page-5-p515.heic",
+      "bytes": 2478790,
+      "sha256": "aa1a7c2d229410343c305125541cada2f2a6d259ba182f6996edbf58196ca393"
+    },
+    {
+      "number": 6,
+      "filename": "page-6-p516.heic",
+      "bytes": 2519568,
+      "sha256": "f1599ea2f1e6e6e22a776bbd8fa7faf871492928309b24e6cee2e256245de87e"
+    }
+  ]
+}

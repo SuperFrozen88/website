@@ -1,6 +1,6 @@
 # Geometry and Volume — Chapter 11 Review/Test (December 16, 2026)
 
-> The 6 original photos are **not** stored in this public GitHub Pages repository because every page shows a student's name and completed work.
+> The 6 original photos are kept in the private `whitejs/website-references` repository (`decimaldrop/geometry-review-2026-12-16/`), unchanged. They are **not** stored here because this repository is published by GitHub Pages and every page shows a student's name and completed work. [manifest.json](manifest.json) records each file's byte count and SHA-256 hash.
 
 This note records the item-by-item audit of **Go Math! Grade 5 Chapter 11 Review/Test (pp. 511–516)** against the existing unit ([geometry-2026-12-13](../geometry-2026-12-13/README.md), Lessons 11.1–11.7). All 12 earlier `geo-*` skills were left byte-for-byte unchanged so existing saved progress remains valid. Five new `geo-*` skills were added with original questions and numbers (never copying the test's exact wording or numbers).
 
